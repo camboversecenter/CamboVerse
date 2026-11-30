@@ -1,9 +1,13 @@
-.object-hotspot-marker,.pano-tour .object-hotspot-marker { position:static; display:flex; align-items:center; gap:7px; min-height:44px; width:max-content; padding:5px 11px 5px 5px; border:1px solid #f0dfac; border-radius:999px; background:#173a2eea; color:#fff6dc; font:700 12px system-ui,sans-serif; box-shadow:0 2px 12px #0005; cursor:pointer; touch-action:manipulation; white-space:nowrap; }
-.object-hotspot-marker>span { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#e6ce8e; color:#163326; font:bold 19px Georgia,serif; }
+.object-hotspot-marker,.pano-tour .object-hotspot-marker { position:static; display:flex; align-items:center; gap:8px; min-height:44px; width:max-content; max-width:calc(100vw - 24px); padding:4px 12px 4px 5px; border:1px solid #ddcb8e; border-radius:999px; background:#12372fec; color:#fff9e7; font:700 13px system-ui,sans-serif; text-align:left; box-shadow:0 3px 12px #0008; cursor:pointer; touch-action:manipulation; white-space:nowrap; }
+.object-hotspot-marker .object-marker-icon { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:50%; background:#e9d388; color:#14362d; font:bold 20px Georgia,serif; }
+.object-marker-copy { overflow:hidden; text-overflow:ellipsis; }
+.object-hotspot-marker.capture-object-marker { max-width:220px; }
+.object-marker-arrow { font:600 20px system-ui,sans-serif; color:#e9d388; line-height:1; }
 .object-hotspot-marker:hover,.pano-tour .object-hotspot-marker:hover { background:#396343; }
 .object-hotspot-marker:focus-visible { outline:3px solid #ffe49a; outline-offset:3px; }
-.object-info-card { position:fixed; z-index:70; right:16px; bottom:86px; width:min(390px,calc(100vw - 32px)); box-sizing:border-box; padding:16px; border:1px solid #abbf8c; border-radius:18px; background:#112f28f7; color:#f5f2df; box-shadow:0 8px 38px #0006; font-family:system-ui,sans-serif; max-height:calc(100dvh - 180px); overflow:auto; overscroll-behavior:contain; }
+.object-info-card { position:fixed; z-index:70; right:16px; bottom:86px; width:min(410px,calc(100vw - 32px)); box-sizing:border-box; padding:18px; border:1px solid #d9c987; border-top:4px solid #e9d388; border-radius:18px; background:#102f28fa; color:#f5f2df; box-shadow:0 12px 44px #0009; font-family:system-ui,sans-serif; max-height:calc(100dvh - 180px); overflow:auto; overscroll-behavior:contain; }
 .object-info-card header { display:flex; gap:12px; justify-content:space-between; align-items:center; }
+.object-info-card>header { position:sticky; top:-18px; z-index:1; padding:10px 0; background:#102f28; }
 .object-info-card small { color:#c6d7a5; font-size:10px; letter-spacing:.1em; }
 .object-info-card h2 { margin:5px 0 0; font-size:20px; }
 .object-info-card>p { font-size:14px; line-height:1.65; margin:14px 0; }

@@ -1,15 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ExploreControls as OrbitControls } from './ExploreControls';
+import {CampusOverview, CAMPUS_OVERVIEW_POSITION} from './CampusOverview';
 import { Sky } from "@react-three/drei";
-import { createXRStore, XR, useXR } from "@react-three/xr";
+import { createXRStore, XR } from "@react-three/xr";
+import {useSceneQuality} from '../lib/useSceneQuality';
 import {
   ACESFilmicToneMapping, Path, Shape, ShapeGeometry,
   Float32BufferAttribute, type Texture,
 } from "three";
 import { FirstPersonControls, type WalkInput } from "./FirstPersonControls";
 import { WalkControls } from "./WalkControls";
+import {WalkActions} from './WalkActions';
+import {BUILDING_VR_HELP} from '../buildingMovement';
+import {LocationGuide} from './LocationGuide';
+import {VRBuildingGuide} from './VRBuildingGuide';
 import { VRRig } from "./VRRig";
+import {ImmersiveVREntry} from './CaptureVR';
+import {IMMERSIVE_XR_OPTIONS} from '../immersiveVR';
 import {
   GreatHall, TeachingBlock, EntranceMonument, Shrine, ParkingCanopy, SportsField,
   ConstructionBlock, Props, MainGate, Pool,
@@ -19,12 +26,13 @@ import { paveTexture, roadTexture } from "../lib/campusTexture";
 import { buildingsOfSite, NUM_SITE, type Site } from "../buildings";
 import {
   CAMPUS_BUILDINGS, CAMPUS_POOLS, CAMPUS_ROADS, CAMPUS_WALLS,
-  sizeOf, type LayoutRect, type LayoutSegment,
+  sizeOf, campusEntranceSpawn, type LayoutRect, type LayoutSegment,
 } from "../campusLayout";
 import { MangoForest, type MangoDef } from "./MangoTree";
 import { BananaForest, type BananaDef } from "./BananaTree";
 import campusTreesData from "../data/campusTrees.json";
 import { Palm } from "./Palm";
+import './CampusNavigation.css';
 
 /**
  * A **walkable site** a group of buildings you can move between. Opened from
@@ -62,6 +70,7 @@ function detectViewMode(): ViewMode {
  * what it shares with this one is the directory, not the geometry.
  */
 const SITE_BUILDINGS = buildingsOfSite(NUM_SITE);
+const CAMPUS_ENTRY=campusEntranceSpawn();
 
 /**
  * The ground is a stack of flat surfaces that overlap in plan lawn, roads, car
@@ -227,20 +236,19 @@ export function BuildingsView({
   onBack: () => void;
   onOpenBuilding: (id: string, room?: string) => void;
 }) {
-  const store = useMemo(() => createXRStore({ emulate: false }), []);
-  const [vrSupported, setVrSupported] = useState(false);
-  const [mode, setMode] = useState<ViewMode>(detectViewMode);
+  const store = useMemo(() => createXRStore(IMMERSIVE_XR_OPTIONS), []);
+  const [immersive,setImmersive]=useState(false);
+  const [guideOpen,setGuideOpen]=useState(false);
+  useEffect(()=>store.subscribe(s=>setImmersive(s.session!=null)),[store]);
+  const {mode, toggle:toggleQuality} = useSceneQuality(immersive, detectViewMode);
   const [nav, setNav] = useState<Nav>("orbit");
+  const [overviewReset, setOverviewReset] = useState(0);
   const [place, setPlace] = useState<string | null>(null);
   const input = useRef<WalkInput>({ move: { x: 0, y: 0 }, look: { dx: 0, dy: 0 } });
-  const [start, setStart] = useState<[number, number, number]>(SITE_BUILDINGS[0].view.at);
-  const [startYaw, setStartYaw] = useState(SITE_BUILDINGS[0].view.yaw);
+  const [start, setStart] = useState<[number, number, number]>(CAMPUS_ENTRY.eye);
+  const [startYaw, setStartYaw] = useState(CAMPUS_ENTRY.yaw);
 
-  useEffect(() => {
-    const xr = (navigator as Navigator & { xr?: { isSessionSupported(m: string): Promise<boolean> } }).xr;
-    xr?.isSessionSupported("immersive-vr").then(setVrSupported).catch(() => setVrSupported(false));
-  }, []);
-
+  useEffect(()=>setGuideOpen(false),[place,immersive]);
   const selected = SITE_BUILDINGS.find((p) => p.id === place) ?? null;
   const goTo = (id: string) => {
     const p = SITE_BUILDINGS.find((x) => x.id === id);
@@ -255,7 +263,7 @@ export function BuildingsView({
     <div className="campus">
       <Canvas
         dpr={mode === "normal" ? [1, 1.5] : [1, 2]}
-        camera={{ position: [30, 120, 320], fov: 45, near: 0.5, far: 1600 }}
+        camera={{ position: CAMPUS_OVERVIEW_POSITION, fov: 45, near: 0.5, far: 1600 }}
         gl={{ antialias: mode === "ultra", powerPreference: "high-performance" }}
         shadows={mode === "ultra"}
         onCreated={({ gl }) => {
@@ -266,25 +274,18 @@ export function BuildingsView({
         <XR store={store}>
           <CampusWorld mode={mode} onOpenBuilding={onOpenBuilding} />
           {/* VR locomotion rig: left stick = walk, right stick = snap-turn 30°.
-              Spawns at the campus entrance facing the monument. Works on any
+              Spawns outside the main gate, facing into the campus. Works on any
               WebXR device; optimised for Meta Quest 3. */}
-          <VRRig position={[0, 0, 96]} />
-          <VrImpliesUltra onEnter={() => setMode("ultra")} />
+          <VRRig position={CAMPUS_ENTRY.floor} startYaw={CAMPUS_ENTRY.yaw} buildingMovement/>
+          <VRBuildingGuide locationId={selected?.id??site.id}/>
           {nav === "walk" ? (
             <FirstPersonControls 
-              input={input} 
+              input={input} allowDoubleJump enabled={!guideOpen}
               start={start} 
               startYaw={startYaw} 
             />
           ) : (
-            <OrbitControls
-              enablePan
-              minDistance={20}
-              maxDistance={420}
-              maxPolarAngle={Math.PI / 2.12}
-              enableDamping
-              target={[24, 6, 70]}
-            />
+            <CampusOverview resetKey={overviewReset}/>
           )}
         </XR>
       </Canvas>
@@ -294,37 +295,31 @@ export function BuildingsView({
         <span className="cls-title">🏛 {site.name}</span>
         <button
           className="grove-quality"
-          onClick={() => setMode((m) => (m === "ultra" ? "normal" : "ultra"))}
+          disabled={immersive} onClick={toggleQuality}
           title="View mode Normal is the low-end baseline, Ultra is the full 3D scene"
         >
           {mode === "ultra" ? "✨ Ultra" : "🍃 Normal"}
         </button>
-        <button
-          className="vr-btn cls-vr"
-          style={!vrSupported ? { opacity: 0.45, cursor: "not-allowed" } : undefined}
-          title={vrSupported ? "Enter VR works on Meta Quest 3 and any WebXR headset" : "VR not detected open this page on a Meta Quest browser or connect a headset via Air Link"}
-          onClick={() => { if (vrSupported) { setMode("ultra"); store.enterVR(); } }}
-        >
-          🥽 VR
-        </button>
+        <ImmersiveVREntry store={store} title={site.name} className="vr-btn cls-vr" movementHelp={BUILDING_VR_HELP}/>
       </div>
 
       {/* orbit ⇄ walk */}
       <div className="campus-nav">
-        <button className={nav === "orbit" ? "campus-mode on" : "campus-mode"} onClick={() => setNav("orbit")}>
+        <button className={nav === "orbit" ? "campus-mode on" : "campus-mode"} onClick={() => {setNav("orbit"); setPlace(null); setOverviewReset(n => n + 1);}}>
           🛰️ Overview
         </button>
-        <button className={nav === "walk" ? "campus-mode on" : "campus-mode"} onClick={() => setNav("walk")}>
+        <button className={nav === "walk" ? "campus-mode on" : "campus-mode"} onPointerDown={e=>e.preventDefault()} onClick={() => setNav("walk")}>
           🚶 Walk
         </button>
       </div>
 
       {/* jump to a landmark */}
-      <div className="campus-places">
+      <div className="campus-places" role="navigation" aria-label="Campus locations">
         {SITE_BUILDINGS.map((p) => (
           <button
             key={p.id}
             className={place === p.id ? "campus-place on" : "campus-place"}
+            onPointerDown={e=>e.preventDefault()}
             onClick={() => goTo(p.id)}
           >
             {p.name}
@@ -332,23 +327,25 @@ export function BuildingsView({
         ))}
       </div>
 
-      {selected && (
+      {selected && !immersive && (
         <div className="campus-card">
           <div className="campus-card-head">
             <b>{selected.name}</b> <span className="khmer">{selected.khmer}</span>
             <button className="grove-x" onClick={() => setPlace(null)}>✕</button>
           </div>
           <p>{selected.english}</p>
+          <LocationGuide key={selected.id} experienceId="campus" locationId={selected.id} embedded onOpenChange={setGuideOpen}/>
           <button className="campus-open" onClick={() => onOpenBuilding(selected.id)}>
             Open building page →
           </button>
         </div>
       )}
 
-      {nav === "walk" && <WalkControls input={input} />}
-      {nav === "walk" && (
+      {!selected&&<LocationGuide experienceId="campus" locationId={site.id} hidden={immersive} onOpenChange={setGuideOpen}/>}
+      {nav === "walk" && !immersive && !guideOpen && <><WalkControls input={input} hint=""/><WalkActions input={input}/></>}
+      {nav === "walk" && !immersive && (
         <div className="campus-hint">
-          Drag to look · use the stick to walk · tap space to jump
+          WASD / joystick · Shift to run · Space to jump, press again for a second jump · Quest: left grip to run, A to jump, Y for guide
         </div>
       )}
     </div>
@@ -387,13 +384,6 @@ function Tappable({
       {children}
     </group>
   );
-}
-
-/** VR always presents the Ultra scene. */
-function VrImpliesUltra({ onEnter }: { onEnter: () => void }) {
-  const inXR = useXR((s) => s.session != null);
-  useEffect(() => { if (inXR) onEnter(); }, [inXR, onEnter]);
-  return null;
 }
 
 /* ---------------------------------------------------------------- world --- */

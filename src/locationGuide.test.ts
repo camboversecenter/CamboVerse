@@ -4,6 +4,15 @@ import { handleLocationGuide } from './worker/locationGuide';
 
 afterEach(()=>vi.unstubAllGlobals());
 describe('location-grounded guide previews',()=>{
+  it('provides location-specific, cautious context for all Wat Phnom details',async()=>{
+    for(const [id,title] of [['central-stupa','Great Stupa'],['main-vihara','Vihara'],['city-overlook','City Overlook']]){
+      const context=locationGuideContext('wat-phnom',id)!;
+      expect(context.title).toContain(title);expect(context.introduction).toContain('illustrative');
+      const result=await (await handleLocationGuide({experienceId:'wat-phnom',locationId:id,question:'What am I looking at?'},{})).json();
+      expect(result.text).toBe(context.introduction);expect(result.fallback).toBe(true);
+    }
+    expect(locationGuideContext('wat-phnom','unknown')).toBeNull();
+  });
   it('keeps all 27 room stops distinct and rejects unknown locations',()=>{
     for(let n=50;n<=76;n++) {
       const context=locationGuideContext('room-360',String(n).padStart(3,'0'))!;
@@ -14,6 +23,15 @@ describe('location-grounded guide previews',()=>{
     expect(locationGuideContext('room-360','061')!.introduction).toContain('windows');
     expect(locationGuideContext('room-360','999')).toBeNull();
     expect(locationGuideContext('staircase-3dgs','050')).toBeNull();
+  });
+  it('uses clock-specific notes and does not invent its installation date',async()=>{
+    const clock=locationGuideContext('clock-3dgs','flower-clock')!;
+    expect(clock.title).toContain('Flower Clock');
+    expect(savedLocationAnswer(clock,'What is the flower clock?').text).toContain('clock face');
+    expect(savedLocationAnswer(clock,'When was it built?').text).toContain('does not date the flower clock');
+    expect(locationGuideContext('clock-3dgs','naga-staircase')).toBeNull();
+    const answer=await (await handleLocationGuide({experienceId:'clock-3dgs',locationId:'flower-clock',question:'What is the flower clock?'},{})).json();
+    expect(answer.fallback).toBe(true);expect(answer.text).toContain('clock face');
   });
   it('never borrows temple history for a meeting room or invents room dates',()=>{
     const room=locationGuideContext('room-360','050')!;
@@ -40,16 +58,26 @@ describe('location-grounded guide previews',()=>{
     expect((await handleLocationGuide({experienceId:'room-360',locationId:'050',question:'x'.repeat(501)},{})).status).toBe(400);
   });
   it('uses server-owned notes for AI and falls back transparently on failure',async()=>{
-    const fetch=vi.fn().mockResolvedValueOnce(Response.json({content:[{type:'text',text:'This is a meeting-room display.'}]}))
+    const fetch=vi.fn().mockResolvedValueOnce(Response.json({candidates:[{content:{parts:[{text:'internal reasoning',thought:true},{text:'This is a meeting-room display.'}]}}]}))
       .mockResolvedValueOnce(new Response('',{status:503}));
     vi.stubGlobal('fetch',fetch);
     const request={experienceId:'room-360',locationId:'058',question:'Describe this spot',lang:'en'};
-    const result=await (await handleLocationGuide(request,{ANTHROPIC_API_KEY:'test-only'})).json();
+    const result=await (await handleLocationGuide(request,{GEMINI_API_KEY:'test-only'})).json();
     expect(result.fallback).toBe(false);
     const sent=JSON.parse(fetch.mock.calls[0][1].body);
-    expect(sent.system).toContain('Meeting room · In front of the screen');
-    expect(sent.system).toContain('Do not invent');
-    expect(sent.system).not.toContain('1372');
-    expect((await (await handleLocationGuide(request,{ANTHROPIC_API_KEY:'test-only'})).json()).fallback).toBe(true);
+    expect(fetch.mock.calls[0][0]).toContain('generativelanguage.googleapis.com');
+    expect(fetch.mock.calls[0][1].headers['x-goog-api-key']).toBe('test-only');
+    expect(sent.systemInstruction.parts[0].text).toContain('Meeting room · In front of the screen');
+    expect(sent.systemInstruction.parts[0].text).toContain('Do not invent');
+    expect(sent.systemInstruction.parts[0].text).not.toContain('1372');
+    expect(result.text).toBe('This is a meeting-room display.');
+    expect((await (await handleLocationGuide(request,{GEMINI_API_KEY:'test-only'})).json()).fallback).toBe(true);
+  });
+  it('does not expose the Gemini key and falls back when the provider returns no answer',async()=>{
+    const fetch=vi.fn().mockResolvedValue(Response.json({candidates:[]}));vi.stubGlobal('fetch',fetch);
+    const secret='test-key-private';
+    const response=await handleLocationGuide({experienceId:'clock-3dgs',locationId:'flower-clock',question:'What is the flower clock?'},{GEMINI_API_KEY:secret});
+    const text=await response.text();expect(text).not.toContain(secret);
+    const result=JSON.parse(text);expect(result.fallback).toBe(true);expect(result.text).toContain('clock face');
   });
 });

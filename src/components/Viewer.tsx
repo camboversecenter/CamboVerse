@@ -2,7 +2,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { Html } from "@react-three/drei";
 import { createXRStore, XR, useXR } from "@react-three/xr";
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Group, Vector3 } from "three";
 import { HeritageModel } from "./HeritageModel";
 import { HeritagePlaceholder } from "./HeritagePlaceholder";
@@ -27,8 +27,13 @@ import { captureWalkPosition } from '../captureWalk';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { ObjectHotspotMarkers } from './ObjectHotspots';
 import { STAIRCASE_OBJECT_ANCHORS } from '../objectHotspots';
-import { CaptureVREntry, CaptureVRMenu, type CaptureVRTour } from './CaptureVR';
-import { captureVRArrival } from '../captureVR';
+import { CaptureVREntry, CaptureVRMenu, ImmersiveVREntry, type CaptureVRTour } from './CaptureVR';
+import {IMMERSIVE_XR_OPTIONS,vrSimulationEnabled} from '../immersiveVR';
+import { captureVRArrival,captureVRScale } from '../captureVR';
+import {HeritageAmbienceButton,useHeritageAmbience} from './HeritageAmbience';
+import {VRCaptureGuide} from './VRCaptureGuide';
+import {VRBuildingGuide} from './VRBuildingGuide';
+import {BUILDING_VR_HELP} from '../buildingMovement';
 
 const ARTIFACT_OVERVIEW: Poi = { id: "overview", title: "Overview", info: "", target: [0, 1.08, 0], camera: [2.05, 1.72, 3.2] };
 
@@ -54,6 +59,10 @@ export function Viewer({
   onSelectCaptureObject,
   onCaptureFlightChange,
   vrTour,
+  buildingMovement=false,
+  buildingGuideId,
+  walkPaused=false,
+  onImmersiveChange,
   pois,
   activePoi = null,
   onSelectPoi,
@@ -83,6 +92,10 @@ export function Viewer({
   onSelectCaptureObject?: (id:string)=>void;
   onCaptureFlightChange?: (mode:CaptureFlightMode)=>void;
   vrTour?:CaptureVRTour;
+  buildingMovement?:boolean;
+  buildingGuideId?:string;
+  walkPaused?:boolean;
+  onImmersiveChange?:(active:boolean)=>void;
   pois?: Poi[];
   activePoi?: Poi | null;
   onSelectPoi?: (id: string) => void;
@@ -103,19 +116,23 @@ export function Viewer({
   /** Floating micro-animation (used for artifacts). */
   float?: boolean;
 }) {
-  // One XR store per viewer session; drives the optional VR mode. The device
-  // emulator is off (it pulls heavy room assets on localhost). The capture
-  // tour waits for an explicit entry click rather than offering a session.
-  const store = useMemo(() => createXRStore({ emulate: false, offerSession:vrTour?false:undefined, enterGrantedSession:vrTour?false:undefined }), []);
-  const [vrSupported, setVrSupported] = useState(false);
+  // The opt-in simulator is only available on the local development server.
+  const simulation=!!vrTour&&vrSimulationEnabled(import.meta.env.DEV,window.location.hostname,window.location.search);
+  const store = useMemo(() => createXRStore({...IMMERSIVE_XR_OPTIONS,emulate:simulation?{type:'metaQuest3',inject:true,syntheticEnvironment:false}:false}), [simulation]);
+  const ambience=useHeritageAmbience(!!vrTour,store);
   const [arSupported, setArSupported] = useState(false);
   const [detail, setDetail] = useState<"normal" | "ultra">(() => {
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
     return navigator.hardwareConcurrency <= 4 || memory <= 3 || Math.min(screen.width, screen.height) < 500 ? "normal" : "ultra";
   });
   const [immersive, setImmersive] = useState(false);
+  useEffect(()=>{onImmersiveChange?.(immersive);},[immersive,onImmersiveChange]);
   const [showParts, setShowParts] = useState(false);
   const [vrReset,setVRReset]=useState(0);
+  const [vrGuideOpen,setVRGuideOpen]=useState(false);
+  const [vrMenuOpen,setVRMenuOpen]=useState(false);
+  const onVRMenuChange=useCallback((open:boolean)=>{setVRMenuOpen(open);if(open)setVRGuideOpen(false);},[]);
+  useEffect(()=>{setVRGuideOpen(false);},[capture,immersive,vrReset]);
   const detailed = immersive || detail === "ultra";
   const capturePose = useMemo<Poi | null>(() => capture ? {
     id: 'capture-view', title: '3D capture', info: '',
@@ -130,7 +147,6 @@ export function Viewer({
     : overview?.camera ?? (aerial ? [12, 22, 30] : ultraModelUrl ? [2.05, 1.72, 3.2] : [5, 2.8, 14]);
   useEffect(() => {
     const xr = (navigator as Navigator & { xr?: { isSessionSupported(m: string): Promise<boolean> } }).xr;
-    xr?.isSessionSupported("immersive-vr").then(setVrSupported).catch(() => setVrSupported(false));
     xr?.isSessionSupported("immersive-ar").then(setArSupported).catch(() => setArSupported(false));
   }, []);
 
@@ -146,7 +162,7 @@ export function Viewer({
       {(heritageUltraUrl || capture) && !immersive && <div className="heritage-detail" role="group" aria-label="Scene detail">
         {(["normal", "ultra"] as const).map(tier => <button key={tier} aria-pressed={detail === tier} onClick={() => setDetail(tier)}>{tier === "normal" ? "Normal" : "Ultra"}</button>)}
       </div>}
-      {ultraModelUrl && <div style={{ position: "absolute", top: 18, right: 18, zIndex: 10, display: "flex", gap: 6 }} aria-label="Model detail">
+      {ultraModelUrl && <div style={{ position: "absolute", top: 70, right: 18, zIndex: 10, display: "flex", gap: 6 }} aria-label="Model detail">
         <button style={{ padding: "8px 12px", borderRadius: 18, background: "#18221c", color: "white", border: "1px solid #738175" }} aria-pressed={showParts} onClick={() => setShowParts(v => !v)}>{showParts ? "Hide parts" : "Show parts"}</button>
         {(["normal", "ultra"] as const).map((tier) => <button key={tier} style={{ position: "static", padding: "8px 12px", borderRadius: 18, border: "1px solid #738175", background: (detailed ? "ultra" : "normal") === tier ? "#324c36" : "#18221c", color: "white", cursor: "pointer" }} aria-pressed={(detailed ? "ultra" : "normal") === tier} disabled={immersive} onClick={() => setDetail(tier)}>{tier === "normal" ? "Normal" : "Ultra"}</button>)}
       </div>}
@@ -156,13 +172,10 @@ export function Viewer({
             👁️ Enter AR
           </button>
         )}
-        {vrSupported && !vrTour && (
-          <button className="vr-btn" onClick={() => store.enterVR()} style={{ background: "rgba(0,0,0,0.6)", color: "white", padding: "8px 16px", borderRadius: "20px", border: "1px solid white", cursor: "pointer" }}>
-            🥽 Enter VR
-          </button>
-        )}
       </div>
-      {vrTour&&<CaptureVREntry store={store} tour={vrTour}/>}
+      {vrTour?<CaptureVREntry store={store} tour={vrTour} onStartAmbience={ambience.start}/>:<ImmersiveVREntry store={store} title="Explore in VR" movementHelp={buildingMovement?BUILDING_VR_HELP:undefined}/>}
+      {simulation&&!immersive&&<div role="status" style={{position:'fixed',top:70,left:14,zIndex:80,padding:'8px 12px',borderRadius:10,background:'#513918',color:'#fff'}}>Local VR test mode · simulator loads if no headset is available. Press Enter VR and use the emulator controls.</div>}
+      {vrTour&&!immersive&&<HeritageAmbienceButton control={ambience}/>}
       <Canvas
         // Cap DPR so we don't over-render on high-density phone screens.
         dpr={!detailed ? 1 : [1, 2]}
@@ -199,7 +212,7 @@ export function Viewer({
 
         {capture?.walkAround && <CaptureAreaGround area={capture.walkAround}/>}
 
-        {capture && onSelectCaptureObject && <ObjectHotspotMarkers anchors={STAIRCASE_OBJECT_ANCHORS} onSelect={onSelectCaptureObject}/>}
+        {capture && onSelectCaptureObject && <ObjectHotspotMarkers key={vrReset} anchors={STAIRCASE_OBJECT_ANCHORS} onSelect={onSelectCaptureObject} vrScale={captureVRScale(capture)} vrPenhGuide vrHidden={vrMenuOpen||vrGuideOpen}/>}
 
         {/* Points of interest to walk between or a single info hotspot. */}
         {capture || (ultraModelUrl && !showParts) ? null : pois && pois.length && onSelectPoi ? (
@@ -215,8 +228,10 @@ export function Viewer({
 
         {/* VR player (thumbstick locomotion + glide-to-POI); harmless outside a session. */}
         <VRRig position={vrStart} poi={capturePose ?? activePoi} elevatedStops={terrainWalking || overviewOnly} area={capture?.walkAround}
-          capture={vrTour?capture:undefined} resetKey={vrReset}/>
-        {vrTour&&<CaptureVRMenu tour={vrTour} onReset={()=>setVRReset(v=>v+1)}/>}
+          capture={vrTour||buildingMovement?capture:undefined} resetKey={vrReset} buildingMovement={buildingMovement}/>
+        {buildingGuideId&&<VRBuildingGuide locationId={buildingGuideId} scale={capture?captureVRScale(capture):1}/>}
+        {vrTour&&<CaptureVRMenu tour={vrTour} onReset={()=>setVRReset(v=>v+1)} resetKey={vrReset} ambience={ambience} onGuide={()=>setVRGuideOpen(true)} onOpenChange={onVRMenuChange}/>}
+        {vrTour&&capture&&immersive&&vrGuideOpen&&vrTour.activeId&&<VRCaptureGuide key={vrTour.activeId} locationId={vrTour.activeId} scale={captureVRScale(capture)} onClose={()=>setVRGuideOpen(false)}/>}
         {/* Desktop/mobile controls suppressed while in a VR session. */}
         <Nav
           pose={capturePose ?? activePoi ?? overview ?? (ultraModelUrl ? ARTIFACT_OVERVIEW : null)}
@@ -229,6 +244,8 @@ export function Viewer({
           aerial={aerial}
           capture={capture}
           onFlightChange={onCaptureFlightChange}
+          allowSprint={buildingMovement}
+          paused={walkPaused}
           lookLimits={cleanCaptureActive ? capture?.cleanup?.lookLimits : undefined}
         />
         </XR>
@@ -316,6 +333,8 @@ function Nav({
   capture,
   lookLimits,
   onFlightChange,
+  allowSprint=false,
+  paused=false,
 }: {
   pose: Poi | null;
   fitRegion: boolean;
@@ -328,6 +347,8 @@ function Nav({
   capture?: PoiCapture;
   lookLimits?: NonNullable<PoiCapture['cleanup']>['lookLimits'];
   onFlightChange?: (mode:CaptureFlightMode)=>void;
+  allowSprint?:boolean;
+  paused?:boolean;
 }) {
   const inXR = useXR((s) => s.session != null);
   const size = useThree(s => s.size);
@@ -335,11 +356,12 @@ function Nav({
   const orbitLimit = pose ? viewpointOrbitLimit(fitRegion ? regionalOverviewCamera(pose, size.width / Math.max(1, size.height)) : pose.camera, pose.target, baseline) : baseline;
   if (inXR) return null;
   return mode === "walk" && walkInput ? (
-    capture?.walkAround ? <CaptureAreaControls area={capture.walkAround} input={walkInput} onFlightChange={onFlightChange}/> : capture?.walk ? (
+    capture?.walkAround ? <CaptureAreaControls area={capture.walkAround} input={walkInput} onFlightChange={onFlightChange} allowSprint={allowSprint} allowDoubleJump={allowSprint} enabled={!paused}/> : capture?.walk ? (
       <CaptureWalkControls
         input={walkInput}
         path={capture.walk}
         lookLimits={lookLimits}
+        onFlightChange={onFlightChange}
       />
     ) : <FirstPersonControls input={walkInput} terrainWalking={terrainWalking} start={walkStart} />
   ) : (

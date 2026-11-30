@@ -30,11 +30,15 @@ import { templateById } from "./ceremony";
 import { SPOTS } from "./spots";
 
 const ProvinceSongs = lazy(() => import('./components/ProvinceSongs'));
-const PanoramaTour = lazy(() => import('./components/PanoramaTour'));
+const PanoramaTour = import.meta.env.DEV ? lazy(() => import('./components/PanoramaTour')) : null;
+const VRInterfacePreview = import.meta.env.DEV ? lazy(() => import('./components/VRInterfacePreview')) : null;
 
 export function App() {
-  const [panoramaOpen,setPanoramaOpen] = useState(() => new URLSearchParams(window.location.search).get('view') === '360-test');
-  const [spotId, setSpotId] = useState<string | null>(null);
+  const [panoramaOpen,setPanoramaOpen] = useState(() => import.meta.env.DEV && new URLSearchParams(window.location.search).get('view') === '360-test');
+  const [spotId, setSpotId] = useState<string | null>(() => {
+    const requested=new URLSearchParams(window.location.search).get('site');
+    return SPOTS.some(spot=>spot.id===requested)?requested:null;
+  });
   const [provinceName, setProvinceName] = useState<string | null>(null);
   const [provinceSongsOpen, setProvinceSongsOpen] = useState(() => new URLSearchParams(window.location.search).get('view') === 'province-songs');
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -108,9 +112,10 @@ export function App() {
   const go = (next: string | null) => warp(() => setSpotId(next));
   const goProvince = (next: string | null) => warp(() => setProvinceName(next));
 
+  if(VRInterfacePreview&&new URLSearchParams(window.location.search).get('view')==='vr-ui')return <Suspense fallback={<p>Loading VR interface…</p>}><VRInterfacePreview/></Suspense>;
   return (
     <>
-      {panoramaOpen ? (
+      {panoramaOpen && PanoramaTour ? (
         <Suspense fallback={<p role="status">Loading 360° test tour…</p>}><PanoramaTour onBack={() => setPanoramaOpen(false)} /></Suspense>
       ) : provinceSongsOpen ? (
         <Suspense fallback={<p role="status" style={{ padding: 24 }}>Loading province collection…</p>}>
@@ -220,7 +225,7 @@ export function App() {
           onOpenCeremonies={() => setCeremoniesOpen(true)}
           onOpenBuildings={() => setBuildingsOpen(true)}
           onOpenProvinceSongs={() => setProvinceSongsOpen(true)}
-          onOpenPanorama={() => setPanoramaOpen(true)}
+          onOpenPanorama={import.meta.env.DEV ? () => setPanoramaOpen(true) : undefined}
         />
       )}
 

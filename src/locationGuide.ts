@@ -1,12 +1,14 @@
 /** Reviewed context for the two local guide previews. No image uploads or
  * inferred room history. The server resolves these IDs itself. */
 import { objectInfoFor } from './objectHotspots';
-export type GuideExperience = 'staircase-3dgs' | 'room-360';
+import {campusGuideContext} from './campusGuide';
+export type GuideExperience = 'wat-phnom' | 'staircase-3dgs' | 'clock-3dgs' | 'room-360' | 'campus';
 export type GuideSource = { title: string; url?: string };
-export type LocationFact = { question: string; keywords: string[]; text: string; sources: GuideSource[] };
+export type LocationFact = { question: string; keywords: string[]; text: string; textKhmer?:string; sources: GuideSource[] };
 export type LocationContext = {
   experienceId: GuideExperience; locationId: string; title: string;
   objectId?: string;
+  titleKhmer?:string; introductionKhmer?:string;
   introduction: string; facts: LocationFact[];
 };
 
@@ -28,6 +30,39 @@ const roomTitles = [
 ];
 
 function baseLocationGuideContext(experienceId: string, locationId: string): LocationContext | null {
+  if(experienceId==='campus')return campusGuideContext(locationId);
+  if(experienceId==='wat-phnom'&&locationId==='wat-phnom'){
+    const staircase=baseLocationGuideContext('staircase-3dgs','naga-staircase')!;
+    return {...staircase,experienceId:'wat-phnom',locationId:'wat-phnom',title:'Wat Phnom',
+      introduction:'Welcome to Wat Phnom in Phnom Penh. Ask about the site and the photographed staircase.',
+      facts:staircase.facts.slice(0,2)};
+  }
+  if(experienceId==='wat-phnom'){
+    const details:Record<string,{title:string;description:string}>={
+      'central-stupa':{title:'The Great Stupa',description:'This is an illustrative view of the Great Stupa at Wat Phnom. The model is simplified; detailed historical claims about this monument have not yet been verified in these guide notes.'},
+      'main-vihara':{title:'The Vihara',description:'This is an illustrative view of the vihara, the sanctuary hall at Wat Phnom. The model is simplified; detailed historical claims about the hall have not yet been verified in these guide notes.'},
+      'city-overlook':{title:'City Overlook',description:'This illustrative viewpoint looks out from Wat Phnom toward Phnom Penh. The surrounding landscape and skyline are simplified.'},
+    };
+    const detail=details[locationId];
+    if(detail){
+      const history=baseLocationGuideContext('staircase-3dgs','naga-staircase')!.facts[0];
+      return {experienceId:'wat-phnom',locationId,title:`Wat Phnom · ${detail.title}`,
+        introduction:detail.description,facts:[
+          {question:'What am I looking at?',keywords:['looking','see','view','location','place','building','stupa','vihara','overlook'],text:detail.description,sources:[{title:'CamboVerse · illustrative Wat Phnom model notes'}]},
+          {...history,text:'Wat Phnom’s traditional founding is dated to 1372 and linked to Daun Penh’s discovery of Buddha images. The National Museum of Cambodia records that the vihara was rebuilt several times, including in 1926. This founding story does not establish when this particular feature was built.'},
+        ]};
+    }
+  }
+  if (experienceId === 'clock-3dgs' && locationId === 'flower-clock') return {
+    experienceId, locationId, title: 'Wat Phnom · Flower Clock',
+    introduction: 'You are exploring the photographed flower clock near Wat Phnom in Phnom Penh. Ask about the clock, the site, or this capture.',
+    facts: [
+      {question:'What is the flower clock?',keywords:['clock','flower','face','hands','looking','see','feature'],text:'The capture shows a large clock face set into greenery near Wat Phnom. Its visible numerals and hands form the clock display. Verified details of this particular clock’s installation, designer and current operation have not been provided.',sources:[{title:'CamboVerse · flower clock capture notes'}]},
+      {question:'Tell me about Wat Phnom history',keywords:['history','historic','built','when','old','date','founded'],text:'Wat Phnom’s traditional founding is dated to 1372 and linked to Daun Penh’s discovery of Buddha images. The National Museum of Cambodia records that the vihara was rebuilt several times, including in 1926. This founding story does not date the flower clock.',sources:[museum]},
+      {question:'Why are some areas blurry?',keywords:['blur','blurry','missing','capture','scan','photo','quality'],text:'The clock is a reconstructed photo capture. Some views and surfaces are incomplete or blurred; clearer, overlapping photographs may help a future reconstruction.',sources:[{title:'CamboVerse · flower clock capture notes'}]},
+      {question:'How do I explore?',keywords:['move','walk','explore','control','turn','navigate'],text:'Walk around the outside of the clock and turn to look at it from different angles. In VR, use the left stick to move and the right stick to turn.',sources:[{title:'CamboVerse · flower clock capture notes'}]},
+    ],
+  };
   if (experienceId === 'staircase-3dgs' && locationId === 'naga-staircase') return {
     experienceId, locationId, title: 'Wat Phnom · Naga Staircase',
     introduction: 'You are exploring the photographed staircase at Wat Phnom in Phnom Penh. Ask me about the site’s history, the staircase, or this capture.',
