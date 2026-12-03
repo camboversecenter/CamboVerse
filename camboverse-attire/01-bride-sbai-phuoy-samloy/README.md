@@ -22,6 +22,7 @@ hairpins. This ensemble has **no chang kben** (p. 21).
 | `textures/` | fabric tiles drawn by code: gold sarabap; sbai and top with the «ចាក់ចន្ទ» lattice and «ផ្កាចន្ទ» flower |
 | `previews/` | renders of the model: eight angles and close-ups |
 | `build/` | the scripts that rebuild all of the above |
+| `sbai/` | the sbai phuoy on its own: GLB, full-length textures, previews, scripts ([README](./sbai/README.md)) |
 
 Each piece is its own object in the GLB (`KA3D_sbai_phuoy`, `KA3D_samloy`, `KA3D_belt`, …), so a viewer can
 highlight or hide one piece. The figure stands still, arms slightly away from the body; it has no skeleton yet.
