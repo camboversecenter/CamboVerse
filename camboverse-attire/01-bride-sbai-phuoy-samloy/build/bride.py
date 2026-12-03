@@ -194,43 +194,55 @@ def skirt_point(L, ang, z):
     return Vector((c[0] + math.cos(ang) * R[k, i], c[1] + math.sin(ang) * R[k, i], z)), R[k, i]
 
 def pleat_band(L, mat):
-    """the vertical band of folded pleats down the centre front of the samloy (PHOTO pp. 25, 33)."""
-    zs = np.linspace(L["waist"] + 0.01, 0.075 * L["H"] + 0.003, 50)
-    W, folds, depth = 0.075, 7, 0.010
-    nx = folds * 4 + 1
+    """the band of stacked pleats down the centre front of the samloy, under the buckle: flat, with fine horizontal
+    fold lines (PHOTO pp. 25, 33)."""
+    zs = np.linspace(L["waist"] - 0.03, 0.075 * L["H"] + 0.003, 260)
+    W = 0.075; nx = 9
     verts, uvs = [], []
     for j in range(nx):
         u = j / (nx - 1); x = -W / 2 + W * u
-        tri = abs(((u * folds) % 1.0) - 0.5) * 2  # 1 at fold ridges, 0 at valleys
-        for z in zs:
+        edge = 0.004 * (1 - min(1.0, min(u, 1 - u) / 0.12))          # the band's edges turn back to the skirt
+        for k, z in enumerate(zs):
             p, _ = skirt_point(L, -math.pi / 2 + x / 0.14, z)
-            verts.append((x + L["skirt_c"][0], p.y - 0.004 - depth * tri, z)); uvs.append((u * W / 0.30, (z - zs[-1]) / 0.30))
-    o = mesh_obj("KA3D_samloy_pleats", verts, grid_faces(nx, len(zs)), uvs, mat)
+            verts.append((x + L["skirt_c"][0], p.y - 0.009 + edge - 0.0025 * (k % 2), z)); uvs.append((u, k / 2))
+    o = mesh_obj("KA3D_samloy_pleats", verts, grid_faces(nx, len(zs)), uvs, mat, smooth=False)
     solidify(o, 0.002, -1); return o
 
+def waistband(L, tree, mat):
+    """the samloy's folded top: a plain silk band, a hand wide, showing between the sbai and the belt (PHOTO pp. 21, 25)."""
+    n = 96; zt, zb = L["waist"] + 0.02, L["waist"] - 0.02; rows = 9
+    verts, uvs = [], []
+    for r in range(rows):
+        z = zt + (zb - zt) * r / (rows - 1)
+        ring = ring_wrap(L, tree, z, 0.004 + 0.0025 * (r % 2), n)
+        for i in range(n): verts.append(ring[i]); uvs.append((i / n, r / (rows - 1)))
+    faces = [(r * n + i, r * n + (i + 1) % n, (r + 1) * n + (i + 1) % n, (r + 1) * n + i) for r in range(rows - 1) for i in range(n)]
+    o = mesh_obj("KA3D_samloy_waistband", verts, faces, uvs, mat); solidify(o, 0.003, 1); return o
+
 def waist_fan(L, mat):
-    """the fan of small pleats at the waist on her LEFT side, front (PHOTO pp. 22, 25) — what it is: tailor Q5."""
-    ang = -math.pi / 2 + 0.85  # front-left
-    base, _ = skirt_point(L, ang, L["waist"] - 0.02)
+    """the samloy's spare cloth folded into accordion pleats and pulled UP behind the belt at her LEFT waist, front:
+    it stands about a hand above the belt, leaning to her left (PHOTO p. 25) — what it is exactly: tailor Q5."""
+    ang = -math.pi / 2 + 0.50  # front-left, inside the fringe
+    base, _ = skirt_point(L, ang, L["waist"] - 0.045)
     out = Vector((math.cos(ang), math.sin(ang), 0)); side = Vector((-math.sin(ang), math.cos(ang), 0))
-    n, Rf, folds = 40, 0.11, 9
-    verts, faces, uvs = [base + out * 0.012], [], [(0.5, 0)]
+    n, Rf, folds = 48, 0.13, 12
+    verts, faces, uvs = [base + out * 0.016], [], [(0.5, 0)]
     for i in range(n + 1):
-        a = math.radians(-20) + math.radians(110) * i / n  # spread from below-sideways to above
+        a = math.radians(55) + math.radians(55) * i / n  # a narrow fan, nearly upright, leaning to her left
         tri = abs(((i / n * folds) % 1.0) - 0.5) * 2
         d = side * math.cos(a) + Vector((0, 0, 1)) * math.sin(a)
-        verts.append(base + d * Rf + out * (0.012 + 0.018 * tri)); uvs.append((i / n, 1))
+        verts.append(base + d * Rf * (0.9 + 0.1 * math.sin(math.pi * i / n)) + out * (0.026 + 0.012 * tri)); uvs.append((i / n, 1))
     for i in range(n): faces.append((0, i + 1, i + 2))
-    o = mesh_obj("KA3D_waist_fan", verts, faces, uvs, mat); solidify(o, 0.003, 0); return o
+    o = mesh_obj("KA3D_waist_fan", verts, faces, uvs, mat, smooth=False); solidify(o, 0.004, 0); o.modifiers.new("bev", "BEVEL").width = 0.0015; return o
 
 # ======================================================================= bodice (fitted, one-shouldered: right shoulder bare)
-def bodice(body, L, mat):
+def bodice(body, L, mat, name="KA3D_bodice", offset=0.006, top_drop=0.0, bottom_drop=0.03, thick=0.002, uv="cyl", band=None, front_only=False):
     bm = bmesh.new(); bm.from_mesh(body.data); bm.transform(body.matrix_world)
     bm.verts.ensure_lookup_table()
     dom, arm = L["dom"], L["arm"]
     sx = L["shoulder_L"]; H = L["H"]
     # diagonal top line: from under the RIGHT arm (x −, lower) to the LEFT shoulder top (x +, high)
-    p_r = Vector((-0.16, 0, L["neck_base_z"] - 0.15)); p_l = Vector((sx[0] + 0.03, 0, sx[2] + 0.03))
+    p_r = Vector((-0.16, 0, L["neck_base_z"] - 0.15 - top_drop)); p_l = Vector((sx[0] - 0.02, 0, sx[2] + 0.045 - top_drop))   # at the shoulder, next to the neck (PHOTO pp. 21, 25, 33)
     def below_line(v):
         t = (v.x - p_r.x) / (p_l.x - p_r.x); zl = p_r.z + (p_l.z - p_r.z) * np.clip(t, 0, 1)
         return v.z < zl
@@ -246,11 +258,19 @@ def bodice(body, L, mat):
     if nrm.z < 0: nrm = -nrm
     g = bm.verts[:] + bm.edges[:] + bm.faces[:]
     bmesh.ops.bisect_plane(bm, geom=g, plane_co=p_r, plane_no=nrm, clear_outer=True)
+    if band:
+        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=g, plane_co=p_r - nrm * band, plane_no=-nrm, clear_outer=True)
     g = bm.verts[:] + bm.edges[:] + bm.faces[:]
-    bmesh.ops.bisect_plane(bm, geom=g, plane_co=Vector((0, 0, L["waist"] - 0.03)), plane_no=Vector((0, 0, -1)), clear_outer=True)
+    bmesh.ops.bisect_plane(bm, geom=g, plane_co=Vector((0, 0, L["waist"] - bottom_drop)), plane_no=Vector((0, 0, -1)), clear_outer=True)
+    if front_only:      # the diagonal pass crosses the FRONT only; at the back it exists only on top of the left shoulder
+        cy = L["neck_c"][1]
+        dead = [f for f in bm.faces if any(v.co.y > cy + 0.02 and not (v.co.x > 0.02 and v.co.z > sx[2] - 0.06) for v in f.verts)]
+        bmesh.ops.delete(bm, geom=dead, context="FACES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
     bm.verts.ensure_lookup_table()
     bm.normal_update()
-    for v in bm.verts: v.co += v.normal * 0.006
+    for v in bm.verts: v.co += v.normal * offset
     # smooth the cleavage a little (a fitted top bridges between the breasts)
     for _ in range(4): bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
     uvl = bm.loops.layers.uv.new("UVMap") if not bm.loops.layers.uv else bm.loops.layers.uv[0]
@@ -258,35 +278,36 @@ def bodice(body, L, mat):
     for f in bm.faces:
         for lp in f.loops:
             p = lp.vert.co; a = math.atan2(p.x - c[0], -(p.y - c[1]))
-            lp[uvl].uv = (a * 0.14 / 0.12, p.z / 0.12)
-    me = bpy.data.meshes.new("KA3D_bodice"); bm.to_mesh(me); bm.free()
-    for vg in []: pass
-    o = bpy.data.objects.new("KA3D_bodice", me); bpy.context.scene.collection.objects.link(o)
+            if uv == "cyl":
+                lp[uvl].uv = (a * 0.14 / 0.12, p.z / 0.12)
+            else:   # sbai cloth: v across its width, measured down from the diagonal top edge (the border runs along it)
+                d = (Vector((p.x, 0, p.z)) - p_r).dot(nrm)          # ≤ 0 below the edge
+                lp[uvl].uv = (a * 0.15 / 0.84, 1.0 + d / 0.42)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     for p in me.polygons: p.use_smooth = True
-    o.data.materials.append(mat); solidify(o, 0.002, 1)
+    o.data.materials.append(mat); solidify(o, thick, 1)
     return o
 
 # ======================================================================= sbai phuoy (over the LEFT shoulder, end down the back)
 def sbai(L, mat, tree, fringe_mat):
     sx = L["shoulder_L"]; H = L["H"]
     piv = Vector((sx[0], sx[1], sx[2] - 0.07))  # inside the shoulder
-    z_front_end = L["waist"] - 0.11       # fringed front end hangs just below the belt, at the left hip (PHOTO p. 25)
+    z_front_end = piv.z - 0.045            # in front it only reaches the chest wrap (KA3D_sbai_wrap), which it continues
     z_back_end = 0.30 * H               # back end falls to about the back of the knee (PHOTO p. 21)
     # path stations (s along the sbai): front part (bottom → pivot height), over the shoulder (arc), back part
     st = []
-    for z in np.linspace(z_front_end, piv.z, 26): st.append(("front", z))
-    for a in np.linspace(-90, 90, 15)[1:-1]: st.append(("top", a))
-    for z in np.linspace(piv.z, z_back_end, 40): st.append(("back", z))
-    x_out = L["shoulder_x"] - 0.015                     # outer (arm-side) edge: never beyond the shoulder tip
+    for z in np.linspace(piv.z - 0.13, z_back_end, 40): st.append(("back", z))   # the shoulder part is the cape (sbai_cape)
+    x_out = L["shoulder_x"] + 0.035                     # hangs behind the left shoulder and arm
     def centre_w(kind, val):
         if kind == "front":
             t = (val - z_front_end) / (piv.z - z_front_end)  # 0 bottom → 1 shoulder
-            w = 0.125 - 0.025 * t
+            w = 0.12
         elif kind == "top":
-            w = 0.10
+            w = 0.12
         else:
             t = (piv.z - val) / (piv.z - z_back_end)          # 0 shoulder → 1 bottom
-            w = 0.10 + 0.16 * min(1, t * 1.8)
+            w = 0.17 + 0.03 * min(1, t * 1.8)
         return x_out - w / 2, w
     NV = 17
     rows = []
@@ -352,22 +373,268 @@ def sbai(L, mat, tree, fringe_mat):
     o = mesh_obj("KA3D_sbai_phuoy", verts, faces, uvs, mat)
     solidify(o, 0.004, 0)
     sub = o.modifiers.new("smooth", "SUBSURF"); sub.levels = 1; sub.render_levels = 2
-    # fringe along the FRONT end (row 0): thin strands hanging down
-    fr = []
+    return o, None, pts
+
+def sbai_cape(body, L, mat, fringe_mat, gold):
+    """the sbai where it lies over the LEFT shoulder: thick cloth covering the shoulder and the upper arm like a cape,
+    its fringed lower edge running from the chest brooch out to the arm (PHOTO pp. 21, 25, 33). Built as the stiff
+    'tent' (convex hull) over the shoulder, upper arm and left chest, open underneath."""
     import random; random.seed(3)
-    p0, p1 = pts[0][0], pts[0][-1]
-    nstr = 70
+    sx = L["shoulder_L"]; dom, arm = L["dom"], L["arm"]
+    bm = bmesh.new(); bm.from_mesh(body.data); bm.transform(body.matrix_world); bm.verts.ensure_lookup_table(); bm.normal_update()
+    bad = []
+    for v in bm.verts:
+        n = dom[v.index]
+        if n.startswith(("neck", "head")) or L["leg"][v.index] or any(k in n for k in ("lowerarm", "wrist", "finger", "metacarpal")) \
+           or (arm[v.index] and v.co.x < 0) or v.co.z > L["neck_base_z"] + 0.05 or v.co.z < L["waist"]:
+            bad.append(v)
+        else: v.co += v.normal * 0.028
+    bmesh.ops.delete(bm, geom=bad, context="VERTS")
+    # the wrap's top edge (same line as in bodice()) → inner boundary A and lower edge B of the cape, in the x–z plane
+    p_r = Vector((-0.16, 0, L["neck_base_z"] - 0.15 - 0.014)); p_l = Vector((sx[0] - 0.02, 0, sx[2] + 0.045 - 0.014))
+    zl = lambda x: p_r.z + (p_l.z - p_r.z) * (x - p_r.x) / (p_l.x - p_r.x)
+    N = Vector((sx[0] - 0.035, 0, zl(sx[0] - 0.035) + 0.01)); B = Vector((0.050, 0, L["waist"] + 0.035))
+    ua = np.array([c for c, n in zip(L["co"], dom) if n.startswith("upperarm") and c[0] > 0])
+    ez = sx[2] - 0.21; E = Vector((float(ua[np.abs(ua[:, 2] - ez) < 0.02][:, 0].max()) + 0.03, 0, ez))
+    def plane(P, Q, keep):            # plane through P,Q (and the Y axis); normal pointing to the side that is REMOVED
+        d = (Q - P).normalized(); n = Vector((-d.z, 0, d.x))
+        if n.dot(keep - P) > 0: n = -n
+        return P, n
+    # one sheet with the chest wrap: its upper edge IS the wrap's neckline (just under the border), its lower edge the fringed diagonal
+    q_r = Vector((p_r.x, 0, p_r.z - 0.022)); q_l = Vector((p_l.x, 0, p_l.z - 0.022))
+    I0 = Vector((0.010, 0, L["neck_base_z"] + 0.02)); I1 = Vector((0.050, 0, L["waist"]))
+    planes = [plane(I0, I1, Vector((0.3, 0, L["waist"] + 0.2))), plane(B, E, Vector((0.1, 0, 2.0)))]
+    for pc, pn in planes:
+        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=g, plane_co=pc, plane_no=pn, clear_outer=True)
+    pts = [v.co.copy() for v in bm.verts]; bm.free()
+    hb = bmesh.new()
+    for p in pts: hb.verts.new(p)
+    r = bmesh.ops.convex_hull(hb, input=hb.verts[:])
+    bmesh.ops.delete(hb, geom=list({e for e in r["geom_interior"] + r["geom_unused"] if isinstance(e, bmesh.types.BMVert)}), context="VERTS")
+    on = lambda v, k: abs((v.co - planes[k][0]).dot(planes[k][1])) < 0.0015
+    low = [v.co.copy() for v in hb.verts if on(v, 1)]
+    hb.normal_update()
+    dead = [f for f in hb.faces if any(all(on(v, k) for v in f.verts) and abs(f.normal.dot(planes[k][1])) > 0.9 for k in (0, 1))]
+    bmesh.ops.delete(hb, geom=dead, context="FACES")
+    bmesh.ops.delete(hb, geom=[v for v in hb.verts if not v.link_faces], context="VERTS")
+    # finer, even faces so the thick cloth shades smoothly
+    bmesh.ops.triangulate(hb, faces=hb.faces[:])
+    for _ in range(3):
+        long_e = [e for e in hb.edges if e.calc_length() > 0.02]
+        if not long_e: break
+        bmesh.ops.subdivide_edges(hb, edges=long_e, cuts=1); bmesh.ops.triangulate(hb, faces=hb.faces[:])
+    inner = [v for v in hb.verts if not v.is_boundary]
+    for _ in range(3): bmesh.ops.smooth_vert(hb, verts=inner, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    # UV: u along the sbai (front → over the shoulder → back), v across it (neck side → arm side)
+    piv = Vector((sx[0], sx[1], sx[2] - 0.07)); R = 0.09
+    xs = [v.co.x for v in hb.verts]; x0, x1 = min(xs), max(xs); W = x1 - x0
+    uvl = hb.loops.layers.uv.new("UVMap")
+    def s_of(p):
+        if p.z < piv.z: return (-(math.pi / 2) * R - (piv.z - p.z)) if p.y < piv.y else ((math.pi / 2) * R + (piv.z - p.z))
+        return R * math.atan2(p.y - piv.y, p.z - piv.z)
+    for f in hb.faces:
+        for lp in f.loops:
+            p = lp.vert.co; dB = (E - B).normalized()
+            dist = -(p - planes[1][0]).dot(planes[1][1])      # up from the fringed edge: the border band runs along it
+            lp[uvl].uv = (((p - B).dot(dB) + 0.7 * p.y) / 0.84, min(0.93, 0.005 + dist / 0.42))
+    hb.verts.ensure_lookup_table(); hb.verts.index_update()
+    pin_i = [v.index for v in hb.verts if v.is_boundary and on(v, 0)]
+    low_i = [v.index for v in hb.verts if v.is_boundary and on(v, 1) and not on(v, 0)]
+    me = bpy.data.meshes.new("KA3D_sbai_cape"); hb.to_mesh(me); hb.free()
+    o = bpy.data.objects.new("KA3D_sbai_cape", me); bpy.context.scene.collection.objects.link(o)
+    for p in me.polygons: p.use_smooth = True
+    o.data.materials.append(mat)
+    # thick but soft cloth: it lies ON the shoulder and upper arm (PHOTO pp. 21, 25) and only bridges the gap between
+    # chest and arm. Pull every point down to the body, except where the body is far below (the bridge).
+    tb = bvh_of([body])
+    for v in o.data.vertices:
+        near, nrm, idx, dist = tb.find_nearest(v.co)
+        if near is None: continue
+        w = min(1.0, max(0.0, 1.0 - (dist - 0.035) / 0.04))
+        d = (v.co - near); d = d.normalized() if d.length > 1e-6 else nrm
+        v.co = v.co.lerp(near + d * 0.018, w)
+    o.data.update()
+    solidify(o, 0.004, 1)
+    sm = o.modifiers.new("soft", "SMOOTH"); sm.factor = 0.5; sm.iterations = 4
+    # fringe along the FRONT lower edge
+    low = [o.data.vertices[i].co.copy() for i in low_i]
+    yc = sum(p.y for p in low) / len(low)
+    front = sorted([p for p in low if p.y < yc], key=lambda p: p.x)
+    chain = [front[0]]
+    for p in front[1:]:
+        if p.x - chain[-1].x > 0.004: chain.append(p)
     fv, ff = [], []
+    seg = [(chain[i], chain[i + 1]) for i in range(len(chain) - 1)]
+    tot = sum((b - a).length for a, b in seg); nstr = int(tot / 0.0035)
     for k in range(nstr):
-        t = (k + 0.5) / nstr
-        top = p0.lerp(p1, t); ln = 0.085 + random.uniform(-0.01, 0.01)
+        d = (k + 0.5) / nstr * tot
+        for a, b_ in seg:
+            l = (b_ - a).length
+            if d <= l: top = a.lerp(b_, d / l); break
+            d -= l
+        if top.x < B.x + 0.03: continue
+        ln = 0.075 + random.uniform(-0.008, 0.008)
+        sway = Vector((random.uniform(-0.004, 0.004), random.uniform(-0.003, 0.0), 0))
+        b = len(fv)
+        for (dx, dy) in ((-0.0012, 0), (0.0012, 0), (0, -0.0015)):
+            fv.append(top + Vector((dx, dy - 0.002, 0.004))); fv.append(top + Vector((dx, dy - 0.002, -ln)) + sway)
+        ff += [(b, b + 1, b + 3, b + 2), (b + 2, b + 3, b + 5, b + 4), (b + 4, b + 5, b + 1, b)]
+    fo = mesh_obj("KA3D_sbai_fringe", fv, ff, None, fringe_mat, smooth=False)
+    # the gold brooch where the cape's edge meets the chest
+    c = min(chain, key=lambda p: abs(p.x - (B.x + 0.02))) ; zc = L["neck_base_z"] - 0.10; xc = 0.045
+    c = cast_in(bvh_of([o]), Vector((xc, -1.0, zc)), Vector((xc, 0.2, zc)), 0.006) or Vector((xc, c.y - 0.01, zc)); objs = []
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.026, depth=0.006, vertices=40, location=c, rotation=(math.radians(90), 0, 0)); objs.append(bpy.context.object)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, segments=12, ring_count=8, location=c + Vector((math.cos(a) * 0.020, -0.004, math.sin(a) * 0.020)))
+        pe = bpy.context.object; pe.scale = (1.0, 0.45, 0.6); pe.rotation_euler = (0, -a, 0); objs.append(pe)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.010, location=c + Vector((0, -0.005, 0))); dm = bpy.context.object; dm.scale = (1, 0.6, 1); objs.append(dm)
+    for q in objs: q.data.materials.append(gold)
+    br = join(objs, "KA3D_sbai_brooch"); L["brooch"] = c.copy()
+    return o, fo, br
+
+def sbai_end_flap(L, mat, tree, fringe_mat):
+    """the fringed end of the sbai showing at her LEFT waist, lying over the belt (PHOTO pp. 25, 33)."""
+    import random; random.seed(3)
+    x0, x1 = 0.025, L["shoulder_x"] - 0.03
+    z1, z0 = L["waist"] + 0.07, L["waist"] - 0.055
+    NX, NZ = 13, 8
+    verts, uvs, grid = [], [], []
+    for i in range(NX):
+        x = x0 + (x1 - x0) * i / (NX - 1); col = []
+        for k in range(NZ):
+            z = z1 + (z0 - z1) * k / (NZ - 1)
+            p = cast_in(tree, Vector((x, -1.0, z)), Vector((x, 0.05, z)), 0.012) or Vector((x, -0.12, z))
+            col.append(p)
+        ymin = min(q.y for q in col)                      # a thick end piece hangs flat from its most forward point
+        for k, q in enumerate(col):
+            q = Vector((q.x, min(q.y, ymin + 0.004 * (NZ - 1 - k)), q.z)); col[k] = q
+            verts.append(q); uvs.append((i / (NX - 1) * (x1 - x0) / 0.84, 0.02 + 0.22 * (NZ - 1 - k) / (NZ - 1)))
+        grid.append(col)
+    flap = mesh_obj("KA3D_sbai_end", verts, grid_faces(NX, NZ), uvs, mat); solidify(flap, 0.004, 0)
+    fv, ff = [], []
+    nstr = 64
+    for k in range(nstr):
+        t = (k + 0.5) / nstr; fi = t * (NX - 1); i = min(NX - 2, int(fi))
+        top = grid[i][-1].lerp(grid[i + 1][-1], fi - i); ln = 0.085 + random.uniform(-0.01, 0.01)
         sway = Vector((random.uniform(-0.004, 0.004), random.uniform(-0.003, 0.0), 0))
         b = len(fv)
         for (dx, dy) in ((-0.0012, 0), (0.0012, 0), (0, -0.0015)):
             fv.append(top + Vector((dx, dy, 0))); fv.append(top + Vector((dx, dy, -ln)) + sway)
         ff += [(b, b + 1, b + 3, b + 2), (b + 2, b + 3, b + 5, b + 4), (b + 4, b + 5, b + 1, b)]
     fo = mesh_obj("KA3D_sbai_fringe", fv, ff, None, fringe_mat, smooth=False)
-    return o, fo, pts
+    return fo
+
+def sbai_cloth(L, emb_m, plain_m, tree, fringe_mat, gold, front=True, z_back_f=0.30):
+    """the sbai phuoy as ONE long rectangular cloth (owner's photo + MoCFA pp. 21, 25, 33):
+    a long narrow rectangle, bead-embroidered over its WHOLE length (owner's photo of one on the embroidery frame).
+    One end (fringe on the short end) hangs in FRONT from the LEFT shoulder across the chest to about the waist;
+    the cloth gathers over the left shoulder and the rest falls down the back to about the knee."""
+    import random; random.seed(5)
+    sx = L["shoulder_L"]; H = L["H"]
+    piv = Vector((sx[0], sx[1], sx[2] - 0.07))
+    z_end = L["waist"] + 0.085                 # the fringed end, just above the belt
+    z_back = z_back_f * H
+    xo = L["shoulder_x"] + 0.035               # outer (arm-side) long edge
+    st = []
+    if front:
+        for z in np.linspace(z_end, piv.z, 26): st.append(("front", z))
+        for a in np.linspace(-90, 90, 13)[1:-1]: st.append(("top", a))
+    else:
+        for a in np.linspace(-30, 90, 9)[:-1]: st.append(("top", a))
+    for z in np.linspace(piv.z, z_back, 40): st.append(("back", z))
+    W_TOP, W_FRONT, W_BACK = 0.115, 0.34, (0.22 if not front else 0.34)
+    def edges(kind, val):
+        if kind == "front":
+            t = (val - z_end) / (piv.z - z_end)          # 0 at the end → 1 at the shoulder: the cloth gathers on the shoulder
+            w = W_FRONT - (W_FRONT - W_TOP) * t ** 1.3
+        elif kind == "top": w = W_TOP
+        else:
+            t = (piv.z - val) / (piv.z - z_back); w = W_TOP + (W_BACK - W_TOP) * min(1, t * 2.2)
+        return xo - w, xo
+    NV = 21
+    rows = []
+    for kind, val in st:
+        x0, x1 = edges(kind, val); row = []
+        for j in range(NV):
+            x = x0 + (x1 - x0) * j / (NV - 1)
+            if kind == "front": o, tgt = Vector((x, -1.0, val)), Vector((x, piv.y, val))
+            elif kind == "back": o, tgt = Vector((x, 1.0, val)), Vector((x, piv.y, val))
+            else:
+                a = math.radians(val); d = Vector((0, math.sin(a), math.cos(a)))
+                o, tgt = Vector((x, piv.y, piv.z)) + d * 1.0, Vector((x, piv.y, piv.z))
+            row.append((o, tgt))
+        rows.append((kind, val, row))
+    D = np.full((len(rows), NV), np.nan)
+    for i, (kind, val, row) in enumerate(rows):
+        for j, (o, tgt) in enumerate(row):
+            d = (tgt - o); dist = d.length; d.normalize()
+            hit = tree.ray_cast(o, d, dist)[0]
+            if hit is not None: D[i, j] = (hit - o).length
+    for i in range(len(rows)):
+        r = D[i]
+        if np.isnan(r).all(): r[:] = 1.0 - 0.02
+        idx = np.where(~np.isnan(r))[0]; r[np.isnan(r)] = np.interp(np.where(np.isnan(r))[0], idx, r[idx])
+    Dw = D.copy()
+    for i in range(len(rows)):
+        k = 1 if rows[i][0] == "top" else 4
+        for j in range(NV): Dw[i, j] = D[i, max(0, j - k): j + k + 1].min()
+    kinds = [k for k, _, _ in rows]
+    fi = [i for i, k in enumerate(kinds) if k == "front"][::-1]      # shoulder → end: below the bust the cloth hangs straight
+    for n, i in enumerate(fi[1:], 1): Dw[i] = np.minimum(Dw[i], Dw[fi[n - 1]] + 0.006)
+    bi = [i for i, k in enumerate(kinds) if k == "back"]
+    for n, i in enumerate(bi[1:], 1): Dw[i] = np.minimum(Dw[i], Dw[bi[n - 1]] + 0.004)
+    D2 = Dw.copy()
+    for i in range(len(rows)): D2[i] = Dw[max(0, i - 2): i + 3].min(0)
+    pts = []
+    for i, (kind, val, row) in enumerate(rows):
+        pts.append([o + (tgt - o).normalized() * (D2[i, j] - 0.012) for j, (o, tgt) in enumerate(row)])
+    verts, uvs = [], []; s_len = 0.0; prev = None
+    for rp in pts:
+        mid = rp[NV // 2]
+        if prev is not None: s_len += (mid - prev).length
+        prev = mid
+        for j, p in enumerate(rp): verts.append(p); uvs.append((s_len / 0.45 * 2, j / (NV - 1)))
+    faces, fmat = [], []
+    for i in range(len(pts) - 1):
+        for j in range(NV - 1):
+            a = i * NV + j; faces.append((a, a + NV, a + NV + 1, a + 1)); fmat.append(0)
+    o = mesh_obj("KA3D_sbai_phuoy", verts, faces, uvs, emb_m)
+    o.data.materials.append(plain_m)
+    for p, m in zip(o.data.polygons, fmat): p.material_index = m
+    solidify(o, 0.004, 0)
+    md = o.modifiers["thick"]; md.material_offset = 1; md.material_offset_rim = 1      # the inner side: plain satin lining
+    sub = o.modifiers.new("smooth", "SUBSURF"); sub.levels = 1; sub.render_levels = 2
+    # fringe on the SHORT END of the decorated panel
+    end = pts[0] if front else pts[-1]; fv, ff = [], []
+    seg = [(end[i], end[i + 1]) for i in range(NV - 1)]; tot = sum((q - p).length for p, q in seg); nstr = int(tot / 0.0035)
+    for k in range(nstr):
+        d = (k + 0.5) / nstr * tot
+        for p, q in seg:
+            l = (q - p).length
+            if d <= l: top = p.lerp(q, d / l); break
+            d -= l
+        ln = 0.075 + random.uniform(-0.008, 0.008)
+        sway = Vector((random.uniform(-0.004, 0.004), random.uniform(-0.004, 0.0), 0))
+        bb = len(fv)
+        for (dx, dy) in ((-0.0012, 0), (0.0012, 0), (0, -0.0015)):
+            fv.append(top + Vector((dx, dy - 0.003, 0.004))); fv.append(top + Vector((dx, dy - 0.003, -ln)) + sway)
+        ff += [(bb, bb + 1, bb + 3, bb + 2), (bb + 2, bb + 3, bb + 5, bb + 4), (bb + 4, bb + 5, bb + 1, bb)]
+    fo = mesh_obj("KA3D_sbai_fringe", fv, ff, None, fringe_mat, smooth=False)
+    if not front: return o, fo, None
+    # gold brooch on the panel, near the neck (PHOTO p. 25)
+    zc = L["neck_base_z"] - 0.10; xc = 0.075
+    c = cast_in(bvh_of([o]), Vector((xc, -1.0, zc)), Vector((xc, 0.2, zc)), 0.004) or Vector((xc, -0.15, zc)); objs = []
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.024, depth=0.006, vertices=40, location=c, rotation=(math.radians(90), 0, 0)); objs.append(bpy.context.object)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0075, segments=12, ring_count=8, location=c + Vector((math.cos(a) * 0.019, -0.004, math.sin(a) * 0.019)))
+        pe = bpy.context.object; pe.scale = (1.0, 0.45, 0.6); pe.rotation_euler = (0, -a, 0); objs.append(pe)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.009, location=c + Vector((0, -0.005, 0))); dm = bpy.context.object; dm.scale = (1, 0.6, 1); objs.append(dm)
+    for q in objs: q.data.materials.append(gold)
+    br = join(objs, "KA3D_sbai_brooch"); L["brooch"] = c.copy()
+    return o, fo, br
 
 # ======================================================================= belt + buckle
 def ring_wrap(L, tree, z, offset, n=96, cx=None, cy=None, zfun=None):
@@ -382,7 +649,7 @@ def ring_wrap(L, tree, z, offset, n=96, cx=None, cy=None, zfun=None):
     return pts
 
 def belt(L, tree, gold):
-    z = L["waist"] - 0.015; h = 0.045; n = 96
+    z = L["waist"] - 0.045; h = 0.05; n = 96
     lo = ring_wrap(L, tree, z - h / 2, 0.004, n); hi = ring_wrap(L, tree, z + h / 2, 0.004, n)
     verts = []; uvs = []
     for i in range(n): verts += [lo[i], hi[i]]; uvs += [(i / n * 12, 0), (i / n * 12, 1)]
@@ -435,11 +702,12 @@ def chains_chheang(L, tree, gold):
     sx = L["shoulder_L"]; out = []
     for k in range(3):
         off = 0.035 * k
-        a = Vector((sx[0] - 0.02 - off * 0.3, 0, sx[2] - 0.02 - off))
-        b = Vector((-0.15, 0, L["waist"] + 0.02 - off * 0.6))
+        bc = L["brooch"]                       # from the brooch down to her RIGHT hip, over the belt (PHOTO p. 25)
+        a = Vector((bc.x - 0.01 - off * 0.2, 0, bc.z - 0.02))
+        b = Vector((-0.135 + off * 0.5, 0, L["waist"] - 0.10 - off * 0.8))
         pts = []
         for t in np.linspace(0, 1, 40):
-            p = a.lerp(b, t); p.z -= 0.035 * math.sin(math.pi * t)  # slight sag
+            p = a.lerp(b, t); p.z -= 0.02 * math.sin(math.pi * t)  # slight sag
             q = cast_in(tree, Vector((p.x, -1, p.z)), Vector((p.x, 0.1, p.z)), 0.006 + 0.002 * k)
             if q is not None: pts.append(q)
         if len(pts) > 2: out.append(beads_along(pts, 0.0032, gold, f"KA3D_khsae_chheang_{k+1}"))
@@ -596,21 +864,52 @@ def build():
     bod_m = mat_tex("KA3D_bodice", "bodice", sheen=0.2, bump=0.5)
     fringe_m = mat_basic("KA3D_fringe", (0.95, 0.74, 0.32), metal=0.6, rough=0.45)
     tb = bvh_of([body])
-    sk = samloy(L, sarabap, tb); pl = pleat_band(L, sarabap)
-    bo = bodice(body, L, bod_m)
+    sk = samloy(L, sarabap, tb); pl = pleat_band(L, mat_basic("KA3D_samloy_pleat_silk", (0.80, 0.52, 0.14), metal=0.3, rough=0.4, sheen=0.4))
+    bo = bodice(body, L, mat_basic("KA3D_blouse_silk", (0.90, 0.76, 0.42), metal=0.15, rough=0.35, sheen=0.4))
     # the sbai must not climb onto the arms: a copy of the body without the arms (the shoulder cap stays)
     bmt = bmesh.new(); bmt.from_mesh(body.data)
     armv = {v.index for v in bmt.verts if (L["arm"][v.index] and "shoulder01" not in L["dom"][v.index]) or v.co.z > L["neck_base_z"] + 0.03}
     bmesh.ops.delete(bmt, geom=[f for f in bmt.faces if any(v.index in armv for v in f.verts)], context="FACES")
     tme = bpy.data.meshes.new("_trunk"); bmt.to_mesh(tme); bmt.free()
     trunk = bpy.data.objects.new("_trunk", tme); bpy.context.scene.collection.objects.link(trunk)
+    # the sbai's chest wrap: its top edge runs from under the RIGHT arm up to the LEFT shoulder (PHOTO pp. 21, 23, 25, 33)
+    sbaiw_m = mat_tex("KA3D_sbai_phuoy_wide", "sbaiw", sheen=0.2, bump=0.6)
     t_base = bvh_of([trunk, sk, bo, pl])
-    bl = belt(L, t_base, gold)
-    t_all = bvh_of([trunk, sk, bo, pl, bl])
-    sb, fr, _ = sbai(L, sbai_m, t_all, fringe_m)
-    t_out = bvh_of([trunk, sk, bo, pl, sb])
+    silk = mat_basic("KA3D_samloy_silk_plain", (0.78, 0.50, 0.12), metal=0.35, rough=0.36, sheen=0.4)
+    wb = waistband(L, t_base, silk)
+    t_wb = bvh_of([trunk, sk, bo, pl, wb])
+    bl = belt(L, t_wb, gold)
+    t_all = bvh_of([trunk, sk, bo, pl, wb, bl])
+    sbai_plain = mat_basic("KA3D_sbai_lining_satin", (0.88, 0.87, 0.82), metal=0.2, rough=0.25, sheen=0.5)
+    # the sbai as it is put on (owner's how-to video): 1) once round the chest, level, waist to under the bust;
+    # 2) up the back to the LEFT shoulder, down diagonally across the chest and round again — its top edge from
+    # under the RIGHT arm up to the LEFT shoulder; 3) the long end over the left shoulder, down the back behind the arm.
+    t_bo = bvh_of([trunk, bo])
+    rows = 12; zs = np.linspace(L["waist"] + 0.005, L["waist"] + 0.17, rows); n = 128
+    va, ua = [], []
+    for r, z in enumerate(zs):
+        ring = ring_wrap(L, t_bo, z, 0.010, n)
+        for i in range(n + 1): va.append(ring[i % n]); ua.append((i / n * 0.84 / 0.84 * 2.5, r / (rows - 1) * 0.42))
+    fa = [(r * (n + 1) + i, r * (n + 1) + i + 1, (r + 1) * (n + 1) + i + 1, (r + 1) * (n + 1) + i) for r in range(rows - 1) for i in range(n)]
+    wa = mesh_obj("KA3D_sbai_wrap_level", va, fa, ua, sbaiw_m); solidify(wa, 0.004, 1)
+    wb2 = bodice(body, L, sbaiw_m, name="KA3D_sbai_wrap_diagonal", offset=0.026, top_drop=0.0, bottom_drop=0.0, thick=0.004, uv="sbai", band=0.30, front_only=True)
+    t_wr = bvh_of([trunk, bo, wa, wb2, sk, pl, wb, bl])
+    sb, fr, _ = sbai_cloth(L, sbai_plain, sbai_m, t_wr, fringe_m, gold, front=False, z_back_f=0.40)   # base = lining (body side), outer shell = embroidery
+    sb.modifiers["thick"].material_offset_rim = 0
+    # gold brooch on the chest (PHOTO p. 25)
+    zc = L["neck_base_z"] - 0.11; xc = 0.05
+    c = cast_in(bvh_of([wb2]), Vector((xc, -1.0, zc)), Vector((xc, 0.2, zc)), 0.004) or Vector((xc, -0.15, zc)); objs = []
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.026, depth=0.006, vertices=40, location=c, rotation=(math.radians(90), 0, 0)); objs.append(bpy.context.object)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, segments=12, ring_count=8, location=c + Vector((math.cos(a) * 0.020, -0.004, math.sin(a) * 0.020)))
+        pe = bpy.context.object; pe.scale = (1.0, 0.45, 0.6); pe.rotation_euler = (0, -a, 0); objs.append(pe)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.010, location=c + Vector((0, -0.005, 0))); dm = bpy.context.object; dm.scale = (1, 0.6, 1); objs.append(dm)
+    for q in objs: q.data.materials.append(gold)
+    br = join(objs, "KA3D_sbai_brooch"); L["brooch"] = c.copy()
+    t_out = bvh_of([trunk, sk, bo, pl, wa, wb2, sb, wb, bl])
     bpy.data.objects.remove(trunk)
-    fan = waist_fan(L, sarabap)
+    fan = waist_fan(L, silk)
     ch = chains_chheang(L, t_out, gold)
     pn = pendant_necklace(L, t_out, gold)
     er = earrings(L, gold); bg = bangles(L, gold, silver); an = anklets(L, gold)

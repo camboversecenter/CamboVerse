@@ -1,0 +1,14 @@
+{
+  "ultra": {
+    "bytes": 10449200,
+    "triangles": 119070,
+    "meshes": 34,
+    "texture_px": 1024
+  },
+  "normal": {
+    "bytes": 3448300,
+    "triangles": 46962,
+    "meshes": 34,
+    "texture_px": 512
+  }
+}

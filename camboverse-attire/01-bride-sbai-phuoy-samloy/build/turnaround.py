@@ -21,7 +21,7 @@ m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.36,
 fl.data.materials.append(m); fl.is_shadow_catcher = True
 ang = math.radians(float(A.get("angle", 0))); shot = A.get("shot", "full")
 shots = {"full": (Vector((0, 0, H * 0.5)), 4.6, 50), "sbai": (Vector((0.05, 0, H * 0.72)), 1.9, 70),
-         "jewel": (Vector((0, 0, H * 0.80)), 1.5, 85), "back_hair": (Vector((0, 0, H * 0.88)), 1.3, 85), "waist": (Vector((0.0, 0, H * 0.58)), 1.4, 85)}
+         "jewel": (Vector((0, 0, H * 0.80)), 1.5, 85), "back_hair": (Vector((0, 0, H * 0.88)), 1.3, 85), "waist": (Vector((0.0, 0, H * 0.66)), 1.4, 85), "back": (Vector((0.08, 0, H * 0.55)), 2.6, 70), "shoulder": (Vector((0.09, 0, H * 0.81)), 1.1, 85), "wrist": (Vector((0.20, 0, H * 0.53)), 1.0, 85), "feet": (Vector((0.0, 0, H * 0.06)), 1.6, 85)}
 tgt, dist, lens = shots[shot]
 # camera orbits; angle 0 looks at her front (she faces −Y); positive angles go toward her LEFT side (+X)
 d = Vector((math.sin(ang), -math.cos(ang), 0))
@@ -37,3 +37,15 @@ def area(off, energy, size, col=(1, 1, 1)):
     l.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
 area((1.8, 3.0, 1.6), 420, 3.0, (1.0, 0.97, 0.92)); area((-2.2, 2.2, 0.6), 150, 3.5); area((-0.8, -2.5, 1.8), 260, 1.5, (1.0, 0.95, 0.85))
 sc.view_settings.view_transform = "Standard"
+
+# optional sway for a preview video: {"sway": 38} turns the view front → her left → front → her right → front over the frame range
+if A.get("sway"):
+    f0, f1 = int(A.get("frame_start", 1)), int(A.get("frame_end", 1)); amp = math.radians(float(A["sway"]))
+    piv = bpy.data.objects.new("pivot", None); sc.collection.objects.link(piv); piv.location = (tgt.x, tgt.y, 0)
+    bpy.context.view_layer.update()
+    for o in [cam] + [o for o in sc.objects if o.type == "LIGHT"]:
+        mw = o.matrix_world.copy(); o.parent = piv; o.matrix_world = mw
+    sc.frame_start, sc.frame_end = f0, f1
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / max(1, f1 - f0)
+        piv.rotation_euler = (0, 0, amp * math.sin(2 * math.pi * t)); piv.keyframe_insert("rotation_euler", frame=f)

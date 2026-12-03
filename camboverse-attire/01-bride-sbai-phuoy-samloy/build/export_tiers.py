@@ -22,8 +22,8 @@ def reduce_to(target):
         sel(o); m = o.modifiers.new("lod", "DECIMATE"); m.ratio = r; bpy.ops.object.modifier_apply(modifier=m.name)
 def export(tier, tex):
     for im in bpy.data.images:
-        if im.size[0] > tex and im.size[0] > 0:
-            f = tex / max(im.size); im.scale(max(1, int(im.size[0] * f)), max(1, int(im.size[1] * f)))
+        if min(im.size) > tex and im.size[0] > 0:   # long strips (the 40 x 240 cm sbai) keep their width at tex px
+            f = tex / min(im.size); im.scale(max(1, int(im.size[0] * f)), max(1, int(im.size[1] * f)))
     for x in bpy.context.scene.objects: x.select_set(x in objs)
     path = os.path.join(out, f"{name}-{tier}.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True, export_yup=True,

@@ -46,8 +46,8 @@ def flower_mask(u, v, big_r, small_r, rot=0.0, petal_w=0.42):
 # ------------------------------------------------------------------ 1. sarabap (samloy)
 def sarabap(n=1024):
     x, y = np.mgrid[0:n, 0:n].astype(np.float32)
-    w = weave(n, 8, 0.25)
-    ground = np.array([0.62, 0.42, 0.12]); gold = np.array([0.98, 0.80, 0.40])
+    w = weave(n, 8, 0.10)
+    ground = np.array([0.78, 0.50, 0.10]); gold = np.array([0.98, 0.78, 0.36])
     col = ground[None, None, :] * w[..., None]
     metal = np.zeros((n, n)); height = np.zeros((n, n))
     P = n / 8  # diamond repeat: 8 motifs across the tile
@@ -56,12 +56,13 @@ def sarabap(n=1024):
         cu = ((x / P + off) % 1.0) - 0.5; cv = ((y / P + off) % 1.0) - 0.5
         m, r = flower_mask(cu, cv, 0.30 if off == 0 else 0.16, 0.18 if off == 0 else 0.09)
         mm = m.astype(np.float32)
+        mm = mm * 0.30
         col = col * (1 - mm[..., None]) + (gold[None, None, :] * (0.85 + 0.15 * w[..., None])) * mm[..., None]
         metal = np.maximum(metal, mm * 0.7); height = np.maximum(height, mm * 0.6)
     # thin diagonal gold lines framing the diamonds (supplementary weft)
     d1 = np.abs(((x + y) / P) % 1.0 - 0.5) < 0.025
     d2 = np.abs(((x - y) / P) % 1.0 - 0.5) < 0.025
-    ln = (d1 | d2).astype(np.float32) * 0.8
+    ln = (d1 | d2).astype(np.float32) * 0.15
     col = col * (1 - ln[..., None]) + gold[None, None, :] * ln[..., None]
     metal = np.maximum(metal, ln * 0.6)
     rough = 0.55 - 0.2 * metal
@@ -112,16 +113,17 @@ def lattice(n, cells, ground, line_col, flower_col, centre_col, bead_px):
         col[d] = flower_col; metal[d] = 0.75; height[d] = 0.6
     return col, metal, height
 
-def sbai(nl=1024, nw=512):
-    """ribbon texture: u (x) along the sbai, v (y) across. Border bands on both long edges."""
-    ground = np.array([0.70, 0.48, 0.14]); line_col = np.array([0.98, 0.90, 0.66]); flower_col = np.array([1.0, 0.80, 0.38])
+def sbai(nl=1024, nw=512, cells=4, band_f=0.11, stem="sbai", bead_px=4.5):
+    """ribbon texture: u (x) along the sbai, v (y) across. Border bands on both long edges.
+    stem "sbaiw": the same cloth at full width (more, smaller cells) for the wide chest wrap."""
+    ground = np.array([0.74, 0.55, 0.16]); line_col = np.array([0.96, 0.95, 0.90]); flower_col = np.array([1.0, 0.80, 0.30])
     centre = np.array([0.97, 0.97, 0.95])
-    col, metal, height = lattice(nw, 4, ground, line_col, flower_col, centre, bead_px=4.5)
+    col, metal, height = lattice(nw, cells, ground, line_col, flower_col, centre, bead_px=bead_px)
     col = np.concatenate([col, col], 1); metal = np.concatenate([metal, metal], 1); height = np.concatenate([height, height], 1)  # nw × 2nw
     H = nw; Wd = col.shape[1]
     y, x = np.mgrid[0:H, 0:Wd].astype(np.float32)
-    band = 0.11 * H
-    gold = np.array([0.95, 0.76, 0.34]); dark = np.array([0.45, 0.28, 0.06])
+    band = band_f * H
+    gold = np.array([0.88, 0.66, 0.20]); dark = np.array([0.93, 0.91, 0.84])
     for edge in (0, 1):
         dy = y if edge == 0 else (H - 1 - y)
         inb = dy < band
@@ -133,24 +135,24 @@ def sbai(nl=1024, nw=512):
             bb = (np.abs(dy - band * row) < 3.2) & ((x % 9) < 6)
             col[bb] = np.array([0.98, 0.93, 0.75]); metal[bb] = 0.9; height[bb] = 0.9
     rough = 0.5 - 0.25 * metal
-    save("sbai_col.png", col); save("sbai_metal.png", metal); save("sbai_rough.png", rough); save("sbai_height.png", height)
+    save(f"{stem}_col.png", col); save(f"{stem}_metal.png", metal); save(f"{stem}_rough.png", rough); save(f"{stem}_height.png", height)
 
 def bodice(n=1024):
-    ground = np.array([0.80, 0.58, 0.20]); line_col = np.array([0.93, 0.93, 0.90]); flower_col = np.array([1.0, 0.82, 0.42])
-    col, metal, height = lattice(n, 6, ground, line_col, flower_col, np.array([0.97, 0.97, 0.97]), bead_px=4.0)
+    ground = np.array([0.82, 0.62, 0.24]); line_col = np.array([0.98, 0.80, 0.36]); flower_col = np.array([0.93, 0.93, 0.90])
+    col, metal, height = lattice(n, 7, ground, line_col, flower_col, np.array([1.0, 0.78, 0.30]), bead_px=4.0)
     rough = 0.5 - 0.25 * metal
     save("bodice_col.png", col); save("bodice_metal.png", metal); save("bodice_rough.png", rough); save("bodice_height.png", height)
 
 def pack_orm():
     """glTF-standard packed map per fabric: R = 1 (no occlusion), G = roughness, B = metallic."""
-    for stem in ("sarabap", "sbai", "bodice"):
+    for stem in ("sarabap", "sbai", "sbaiw", "bodice"):
         r = np.asarray(Image.open(os.path.join(OUT, f"{stem}_rough.png")).convert("L"))
         m = np.asarray(Image.open(os.path.join(OUT, f"{stem}_metal.png")).convert("L"))
         Image.fromarray(np.dstack([np.full_like(r, 255), r, m]), "RGB").save(os.path.join(OUT, f"{stem}_orm.png"))
 
 def normal_maps(strength=2.0):
     """tangent-space normal map (OpenGL / glTF convention, +Y up) from each height map; tileable (wrapped differences)."""
-    for stem in ("sarabap", "sbai", "bodice"):
+    for stem in ("sarabap", "sbai", "sbaiw", "bodice"):
         h = np.asarray(Image.open(os.path.join(OUT, f"{stem}_height.png")).convert("L")).astype(np.float32) / 255
         h = (h + np.roll(h, 1, 0) + np.roll(h, -1, 0) + np.roll(h, 1, 1) + np.roll(h, -1, 1)) / 5  # soften the steps
         dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * strength
@@ -159,4 +161,4 @@ def normal_maps(strength=2.0):
         save(f"{stem}_nrm.png", n * 0.5 + 0.5)
 
 if __name__ == "__main__":
-    sarabap(); sbai(); bodice(); pack_orm(); normal_maps(); print("textures ->", OUT)
+    sarabap(); sbai(); sbai(nw=1024, cells=10, band_f=0.05, stem="sbaiw", bead_px=4.0); bodice(); pack_orm(); normal_maps(); print("textures ->", OUT)

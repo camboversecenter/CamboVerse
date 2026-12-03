@@ -2,7 +2,7 @@
   "id": "01-bride-sbai-phuoy-samloy",
   "title": "The bride: sbai phuoy + samloy",
   "kmNote": "Khmer names are given only where the Ministry reference gives them; null means the Khmer term still needs a specialist.",
-  "status": "draft v1",
+  "status": "draft v2",
   "occasion": "wedding only (the Preah Thong Taong Sbai ensemble, 'Grand Attire')",
   "source": "Ministry of Culture and Fine Arts, Traditional Khmer Wedding, 2026 (MoCFA 2026), pp. 20-25, 33-34",
   "authority": "MoCFA 2026. Where another style rule disagrees, the booklet wins.",
@@ -19,8 +19,8 @@
       "km": "ស្បៃភួយ",
       "roman": "sbai phuoy",
       "page": "25, 33",
-      "what": "thick rectangular wedding scarf, gold, bead-embroidered; over the LEFT shoulder, its end falling down the back",
-      "certainty": "type, colour, shoulder and back fall: booklet. Size and drape: estimate"
+      "what": "thick rectangular wedding scarf, gold, bead-embroidered; 240 cm, folded lengthwise to 22 cm (both borders show), wrapped once round the waist, up across the front, over the LEFT shoulder, its end falling straight down the back",
+      "certainty": "type, colour, shoulder and back fall: booklet. Way of wearing: a dresser's demonstration. Size: estimate. Drape: cloth simulation"
     },
     {
       "object": "KA3D_sbai_fringe",
@@ -29,6 +29,14 @@
       "page": "25, 33 (photos)",
       "what": "fringe on the front end of the sbai",
       "certainty": "seen in photos; length is an estimate"
+    },
+    {
+      "object": "KA3D_sbai_brooch",
+      "km": null,
+      "roman": "sbai brooch",
+      "page": "25 (photo)",
+      "what": "round gold brooch pinning the sbai on the chest",
+      "certainty": "seen in photos; shape is a placeholder"
     },
     {
       "object": "KA3D_samloy",
@@ -45,14 +53,6 @@
       "page": "25, 33 (photos)",
       "what": "narrow band of folded pleats down the centre front of the samloy",
       "certainty": "seen in photos; construction unknown"
-    },
-    {
-      "object": "KA3D_waist_fan",
-      "km": null,
-      "roman": "waist pleat fan",
-      "page": "22, 25 (photos)",
-      "what": "small fan of pleats at the waist on her left side",
-      "certainty": "seen in photos; what it is made from is a tailor question"
     },
     {
       "object": "KA3D_bodice",
@@ -151,9 +151,14 @@
     "en": "Khmer bride in the traditional wedding 'Grand Attire': a thick gold sbai phuoy with bead embroidery in a diamond lattice with four-petal flowers, draped over her LEFT shoulder with its end falling down her back; a fitted gold top, right shoulder bare; an ankle-length samloy tube skirt of gold sarabap brocaded silk with a pleated band down the centre front (not chang kben); a gold belt with a large round buckle; three gold khsae chheang chains across the body, a pendant necklace, long gold drop earrings, stacked gold bangles on both wrists, gold anklets; a sleek updo with a gold fan of flower-tipped hairpins around the bun. Hand-woven silk with a soft sheen, not satin. No text on the cloth, no modern chains, zips or buttons."
   },
   "models": {
-    "normal": "models/bride-sbai-phuoy-samloy-v1-normal.glb",
-    "ultra": "models/bride-sbai-phuoy-samloy-v1-ultra.glb",
-    "stats": "models/bride-sbai-phuoy-samloy-v1.stats.json"
+    "normal": "models/bride-sbai-phuoy-samloy-v2-normal.glb",
+    "ultra": "models/bride-sbai-phuoy-samloy-v2-ultra.glb",
+    "stats": "models/bride-sbai-phuoy-samloy-v2.stats.json",
+    "v1": {
+      "normal": "models/bride-sbai-phuoy-samloy-v1-normal.glb",
+      "ultra": "models/bride-sbai-phuoy-samloy-v1-ultra.glb",
+      "stats": "models/bride-sbai-phuoy-samloy-v1.stats.json"
+    }
   },
   "license": {
     "garmentsTexturesRendersData": "CC-BY-4.0",
