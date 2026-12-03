@@ -1,0 +1,164 @@
+{
+  "id": "01-bride-sbai-phuoy-samloy",
+  "title": "The bride: sbai phuoy + samloy",
+  "kmNote": "Khmer names are given only where the Ministry reference gives them; null means the Khmer term still needs a specialist.",
+  "status": "draft v1",
+  "occasion": "wedding only (the Preah Thong Taong Sbai ensemble, 'Grand Attire')",
+  "source": "Ministry of Culture and Fine Arts, Traditional Khmer Wedding, 2026 (MoCFA 2026), pp. 20-25, 33-34",
+  "authority": "MoCFA 2026. Where another style rule disagrees, the booklet wins.",
+  "figure": {
+    "kind": "generic adult mannequin, not a real person",
+    "heightM": 1.56,
+    "facing": "-Y in Blender, +Z in glTF",
+    "herLeft": "+X"
+  },
+  "units": "metres",
+  "pieces": [
+    {
+      "object": "KA3D_sbai_phuoy",
+      "km": "ស្បៃភួយ",
+      "roman": "sbai phuoy",
+      "page": "25, 33",
+      "what": "thick rectangular wedding scarf, gold, bead-embroidered; over the LEFT shoulder, its end falling down the back",
+      "certainty": "type, colour, shoulder and back fall: booklet. Size and drape: estimate"
+    },
+    {
+      "object": "KA3D_sbai_fringe",
+      "km": null,
+      "roman": "sbai fringe",
+      "page": "25, 33 (photos)",
+      "what": "fringe on the front end of the sbai",
+      "certainty": "seen in photos; length is an estimate"
+    },
+    {
+      "object": "KA3D_samloy",
+      "km": "សំពត់សម្លុយចរបាប់",
+      "roman": "sampot samloy sarabap",
+      "page": "19, 25, 33",
+      "what": "straight tube skirt of gold-brocaded silk, to the ankle; not tucked between the legs",
+      "certainty": "garment and silk: booklet. Circumference and length: estimate"
+    },
+    {
+      "object": "KA3D_samloy_pleats",
+      "km": null,
+      "roman": "front pleat band",
+      "page": "25, 33 (photos)",
+      "what": "narrow band of folded pleats down the centre front of the samloy",
+      "certainty": "seen in photos; construction unknown"
+    },
+    {
+      "object": "KA3D_waist_fan",
+      "km": null,
+      "roman": "waist pleat fan",
+      "page": "22, 25 (photos)",
+      "what": "small fan of pleats at the waist on her left side",
+      "certainty": "seen in photos; what it is made from is a tailor question"
+    },
+    {
+      "object": "KA3D_bodice",
+      "km": null,
+      "roman": "fitted blouse",
+      "page": "20",
+      "what": "close-fitting top under the sbai; right shoulder bare as the Ministry's photos show",
+      "certainty": "'fitted blouse': booklet. Cut and fastening: estimate"
+    },
+    {
+      "object": "KA3D_belt",
+      "km": null,
+      "roman": "gold belt",
+      "page": "21",
+      "what": "gold belt of studded plaques with a large round buckle at centre front",
+      "certainty": "gold or silver belt: booklet. Shape: from photos"
+    },
+    {
+      "object": "KA3D_khsae_chheang_1..3",
+      "km": "ខ្សែឆៀង",
+      "roman": "khsae chheang",
+      "page": "21",
+      "what": "three or more decorative chains across the upper body",
+      "certainty": "name and count: booklet. Path and link motifs: placeholder"
+    },
+    {
+      "object": "KA3D_pendant_necklace",
+      "km": "ខ្សែកបន្តោងជី",
+      "roman": "khsae kor bantaung chi",
+      "page": "21",
+      "what": "pendant necklace",
+      "certainty": "name: booklet. Pendant shape: placeholder"
+    },
+    {
+      "object": "KA3D_earring_L, KA3D_earring_R",
+      "km": null,
+      "roman": "earrings",
+      "page": "21",
+      "what": "long tiered gold drop earrings",
+      "certainty": "shape from photos, simplified"
+    },
+    {
+      "object": "KA3D_bangle_L1..5, KA3D_bangle_R1..5",
+      "km": "ស្លឹកទេស, ចិញ្ចៀនក្រង, កងនរ, កន្ត្រម, កងរាក់",
+      "roman": "slek tes, chenhchien krang, kang nhor, kantrom, kang reak",
+      "page": "21",
+      "what": "stacked bangles and bracelets on both wrists",
+      "certainty": "names: booklet. Which shape carries which name: unknown, shapes are placeholders"
+    },
+    {
+      "object": "KA3D_anklet_L1..2, KA3D_anklet_R1..2",
+      "km": "កងនរ, កងទងឆ្លុក",
+      "roman": "kang nhor, kang taong chhuk",
+      "page": "21",
+      "what": "gold anklets",
+      "certainty": "names: booklet. Shapes: placeholders"
+    },
+    {
+      "object": "KA3D_hair, KA3D_hair_bun, KA3D_hair_fan",
+      "km": null,
+      "roman": "updo with decorative hairpins",
+      "page": "21, 22",
+      "what": "sleek updo with a bun at the back and a gold fan of flower-tipped pins around it",
+      "certainty": "updo and hairpins: booklet. Fan shape: from photos, simplified"
+    }
+  ],
+  "motifs": [
+    {
+      "km": "ក្រឡាគំ",
+      "roman": "krola kom",
+      "what": "the two geometric patterns that decorate a sbai",
+      "page": "34"
+    },
+    {
+      "km": "ចាក់ចន្ទ",
+      "roman": "chak chan",
+      "what": "diamond lattice",
+      "texture": "textures/sbai_col.png, textures/bodice_col.png"
+    },
+    {
+      "km": "ផ្កាចន្ទ",
+      "roman": "phka chan",
+      "what": "four-petal flower set inside each lattice cell",
+      "texture": "textures/sbai_col.png, textures/bodice_col.png"
+    }
+  ],
+  "notInThisLook": [
+    "chang kben (MoCFA 2026 p. 21)",
+    "crown",
+    "modern link chains, zips, buttons, satin shine",
+    "text or letters on cloth",
+    "dress elements of other countries"
+  ],
+  "prompt": {
+    "use": "words for an image model; attach a render from previews/ as the outfit reference",
+    "en": "Khmer bride in the traditional wedding 'Grand Attire': a thick gold sbai phuoy with bead embroidery in a diamond lattice with four-petal flowers, draped over her LEFT shoulder with its end falling down her back; a fitted gold top, right shoulder bare; an ankle-length samloy tube skirt of gold sarabap brocaded silk with a pleated band down the centre front (not chang kben); a gold belt with a large round buckle; three gold khsae chheang chains across the body, a pendant necklace, long gold drop earrings, stacked gold bangles on both wrists, gold anklets; a sleek updo with a gold fan of flower-tipped hairpins around the bun. Hand-woven silk with a soft sheen, not satin. No text on the cloth, no modern chains, zips or buttons."
+  },
+  "models": {
+    "normal": "models/bride-sbai-phuoy-samloy-v1-normal.glb",
+    "ultra": "models/bride-sbai-phuoy-samloy-v1-ultra.glb",
+    "stats": "models/bride-sbai-phuoy-samloy-v1.stats.json"
+  },
+  "license": {
+    "garmentsTexturesRendersData": "CC-BY-4.0",
+    "body": "CC0-1.0",
+    "buildScripts": "Apache-2.0"
+  },
+  "credit": "CamboVerse Attire — CamboVerse Center (CC BY 4.0)"
+}
