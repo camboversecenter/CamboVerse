@@ -185,7 +185,7 @@ s_back = s[n_before_back]
 kk = np.full(NS, int(round((0.40 - W) / P_CELL)))   # one fold all along
 print('WIDTH shown min %.2f max %.2f' % (wid.min(), wid.max()), 'off at', [(round(float(ss[i]), 2), round(float(wid[i]), 3)) for i in np.where(np.abs(wid - W) > 0.012)[0]][:30], 'diag/shoulder/back start', round(s[n_lvl_end], 2), round(s[n_diag_end], 2), round(s[n_before_back], 2))
 uvs = None
-lining = BR.mat_basic("KA3D_sbai_lining_satin", (0.62, 0.61, 0.58), metal=0.45, rough=0.45, sheen=0.3)   # dull silver, like the video
+lining = BR.mat_basic("KA3D_sbai_lining_satin", tuple(A.get("lining", (0.62, 0.61, 0.58))), metal=0.45, rough=0.45, sheen=0.3)   # phuoy: dull silver, like the video; other sbai types pass their own
 emb = BR.mat_tex("KA3D_sbai_phuoy_moc", "sbaiF", sheen=0.2, bump=0.6)
 sb = BR.mesh_obj("KA3D_sbai_phuoy", verts, faces, uvs, None)
 sb.data.materials.append(emb); sb.data.materials.append(lining)
@@ -259,7 +259,7 @@ new = bpy.data.meshes.new_from_object(sb.evaluated_get(dg)); new.name = "KA3D_sb
 old = sb.data; sb.modifiers.remove(cl); sb.data = new; bpy.data.meshes.remove(old)
 body.modifiers.remove(body.modifiers["collide"]); bpy.data.objects.remove(proxy)
 z = np.array([v.co.z for v in new.vertices]); print("SIM done: free end lowest z %.3f" % z.min())
-BR.solidify(sb, 0.006, 1); md = sb.modifiers["thick"]; md.material_offset = 1; md.material_offset_rim = 0   # thick, heavily beaded cloth (MoCFA p. 33)
+BR.solidify(sb, float(A.get("thick", 0.006)), 1); md = sb.modifiers["thick"]; md.material_offset = 1; md.material_offset_rim = 0   # thick, heavily beaded cloth (MoCFA p. 33)
 sb.modifiers.new("smooth", "SUBSURF").levels = 1
 
 # ------------------------------------------------------------------ fringe on the hanging end (gold, 4 cm)
@@ -267,15 +267,16 @@ fringe = bpy.data.materials.get("KA3D_fringe") or BR.mat_basic("KA3D_fringe", (0
 end = [sb.matrix_world @ new.vertices[(NS - 1) * M + j].co for j in range(M)]
 prev = [sb.matrix_world @ new.vertices[(NS - 2) * M + j].co for j in range(M)]
 fv, ff = [], []
-for k in range(48):
+for k in (range(48) if A.get("fringe", True) else ()):   # only the phuoy has the gold fringe
     t = k / 47 * (M - 1); j = min(int(t), M - 2); f = t - j
     p = end[j].lerp(end[j + 1], f); q = prev[j].lerp(prev[j + 1], f); d = (p - q).normalized()
     side = (end[j + 1] - end[j]).normalized() * 0.0012
     b = len(fv); fv += [p - side, p + side, p + d * 0.04 + side, p + d * 0.04 - side]; ff.append((b, b + 1, b + 2, b + 3))
-BR.mesh_obj("KA3D_sbai_fringe", fv, ff, None, fringe, smooth=False)
+if fv: BR.mesh_obj("KA3D_sbai_fringe", fv, ff, None, fringe, smooth=False)
 
 # brooch onto the new chest layer
 br = ob.get("KA3D_sbai_brooch")
+if br and not A.get("brooch", True): bpy.data.objects.remove(br); br = None
 if br:
     tb = BR.bvh_of([sb])
     bc = sum((br.matrix_world @ v.co for v in br.data.vertices), Vector()) / len(br.data.vertices)

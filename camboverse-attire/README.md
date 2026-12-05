@@ -45,6 +45,6 @@ Files over 50 MB never go in the repo; they are attached to a GitHub Release ins
 |---|---|---|---|
 | 01 | [The bride: «ស្បៃភួយ» sbai phuoy + «សម្លុយ» samloy](./01-bride-sbai-phuoy-samloy/) | MoCFA 2026, pp. 20–25, 33–34 | 📝 draft v2 |
 | 02 | The groom: «អាវផាយ» av phay + «អាវកការ» av kot kar + samloy or chang kben | MoCFA 2026, pp. 26–28 | ⏳ not started |
-| 03+ | The other six sbai types (khviel, chhiang, tat, thom, chib phli, leat) | MoCFA 2026, pp. 32–33 | ⏳ not started |
+| 03 | [The seven types of sbai](./03-sbai-seven-types/) (khviel, chhiang, tat, thom, chib phli, phuoy, leat) | MoCFA 2026, pp. 32–33 | 📝 draft v1 |
 
 Status key: ⏳ not started · 📝 draft · 🔎 specialist review · 📦 released
