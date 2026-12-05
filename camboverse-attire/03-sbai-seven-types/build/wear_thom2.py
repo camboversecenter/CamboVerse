@@ -58,8 +58,8 @@ z_arm = shL.z - 0.15
 # The back is not shown in the booklet: we let it hang to the same mid-shin level as the side panel (open question).
 from PIL import Image
 shL = Vector(L["shoulder_L"]); tip_x = L["shoulder_x"]; wz = L["waist"]; nbz = L["neck_base_z"]
-HW = 0.21                                     # half width across the shoulders (the booklet photo: the cape reaches both shoulder tips)
-M = 23; XS = np.linspace(-HW, HW, M)
+HW = float(A.get("hw", 0.235))                                      # half width across the shoulders (the booklet photo: the cape reaches both shoulder tips)
+M = 47; XS = np.linspace(-HW, HW, M); HWB = min(HW, 0.205)
 t_sh = BR.bvh_of([body, ob["KA3D_bodice"]])
 def hit(tree, a, b, off):
     return BR.cast_in(tree, Vector(a), Vector(b), off)
@@ -69,7 +69,7 @@ prev = None
 for z in np.arange(z_apex, z_ft + 1e-6, 0.02):             # 1) front, from the V's point up to the shoulders
     r = []
     for k, x in enumerate(XS):
-        q = hit(t_all, (x, -0.8, z), (x, 0.3, z), 0.012)
+        q = hit(t_all, (x, -0.8, z), (x, 0.3, z), float(A.get("front_off", 0.02)))   # the stiff beaded front stands a little off the body
         r.append(q if q is not None else (prev[k] if prev else Vector((x, -0.10, z))))
     rows.append(r); kind.append(0); prev = r
 yF = float(np.mean([p.y for p in rows[-1]]))
@@ -81,8 +81,8 @@ for t in np.linspace(0, 1, 12)[1:-1]:                       # 2) over both shoul
     y = yF + (yB - yF) * t; r = []
     for x in XS:
         q = hit(t_sh, (x, y, shL.z + 0.30), (x, y, shL.z - 0.30), -0.012)
-        zz = q.z if q is not None else shL.z - 0.05
-        r.append(Vector((x, y, min(max(zz, shL.z - 0.10), shL.z + 0.03))))
+        zz = q.z if q is not None else shL.z - 0.01           # past the shoulder tip: the stiff corner stays level (booklet photo)
+        r.append(Vector((x, y, min(max(zz, shL.z - 0.06), shL.z + 0.005))))   # a flat, straight top edge: no points up the neck
     rows.append(r); kind.append(1)
 yflat = None
 for z in np.arange(shL.z - 0.03, z_bot - 1e-6, -0.02):     # 3) back: hangs straight from the shoulder blades to the ankles
@@ -99,6 +99,7 @@ print("THOM cape: front %.2f m, shoulders %.2f m, back %.2f m" % (s_ft, s_bt - s
 def is_cloth(x, sv):
     if sv <= s_ft:                                          # V: full width at the shoulders, a point at the waist
         return abs(x) <= HW * (sv / s_ft) + 1e-6 and not (((x / 0.075) ** 2 + ((sv - s_nk) / 0.12) ** 2) < 1)
+    if sv > s_bt + 0.04 and abs(x) > HWB + 1e-6: return False   # the back (not shown in the booklet) stays clear of the arms
     return not (((x / 0.075) ** 2 + ((sv - s_nk) / 0.12) ** 2) < 1)
 def edge_dist(x, sv):                                       # cm to the nearest cut edge (for the gold border)
     ds = [HW - abs(x), S - sv]
@@ -110,25 +111,28 @@ def edge_dist(x, sv):                                       # cm to the nearest 
 TX = A.get("tex_out"); os.makedirs(TX, exist_ok=True); PX = 12.8
 NX, NY = int(2 * HW * 100 * PX), int(S * 100 * PX)
 yy, xx = np.mgrid[0:NY, 0:NX].astype(np.float32); Xc = xx / PX - HW * 100; Sc = yy / PX
-def lat(Xc, Sc, P=7.0):
+def lat(Xc, Sc, P=4.2):
     a = (Xc + Sc) / P; b = (Xc - Sc) / P; fa, fb = a - np.floor(a), b - np.floor(b)
     dl = np.minimum(np.minimum(fa, 1 - fa), np.minimum(fb, 1 - fb)) * P / math.sqrt(2)
     cu = (fa - 0.5) * P / math.sqrt(2); cv = (fb - 0.5) * P / math.sqrt(2); return dl, (cu + cv) / math.sqrt(2), (cu - cv) / math.sqrt(2)
 GOLDc = np.array([1.0, 0.80, 0.38]); MAR = np.array([0.36, 0.06, 0.05]); RED = np.array([0.55, 0.08, 0.06])
 dl, lx, ly = lat(Xc, Sc); r = np.hypot(lx, ly); ang = np.arctan2(ly, lx); q = np.mod(ang + np.pi / 4, np.pi / 2) - np.pi / 4
-net = (np.abs(dl - 0.45) < 0.30)                                   # a double maroon line on each net strand, as in the photo
+net = dl < 0.40                                                     # booklet photo: ONE thick dark maroon line per strand, small gold cells
 col = np.where(net[..., None], MAR, GOLDc * 0.92).astype(np.float32)
 met = np.where(net, 0.15, 0.85).astype(np.float32)
 # edges: vectorised distance
 X_m, S_m = Xc / 100, Sc / 100
-d_side = (HW - np.abs(X_m)); d_bot = S - S_m
+d_side = np.where(S_m > s_bt + 0.04, HWB - np.abs(X_m), HW - np.abs(X_m)); d_bot = S - S_m
 angV = math.atan2(HW, s_ft); d_v = np.where(S_m <= s_ft, (HW * S_m / s_ft - np.abs(X_m)) * math.cos(angV), 9.0)
 e = np.sqrt((X_m / 0.075) ** 2 + ((S_m - s_nk) / 0.12) ** 2); d_nk = (e - 1) * 0.075
 dmin = np.minimum(np.minimum(d_side, d_bot), d_v) * 100; dneck = d_nk * 100
-border = (dmin < 3.5); collar = (dneck < 5.0)
+border = (dmin < 1.8); collar = (dneck < 2.5)                      # a gold edge all round and a narrow gold collar
 col[border] = np.array([0.80, 0.60, 0.20]); met[border] = 0.85
 col[collar] = GOLDc * 1.05; met[collar] = 0.95
-band = (np.abs(dmin - 3.5) < 0.3) | (np.abs(dneck - 5.0) < 0.3); col[band] = GOLDc
+band = (np.abs(dmin - 1.8) < 0.25) | (np.abs(dneck - 2.5) < 0.25); col[band] = GOLDc
+rm = np.hypot(X_m, S_m - s_ft * 0.72) * 100                         # the round gold ornament at the middle of the chest (booklet photo)
+med = rm < 3.6; col[med] = GOLDc * 1.05; met[med] = 0.95
+col[np.abs(rm - 3.6) < 0.3] = np.array([0.80, 0.60, 0.20]); col[(np.abs(rm - 1.8) < 0.25)] = np.array([0.85, 0.64, 0.22])
 hgt = (met > 0.5).astype(np.float32) * 0.8
 def save(n, arr): Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB").save(os.path.join(TX, n))
 save("thomC_col.png", col[::-1]); save("thomC_orm.png", np.dstack([np.ones_like(met), np.where(met > 0.5, 0.3, 0.45), met])[::-1])
@@ -162,6 +166,7 @@ for vi, v in vs_of.items():
     sv = v * S
     if abs(sv - s_nk) <= (s_bt - s_ft) / 2 + 0.05: vg.add([vi], 1.0, "REPLACE")
     elif sv <= 0.08: vg.add([vi], 1.0, "REPLACE")
+    elif sv <= s_ft and (sv > s_ft - 0.06 or abs(sb.data.vertices[vi].co.x) > 0.17): vg.add([vi], 1.0, "REPLACE")   # stiff top edge and corners, straight out past the arms (booklet)
     elif sv <= s_ft: vg.add([vi], Pc.get("hold_front", 0.8), "REPLACE")
     else: vg.add([vi], Pc.get("hold", 0.5), "REPLACE")
 # ---- the side panel: plain yellow-gold, from the left shoulder outside her left arm to mid-shin (booklet p. 32)
@@ -203,7 +208,7 @@ P = A.get("cloth", {})
 def cloth_on(o):
     cl = o.modifiers.new("cloth", "CLOTH"); st = cl.settings; cs = cl.collision_settings
     st.quality = P.get("quality", 15); st.mass = P.get("mass", 0.3); st.tension_stiffness = 40; st.compression_stiffness = 40
-    st.shear_stiffness = 5; st.bending_stiffness = P.get("bending", 15); st.air_damping = 5
+    st.shear_stiffness = 5; st.bending_stiffness = P.get("bending", 15) * (3 if o.name == "KA3D_sbai_thom" else 1); st.air_damping = 5   # the beaded cape is stiff
     st.vertex_group_mass = "pin"; st.pin_stiffness = P.get("pin_k", 4)
     cs.use_collision = True; cs.distance_min = 0.008; cs.collision_quality = 5
     cs.use_self_collision = True; cs.self_distance_min = 0.008; cs.self_friction = 10
@@ -216,6 +221,14 @@ dg = bpy.context.evaluated_depsgraph_get()
 for o, cl in cls:
     new = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); new.name = o.name
     old = o.data; o.modifiers.remove(cl); o.data = new; bpy.data.meshes.remove(old)
+    if o == sb and A.get("widen", 1.0) != 1.0:              # the stiff front and shoulders, as big as in the booklet photo:
+        k = float(A["widen"]) - 1.0; uvd = o.data.uv_layers.active.data; sv_of = {}   # (held in shape, so widened after the sim)
+        for p in o.data.polygons:
+            for li, vi in zip(p.loop_indices, p.vertices): sv_of[vi] = uvd[li].uv[1] * S
+        for vi, sv in sv_of.items():
+            if sv <= s_bt:
+                v = o.data.vertices[vi].co; f = min(max((abs(v.x) - 0.07) / 0.14, 0.0), 1.0)
+                v.x *= 1.0 + k * f * f; v.z += 0.012 * f * f * (1 if sv > s_ft - 0.03 else 0)   # corners straight out, a touch up
     BR.solidify(o, float(A.get("thick", 0.004)), 1); md = o.modifiers["thick"]; md.material_offset = 1; md.material_offset_rim = 0
     o.modifiers.new("smooth", "SUBSURF").levels = 1
 for c in colliders: c.modifiers.remove(c.modifiers["collide"])
