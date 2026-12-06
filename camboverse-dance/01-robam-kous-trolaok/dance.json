@@ -1,0 +1,2064 @@
+{
+  "id": "robam-kous-trolaok",
+  "names": {
+    "km": "របាំគោះត្រឡោក",
+    "romanisation": "Robam Kous Trolaok",
+    "en": "Coconut-shell dance (the handbook's English title: Coconut Dance)"
+  },
+  "region": {
+    "km": "ស្រុករមាសហែក ខេត្តស្វាយរៀង",
+    "en": "Romeas Haek district, Svay Rieng province, south-east Cambodia",
+    "source": "book p.7 (scan p.10)"
+  },
+  "category": "folk dance (couple dance, women and men)",
+  "status": "draft",
+  "disclaimer": "Interpretive, not the Ministry's official choreography. A motion made by code in Blender from our reading of the handbook, with AI assistance. One couple stands in for lines of 5-7 couples. Not reviewed by a Khmer dance teacher yet.",
+  "source": {
+    "title_km": "របាំគោះត្រឡោក",
+    "title_en": "Coconut Dance",
+    "publisher": "Department of Performing Arts («នាយកដ្ឋានសិល្បៈទស្សនីយភាព»), Ministry of Culture and Fine Arts, Cambodia",
+    "writers": [
+      "Mem Sinaret",
+      "Nop Thida",
+      "Sum Chanthoeun"
+    ],
+    "music_notation": [
+      "Hun Sarin",
+      "Choub Sopheap"
+    ],
+    "funding": "UNESCO",
+    "edition": "first printing, 500 copies, October 2000",
+    "digitised_by": "eLibrary of Cambodia, with the Buddhist Institute",
+    "rights": "© all rights reserved. Cited, not copied: no photos, no lyrics, no long passages; only step terms of a few words.",
+    "page_numbering": "book_pages = page numbers printed in the book. scan_pages = page of the eLibrary scan (PDF). From scan p.9 on, scan = book + 3 (scan p.8 repeats the table of contents).",
+    "sections": {
+      "history": "book p.7 (scan 10)",
+      "shells": "book p.8 (scan 11)",
+      "instruments": "book pp.9-11 (scan 12-14)",
+      "costume": "book pp.12-13 (scan 15-16)",
+      "main_gestures": "book pp.14-15 (scan 17-18)",
+      "part_1": "book pp.16-35 (scan 19-38)",
+      "part_2": "book pp.36-45 (scan 39-48)",
+      "part_3": "book pp.46-57 (scan 49-60)",
+      "part_4": "book pp.58-65 (scan 61-68)",
+      "floor_patterns": "book pp.66-81 (scan 69-84)",
+      "score": "book pp.82-83 (scan 85-86)",
+      "credits": "book p.84 (scan 87)",
+      "lyrics": "book p.85 (scan 88)",
+      "sources": "book p.86 (scan 89)"
+    }
+  },
+  "music": {
+    "released_audio": null,
+    "note": "The motion is released SILENT. Timing is given in bars and beats. The reference recording used for timing cannot be published; a new recording will be added later.",
+    "ensemble": "Wedding orchestra («វង់ភ្លេងការ»): tro kse bei, kse diev, chapei dong veng, pei or, skor dai, chhing (book pp.9-11).",
+    "score": "Handwritten score, book pp.82-83: 4/4 (common time), no key signature, no tempo marking, about 136 bars, instrumental opening, then repeated strains; handwritten cues appear to mark instrumental and sung sections; ends with a fermata.",
+    "tempo_in_reference": "From the bar map: about 122 beats per minute in Part 1, 128 in Part 2, 130 in Part 3 and 133 in Part 4 (mean bar length 1.97 s, 1.88 s, 1.85 s, 1.81 s). The book gives no tempo.",
+    "song": "«ចម្រៀងគោះត្រឡោក», four stanzas (book p.85). Theme in one line: the two shells, female and male, look for a partner; the shell is the pure Khmer heart; its sound calls the Khmer to be wise; protect the motherland in peace. Lyrics are not reproduced.",
+    "rhythms_named_in_book": [
+      "«កណ្តួបសេះ» galloping horse",
+      "«កណ្តួបបុកស្រូវ» pounding rice"
+    ]
+  },
+  "timing": {
+    "bars": 146,
+    "beats_per_bar": 4,
+    "duration_s": 277.0,
+    "fps": 30,
+    "frames": 8310,
+    "time_origin": "t = 0 is frame 1 of the clip. Beat 1 of bar 1 falls at 0.079 s.",
+    "last_bar_ends_s": 274.95,
+    "note": "bar_starts_s are the start times (beat 1) of the 146 bars. Beats inside a bar were timed to the recording; dividing a bar into 4 equal beats is a close approximation. After bar 146 the clip holds for about 2 s.",
+    "bar_starts_s": [
+      0.079,
+      2.052,
+      4.107,
+      5.953,
+      7.73,
+      9.459,
+      11.282,
+      13.105,
+      15.009,
+      17.122,
+      19.223,
+      21.267,
+      23.159,
+      24.994,
+      27.037,
+      29.115,
+      31.182,
+      33.283,
+      35.35,
+      37.439,
+      39.529,
+      41.642,
+      43.686,
+      45.717,
+      47.749,
+      49.781,
+      51.813,
+      53.798,
+      55.864,
+      57.885,
+      59.847,
+      61.878,
+      63.887,
+      65.861,
+      67.846,
+      69.808,
+      71.596,
+      73.488,
+      75.392,
+      77.273,
+      79.189,
+      81.116,
+      83.02,
+      84.936,
+      86.84,
+      88.721,
+      90.602,
+      92.448,
+      94.363,
+      96.279,
+      98.171,
+      100.064,
+      101.933,
+      103.814,
+      105.671,
+      107.575,
+      109.468,
+      111.36,
+      113.241,
+      115.087,
+      116.968,
+      118.895,
+      120.787,
+      122.633,
+      124.526,
+      126.395,
+      128.288,
+      130.18,
+      132.038,
+      133.93,
+      135.764,
+      137.634,
+      139.503,
+      141.314,
+      143.195,
+      145.006,
+      146.84,
+      148.686,
+      150.521,
+      152.355,
+      154.166,
+      156.001,
+      157.87,
+      159.762,
+      161.597,
+      163.501,
+      165.335,
+      167.239,
+      169.097,
+      170.931,
+      172.8,
+      174.646,
+      176.527,
+      178.373,
+      180.231,
+      182.088,
+      183.981,
+      185.769,
+      187.603,
+      189.426,
+      191.248,
+      193.048,
+      194.906,
+      196.728,
+      198.563,
+      200.397,
+      202.208,
+      204.066,
+      205.877,
+      207.735,
+      209.615,
+      211.461,
+      213.331,
+      215.223,
+      217.069,
+      218.95,
+      220.831,
+      222.63,
+      224.43,
+      226.218,
+      228.052,
+      229.84,
+      231.628,
+      233.393,
+      235.169,
+      236.934,
+      238.698,
+      240.498,
+      242.298,
+      244.109,
+      245.897,
+      247.696,
+      249.484,
+      251.226,
+      253.025,
+      254.813,
+      256.647,
+      258.482,
+      260.27,
+      262.058,
+      263.88,
+      265.68,
+      267.538,
+      269.302,
+      271.241,
+      273.11
+    ]
+  },
+  "dancers": [
+    {
+      "id": "woman",
+      "km": "ស្រី",
+      "node": "KousWoman",
+      "start": "on stage from bar 1, kneeling (frog sit)"
+    },
+    {
+      "id": "man",
+      "km": "ប្រុស",
+      "node": "KousMan",
+      "start": "offstage (in the wing) for bars 1-12; enters in bar 13"
+    }
+  ],
+  "rig": {
+    "description": "Two humanoid skeletons, 19 bones each, named with the VRM 1.0 humanoid bone names so the motion can be retargeted. Rest pose: T-pose. A simple mannequin mesh is skinned rigidly to the bones (each part follows one bone). No finger bones and no face. There is no shell bone: each shell is part of the mesh on the leftHand/rightHand bone.",
+    "bones": [
+      "hips",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "leftShoulder",
+      "leftUpperArm",
+      "leftLowerArm",
+      "leftHand",
+      "leftUpperLeg",
+      "leftLowerLeg",
+      "leftFoot",
+      "rightShoulder",
+      "rightUpperArm",
+      "rightLowerArm",
+      "rightHand",
+      "rightUpperLeg",
+      "rightLowerLeg",
+      "rightFoot"
+    ],
+    "parents": {
+      "hips": null,
+      "spine": "hips",
+      "chest": "spine",
+      "neck": "chest",
+      "head": "neck",
+      "leftShoulder": "chest",
+      "leftUpperArm": "leftShoulder",
+      "leftLowerArm": "leftUpperArm",
+      "leftHand": "leftLowerArm",
+      "leftUpperLeg": "hips",
+      "leftLowerLeg": "leftUpperLeg",
+      "leftFoot": "leftLowerLeg",
+      "rightShoulder": "chest",
+      "rightUpperArm": "rightShoulder",
+      "rightLowerArm": "rightUpperArm",
+      "rightHand": "rightLowerArm",
+      "rightUpperLeg": "hips",
+      "rightLowerLeg": "rightUpperLeg",
+      "rightFoot": "rightLowerLeg"
+    },
+    "units": "metres; glTF +Y up; the audience is at glTF +Z (Blender -Y)",
+    "stage": "The man's start spot is the origin. The woman's own origin is 0.70 m in front of his (toward the audience).",
+    "animation": "one glTF animation, 'robam_kous_trolaok', drives both skeletons; 8310 frames at 30 fps (277 s); frame 1 = t 0",
+    "files": {
+      "normal": "models/kous-pair-v1-normal.glb",
+      "ultra": "models/kous-pair-v1-ultra.glb",
+      "stats": "models/kous-pair-v1.stats.json",
+      "joints": "motion/kous-pair-v1-joints.json.gz"
+    }
+  },
+  "parts": [
+    {
+      "part": 1,
+      "km": "វគ្គទី ១",
+      "book_pages": [
+        16,
+        35
+      ],
+      "scan_pages": [
+        19,
+        38
+      ],
+      "bars": [
+        1,
+        46
+      ],
+      "summary": "The women kneel and stroke the shells; the men sneak in and call each other; kneeling women and lunging men strike together."
+    },
+    {
+      "part": 2,
+      "km": "វគ្គទី ២",
+      "book_pages": [
+        36,
+        45
+      ],
+      "scan_pages": [
+        39,
+        48
+      ],
+      "bars": [
+        47,
+        75
+      ],
+      "summary": "The women rise; partner strikes high and low; turns, side hops, advancing, turning lunges."
+    },
+    {
+      "part": 3,
+      "km": "វគ្គទី ៣",
+      "book_pages": [
+        46,
+        57
+      ],
+      "scan_pages": [
+        49,
+        60
+      ],
+      "bars": [
+        76,
+        112
+      ],
+      "summary": "Turning lunges; the chain; the men's raised-shell pose; face-to-face hops; one line facing the guests."
+    },
+    {
+      "part": 4,
+      "km": "វគ្គទី ៤",
+      "book_pages": [
+        58,
+        65
+      ],
+      "scan_pages": [
+        61,
+        68
+      ],
+      "bars": [
+        113,
+        146
+      ],
+      "summary": "Face to face; the man circles the woman; knee lifts and under-leg strikes; hops to the next partner; exit."
+    }
+  ],
+  "step_numbering": "The book prints no step numbers or names. Step ids here (1-01 … 4-08) are ours, in page order. book_step gives the labels used in our reading notes (S1-S19 for Part 1; 2.1-2.10, 3.1-3.12, 4.1-4.8 for Parts 2-4). km is a short term taken from the step's own text.",
+  "steps": [
+    {
+      "id": "1-01",
+      "part": 1,
+      "book_step": "S1",
+      "km": "អង្គុយបត់ភ្លៅកង្កែប",
+      "en": "Frog sit, one shell held",
+      "book_pages": [
+        16
+      ],
+      "scan_pages": [
+        19
+      ],
+      "bars": [
+        1,
+        1
+      ],
+      "beats_note": null,
+      "women": {
+        "move": "Kneels in the frog sit. Left hand holds one shell at the upper chest; right hand rests at the waist. Head bowed a little, eyes on the shell.",
+        "animation_moves": [
+          "kp1_hold"
+        ]
+      },
+      "men": {
+        "move": "Offstage, waiting in the wing.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "Calm; a loving smile (book feeling field).",
+      "certainty": "follows book",
+      "notes": "In the book the second shell lies on the floor in front of the knees. The book photo shows a row of about seven women; the animated woman stands for the middle one."
+    },
+    {
+      "id": "1-02",
+      "part": 1,
+      "book_step": "S2",
+      "km": "អង្អែលត្រឡោក",
+      "en": "Stroking the shell",
+      "book_pages": [
+        17
+      ],
+      "scan_pages": [
+        20
+      ],
+      "bars": [
+        2,
+        2
+      ],
+      "beats_note": null,
+      "women": {
+        "move": "Left hand keeps the shell at the chest; the right palm strokes it in a circle (one round in the bar).",
+        "animation_moves": [
+          "kp1_stroke"
+        ]
+      },
+      "men": {
+        "move": "Offstage.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "With love, in calm stillness.",
+      "certainty": "follows book",
+      "notes": "The book gives no count for this page."
+    },
+    {
+      "id": "1-03",
+      "part": 1,
+      "book_step": "S3",
+      "km": "ឱនគោរពភ្ញៀវ",
+      "en": "Stroke 2½ rounds, bow to the guests",
+      "book_pages": [
+        18
+      ],
+      "scan_pages": [
+        21
+      ],
+      "bars": [
+        3,
+        5
+      ],
+      "beats_note": "Stroke two and a half rounds («ពីរជុំកន្លះ»), then bow.",
+      "women": {
+        "move": "Strokes the shell about two and a half rounds over three bars, then bows to the guests in bar 5.",
+        "animation_moves": [
+          "kp1_greet_a",
+          "kp1_greet_b",
+          "kp1_greet_c"
+        ]
+      },
+      "men": {
+        "move": "Offstage.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "Smile, welcoming the guests.",
+      "certainty": "interpreted",
+      "notes": "The book has the middle dancer bow straight forward and the side dancers lean inward. The animated woman is the middle dancer."
+    },
+    {
+      "id": "1-04",
+      "part": 1,
+      "book_step": "S4",
+      "km": "បែរមុខរកគ្នា",
+      "en": "One more round; turn to the neighbours",
+      "book_pages": [
+        19
+      ],
+      "scan_pages": [
+        22
+      ],
+      "bars": [
+        6,
+        7
+      ],
+      "beats_note": "One more stroke round («ថែមមួយជុំ»).",
+      "women": {
+        "move": "One more stroke round; the head and body turn to her left, then to her right, smiling (the middle dancer's version).",
+        "animation_moves": [
+          "kp1_turn_a",
+          "kp1_turn_b"
+        ]
+      },
+      "men": {
+        "move": "Offstage.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "A smile of joy while dancing.",
+      "certainty": "follows book",
+      "notes": "The side dancers turn to face each other; only the middle dancer's version is shown."
+    },
+    {
+      "id": "1-05",
+      "part": 1,
+      "book_step": "S5",
+      "km": "ភ្ញាក់",
+      "en": "Reach for the second shell; startled",
+      "book_pages": [
+        20
+      ],
+      "scan_pages": [
+        23
+      ],
+      "bars": [
+        8,
+        9
+      ],
+      "beats_note": "No count. Cue for the men's entrance.",
+      "women": {
+        "move": "Bows to look at the shell on the floor; the right hand reaches for it. On the men's shout («រងាវ») she startles and looks straight ahead, lifting the shell.",
+        "animation_moves": [
+          "kp1_startle_a",
+          "kp1_startle_b"
+        ]
+      },
+      "men": {
+        "move": "Offstage. In the book the men shout here.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "Ordinary smile, then surprise: the men have arrived.",
+      "certainty": "interpreted",
+      "notes": "The release is silent, so the shout is not heard. The startle is timed to the music, not to a sound."
+    },
+    {
+      "id": "1-06",
+      "part": 1,
+      "book_step": "S6",
+      "km": "គោះត្រឡោក (ក្បាច់ទាំង៥)",
+      "en": "The five-strike cycle",
+      "book_pages": [
+        21,
+        22
+      ],
+      "scan_pages": [
+        24,
+        25
+      ],
+      "bars": [
+        10,
+        12
+      ],
+      "beats_note": "Five sub-moves repeated up to strike 38 («រហូត៣៨ដង»).",
+      "women": {
+        "move": "Both hands now hold a shell. One cycle = five strikes in three bars: (1) at the mouth, (2) at the chest, (3) beside the right eye corner, (4) sweep through the chest to the left eye corner, (5) behind the back at the kben tuck. Strikes 1–5 here.",
+        "animation_moves": [
+          "kp1_s6_1",
+          "kp1_s6_2",
+          "kp1_s6_3"
+        ]
+      },
+      "men": {
+        "move": "Offstage.",
+        "animation_moves": [
+          "km_off"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "interpreted",
+      "notes": "The book gives the five poses but not their length in beats. We hold each pose so it reads: 5 strikes per 3 bars. The cycle continues under steps 1-07 to 1-12 and reaches strike 38 in bar 32."
+    },
+    {
+      "id": "1-07",
+      "part": 1,
+      "book_step": "S7",
+      "km": "ឈានចេញពីក្នុង",
+      "en": "The man sneaks in",
+      "book_pages": [
+        23
+      ],
+      "scan_pages": [
+        26
+      ],
+      "bars": [
+        13,
+        14
+      ],
+      "beats_note": "Men: first step on the women's strike 6; 4 steps, then a jump.",
+      "women": {
+        "move": "Continues the cycle: strikes 6–8. (The book's women block for this page shows the strike behind the back at the kben tuck.)",
+        "animation_moves": [
+          "kp1_s6_1",
+          "kp1_s6_2"
+        ]
+      },
+      "men": {
+        "move": "Steps out from the wing on the women's strike 6 (bar 13, beat 2), left foot first, four side steps along the line behind the women. Arms open in a curve, shells at shoulder height, leaning right, stealing looks.",
+        "animation_moves": [
+          "km_sneak_in",
+          "km_sneak_hold"
+        ]
+      },
+      "lyric_or_meaning": "Sneaking, waiting to startle the women.",
+      "certainty": "follows book",
+      "notes": "«ចេញពីក្នុង» ('out from inside') is read as 'out of the wing'."
+    },
+    {
+      "id": "1-08",
+      "part": 1,
+      "book_step": "S8",
+      "km": "លោតចូលចំកណ្តាល",
+      "en": "Jump into the centre",
+      "book_pages": [
+        24
+      ],
+      "scan_pages": [
+        27
+      ],
+      "bars": [
+        15,
+        16
+      ],
+      "beats_note": "Men jump in on the women's strike 9 (digit read as ៩; ៨ is possible).",
+      "women": {
+        "move": "Strikes 9–12. (Book block: strike at the left eyebrow tip, leaning left.)",
+        "animation_moves": [
+          "kp1_s6_3",
+          "kp1_s6_1"
+        ]
+      },
+      "men": {
+        "move": "A small jump into the centre behind the middle woman on the women's strike 9 (bar 15, beat 2); lands with the feet wide; arms spread, shells at shoulder height; waits.",
+        "animation_moves": [
+          "km_leap",
+          "km_wait"
+        ]
+      },
+      "lyric_or_meaning": "Waiting to sneak up and startle the women.",
+      "certainty": "follows book",
+      "notes": "The book gives two versions of the landing (right foot in front, or both feet wide). We use 'both feet wide'."
+    },
+    {
+      "id": "1-09",
+      "part": 1,
+      "book_step": "S9",
+      "km": "បបួលគ្នារាំ",
+      "en": "Calling the companions",
+      "book_pages": [
+        25
+      ],
+      "scan_pages": [
+        28
+      ],
+      "bars": [
+        17,
+        17
+      ],
+      "beats_note": "Side men come out on the women's strike 13.",
+      "women": {
+        "move": "Strike 13. (Book block: strike at the right eyebrow tip, leaning right.)",
+        "animation_moves": [
+          "kp1_s6_2"
+        ]
+      },
+      "men": {
+        "move": "Right hand raised with its shell, waving to call the companion on the right, then the left hand to the left; the body leans with the calling hand.",
+        "animation_moves": [
+          "km_call"
+        ]
+      },
+      "lyric_or_meaning": "On secretly spotting the women, they invite each other to dance.",
+      "certainty": "interpreted",
+      "notes": "There are no side men in this release, so the call has no answer."
+    },
+    {
+      "id": "1-10",
+      "part": 1,
+      "book_step": "S10–S11",
+      "km": "បោះជើងដាក់កែង",
+      "en": "Heel step; five chest strikes; hide the shells",
+      "book_pages": [
+        26,
+        27
+      ],
+      "scan_pages": [
+        29,
+        30
+      ],
+      "bars": [
+        18,
+        19
+      ],
+      "beats_note": "Side men jump in on the women's strike 15; men strike 5 times at the chest, then hide the shells behind.",
+      "women": {
+        "move": "Strikes 14–17. (Book blocks: strikes behind the back at the kben tuck.)",
+        "animation_moves": [
+          "kp1_s6_3",
+          "kp1_s6_1"
+        ]
+      },
+      "men": {
+        "move": "Right foot thrown forward, heel down; body straight, eyes on the partner. Five strikes at chest level (bar 18 beat 2 to bar 19 beat 2), then the hands wrap behind and hide the shells under the kben tuck.",
+        "animation_moves": [
+          "km_heel_a",
+          "km_heel_b"
+        ]
+      },
+      "lyric_or_meaning": "Happy; inviting one another.",
+      "certainty": "interpreted",
+      "notes": "In the book the men stride forward while striking (p.27). Here the man strikes on the spot behind her."
+    },
+    {
+      "id": "1-11",
+      "part": 1,
+      "book_step": "S12 (men's walk)",
+      "km": "ដើរលាក់ត្រឡោក",
+      "en": "Walk with the shells hidden",
+      "book_pages": [
+        28
+      ],
+      "scan_pages": [
+        31
+      ],
+      "bars": [
+        20,
+        27
+      ],
+      "beats_note": "Men: 16 steps; 'in front of the women on strike 35'; beats 17–19 forward; 19–26 back through the gaps; behind the women by strike 38 (as printed).",
+      "women": {
+        "move": "Strikes 18–30 of the cycle.",
+        "animation_moves": [
+          "kp1_s6_2",
+          "kp1_s6_3",
+          "kp1_s6_1"
+        ]
+      },
+      "men": {
+        "move": "Walks with the shells hidden behind, leaning with the stepping foot, head turned to the partner: 4 steps forward and 4 steps back beside her, one step every 2 beats.",
+        "animation_moves": [
+          "km_walk_f1",
+          "km_walk_f2",
+          "km_walk_b1",
+          "km_walk_b2"
+        ]
+      },
+      "lyric_or_meaning": "Happy; eyes seek the partner.",
+      "certainty": "count differs from book",
+      "notes": "The book has 16 steps and the men pass between the women. One man beside one woman cannot show the gaps. The numbers printed on p.28 mix the men's steps and the women's strikes and do not add up as written."
+    },
+    {
+      "id": "1-12",
+      "part": 1,
+      "book_step": "S12 (end)",
+      "km": "ឌុប",
+      "en": "Behind her; the women finish the 38 strikes",
+      "book_pages": [
+        28
+      ],
+      "scan_pages": [
+        31
+      ],
+      "bars": [
+        28,
+        32
+      ],
+      "beats_note": "Women: up to strike 38, closing with «ឌុប» twice on the right.",
+      "women": {
+        "move": "Strikes 31–38. Strike 38 is the right-eye strike in bar 32, beat 3, played as one strike.",
+        "animation_moves": [
+          "kp1_s6_1",
+          "kp1_s6_2",
+          "kp1_s6_3"
+        ]
+      },
+      "men": {
+        "move": "Stands behind her, shells hidden, watching her.",
+        "animation_moves": [
+          "km_behind"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "interpreted",
+      "notes": "The closing double strike «ឌុប» is not a separate move. The man is back behind her from bar 28 (about strike 31), earlier than the book's strike 38."
+    },
+    {
+      "id": "1-13",
+      "part": 1,
+      "book_step": "S13–S14",
+      "km": "ផ្អៀងឆ្វេងស្តាំ",
+      "en": "Side strikes with the body; eyebrow flick",
+      "book_pages": [
+        29,
+        30
+      ],
+      "scan_pages": [
+        32,
+        33
+      ],
+      "bars": [
+        33,
+        36
+      ],
+      "beats_note": "8 left/right strikes on p.29 and 8 on p.30; women end on the left, men on the right; eyebrow flick on beat 8.",
+      "women": {
+        "move": "Frog sit. Strikes to the right, then the left, leaning and turning with the body, two per bar (8 in all). Ends on the left with a small head flick for the eyebrow flick («ញាក់ចិញ្ចើម»).",
+        "animation_moves": [
+          "kp1_s13",
+          "kp1_s14_end"
+        ]
+      },
+      "men": {
+        "move": "Low side lunge behind her, the weight pushed from leg to leg, down and up; strikes on that side, left then right, 8 in all; ends on the right with the flick.",
+        "animation_moves": [
+          "km_rock",
+          "km_rock_end"
+        ]
+      },
+      "lyric_or_meaning": "Playing together; mutual love and affection.",
+      "certainty": "interpreted",
+      "notes": "The animation does 8 alternations in total. It is unclear whether pp.29 and 30 describe the same 8 or 8 + 8 (see SPEC open questions)."
+    },
+    {
+      "id": "1-14",
+      "part": 1,
+      "book_step": "S15",
+      "km": "អង្គុយលុតជង្គង់",
+      "en": "Rise to kneel upright; strike up with him (right)",
+      "book_pages": [
+        31
+      ],
+      "scan_pages": [
+        34
+      ],
+      "bars": [
+        37,
+        37
+      ],
+      "beats_note": null,
+      "women": {
+        "move": "Rises from the frog sit to kneel upright. Strikes at the chest, then the right hand carries its shell up to meet his; the left arm curves at shoulder height.",
+        "animation_moves": [
+          "kp1_s15"
+        ]
+      },
+      "men": {
+        "move": "Right foot forward at an angle, heel down, weight back on the left. Strikes her raised shell; the other arm curves up at eye-corner level.",
+        "animation_moves": [
+          "km_p15"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "follows book",
+      "notes": "No count in the book; one bar here."
+    },
+    {
+      "id": "1-15",
+      "part": 1,
+      "book_step": "S16",
+      "km": "អង្គុយលុតជង្គង់",
+      "en": "Strike up with him (left, mirror)",
+      "book_pages": [
+        32
+      ],
+      "scan_pages": [
+        35
+      ],
+      "bars": [
+        38,
+        38
+      ],
+      "beats_note": null,
+      "women": {
+        "move": "The mirror of 1-14: the left hand goes up to meet his; the right arm curves at shoulder height.",
+        "animation_moves": [
+          "kp1_s16"
+        ]
+      },
+      "men": {
+        "move": "Left foot forward at an angle, heel down, weight on the right; strikes her raised shell.",
+        "animation_moves": [
+          "km_p16"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "follows book",
+      "notes": "No count in the book; one bar here."
+    },
+    {
+      "id": "1-16",
+      "part": 1,
+      "book_step": "S17",
+      "km": "គោះពីលើ",
+      "en": "Mouth strikes; he strikes from above",
+      "book_pages": [
+        33
+      ],
+      "scan_pages": [
+        36
+      ],
+      "bars": [
+        39,
+        41
+      ],
+      "beats_note": "7 left/right + 1 up (beat 8), 2 + 1 up, 2 + 1 up: 11 side and 3 overhead strikes.",
+      "women": {
+        "move": "Kneels upright, facing front. Each bar: three strikes at the mouth (a little left/right), then both shells lifted overhead on beat 4.",
+        "animation_moves": [
+          "kp1_s17"
+        ]
+      },
+      "men": {
+        "move": "Right foot forward, heel down, back knee bent low, leaning left. Strikes at the chest, then strikes her raised shells from above on beat 4.",
+        "animation_moves": [
+          "km_p17"
+        ]
+      },
+      "lyric_or_meaning": "Joyful together.",
+      "certainty": "count differs from book",
+      "notes": "Animation: 3 bars × (3 + 1) = 9 side + 3 overhead strikes = 12. The book: 11 + 3 = 14, in a 7-2-2 pattern."
+    },
+    {
+      "id": "1-17",
+      "part": 1,
+      "book_step": "S18–S19",
+      "km": "រុញទៅលើស្ទួយ",
+      "en": "Shells pushed up to one side; he strikes from above",
+      "book_pages": [
+        34,
+        35
+      ],
+      "scan_pages": [
+        37,
+        38
+      ],
+      "bars": [
+        42,
+        46
+      ],
+      "beats_note": "Left/right 5 times («៥ដង»).",
+      "women": {
+        "move": "Kneels upright. Strikes at the chest, then pushes both shells up to her left side, leaning right (S18); the next bar mirrors it (S19). S18, S19, S18, S19, S18.",
+        "animation_moves": [
+          "kp1_s18",
+          "kp1_s19"
+        ]
+      },
+      "men": {
+        "move": "Lunge behind her, foot forward heel down; strikes at the chest, then down onto her raised shells. Right foot forward for S18, left for S19.",
+        "animation_moves": [
+          "km_p18",
+          "km_p19"
+        ]
+      },
+      "lyric_or_meaning": "Happy together.",
+      "certainty": "follows book",
+      "notes": "Last step of Part 1."
+    },
+    {
+      "id": "2-01",
+      "part": 2,
+      "book_step": "2.1",
+      "km": "បញ្ឈរជង្គង់",
+      "en": "One knee up; three chest strikes",
+      "book_pages": [
+        36
+      ],
+      "scan_pages": [
+        39
+      ],
+      "bars": [
+        47,
+        47
+      ],
+      "beats_note": "3 strikes at the chest (both).",
+      "women": {
+        "move": "Left knee up in front, bearing the weight; right knee down. Three strikes at the chest, looking straight ahead.",
+        "animation_moves": [
+          "kp2_knee"
+        ]
+      },
+      "men": {
+        "move": "Left leg behind, knee slightly bent; right foot forward, heel down; leaning left; three chest strikes, eyes on the partner.",
+        "animation_moves": [
+          "km_p21"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "2-02",
+      "part": 2,
+      "book_step": "2.2",
+      "km": "ងើបឈរ",
+      "en": "Rise; strike low with the partner",
+      "book_pages": [
+        37
+      ],
+      "scan_pages": [
+        40
+      ],
+      "bars": [
+        48,
+        49
+      ],
+      "beats_note": "3 own strikes, then 1 low strike with the partner.",
+      "women": {
+        "move": "Rises to standing, left foot forward, heel down. Three chest strikes, then both hands sweep down and back and strike his shells low, behind her left hip, looking back at him.",
+        "animation_moves": [
+          "kp2_rise",
+          "kp2_sweep"
+        ]
+      },
+      "men": {
+        "move": "Right foot forward, heel down. Three chest strikes, then sweeps both hands down to strike pressed against hers («គោះផ្ទប់»).",
+        "animation_moves": [
+          "km_p22a",
+          "km_p22b"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "2-03",
+      "part": 2,
+      "book_step": "2.3",
+      "km": "គោះលើគោះក្រោម",
+      "en": "High and low; then left and right",
+      "book_pages": [
+        38
+      ],
+      "scan_pages": [
+        41
+      ],
+      "bars": [
+        50,
+        55
+      ],
+      "beats_note": "High/low 5 times, then left/right 5 more times.",
+      "women": {
+        "move": "Right foot forward, leaning right, head turned back to him. Own strike at the chest ↔ high strike with him at ear level (bars 50–52); then the high strikes go to the left and right (bars 53–55).",
+        "animation_moves": [
+          "kp2_hilo",
+          "kp2_lr"
+        ]
+      },
+      "men": {
+        "move": "Left foot forward, heel down; strikes once at the chest, then sweeps up to strike with her; follows her left/right.",
+        "animation_moves": [
+          "km_p23",
+          "km_p23lr"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "count differs from book",
+      "notes": "Two pairs per bar, so the animation does 6 high/low and 6 left/right. The book says 5 and 5."
+    },
+    {
+      "id": "2-04",
+      "part": 2,
+      "book_step": "2.4",
+      "km": "បង្វិលកន្លះជុំ / មួយជុំ",
+      "en": "Pivot; strike face to face",
+      "book_pages": [
+        39
+      ],
+      "scan_pages": [
+        42
+      ],
+      "bars": [
+        56,
+        57
+      ],
+      "beats_note": "After the 5 left/right strikes; no strike count given.",
+      "women": {
+        "move": "Pivots a half turn to the right on the toes, heels lifted, knees bent; leans left; strikes face to face with him at the chest (4 strikes).",
+        "animation_moves": [
+          "kp2_turn",
+          "kp2_face"
+        ]
+      },
+      "men": {
+        "move": "Pivots a full turn to the right on the toes; leans right; strikes face to face with her at the chest.",
+        "animation_moves": [
+          "km_p24",
+          "km_p24f"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "follows book",
+      "notes": "The number of face-to-face strikes (4) is ours."
+    },
+    {
+      "id": "2-05",
+      "part": 2,
+      "book_step": "2.5",
+      "km": "វិលត្រឡប់",
+      "en": "Turn back; ready to hop",
+      "book_pages": [
+        40
+      ],
+      "scan_pages": [
+        43
+      ],
+      "bars": [
+        58,
+        58
+      ],
+      "beats_note": "One throw-away strike, then one strike at the eyebrows, for each side hop.",
+      "women": {
+        "move": "Turns back a half turn to the left; takes the side stance; one throw-away chest strike.",
+        "animation_moves": [
+          "kp2_back"
+        ]
+      },
+      "men": {
+        "move": "Steps into the side stance; one throw-away chest strike.",
+        "animation_moves": [
+          "km_p25back"
+        ]
+      },
+      "lyric_or_meaning": "Joyful, all together.",
+      "certainty": "interpreted",
+      "notes": "The book's first hop (women outward, men inward) starts here; in the animation the hops start in bar 59."
+    },
+    {
+      "id": "2-06",
+      "part": 2,
+      "book_step": "2.5–2.6",
+      "km": "លោតចេញក្រៅ / លោតចូលក្នុង",
+      "en": "Side hops out and in",
+      "book_pages": [
+        40,
+        41
+      ],
+      "scan_pages": [
+        43,
+        44
+      ],
+      "bars": [
+        59,
+        61
+      ],
+      "beats_note": "Hop out 3 times and in 3 times; strike left/right 15 times.",
+      "women": {
+        "move": "Hops out (sideways), lands with the other foot crossed behind on the toes, knees bent; throw-away strike, then strike with him at eyebrow level. Then hops in. Two hops per bar.",
+        "animation_moves": [
+          "kp2_hop"
+        ]
+      },
+      "men": {
+        "move": "Hops in first, then out (mirror of hers), with the same two strikes per hop; eyebrow flick at her.",
+        "animation_moves": [
+          "km_p25hop"
+        ]
+      },
+      "lyric_or_meaning": "Joyful; flicking the head and eyebrows at each other.",
+      "certainty": "count differs from book",
+      "notes": "Hops follow the book (3 out, 3 in). Strikes: 12 in the animation (6 throw-away + 6 with the partner), against the book's 15."
+    },
+    {
+      "id": "2-07",
+      "part": 2,
+      "book_step": "2.7",
+      "km": "បោះទៅមុខជាបន្តបន្ទាប់",
+      "en": "Advancing; one-hand strikes",
+      "book_pages": [
+        42
+      ],
+      "scan_pages": [
+        45
+      ],
+      "bars": [
+        62,
+        63
+      ],
+      "beats_note": "No total given.",
+      "women": {
+        "move": "Steps forward in succession, front heel down. Chest strike, then one hand crosses to the other ear and strikes his one hand (her left with his right, then her right with his left).",
+        "animation_moves": [
+          "kp2_adv1",
+          "kp2_adv2"
+        ]
+      },
+      "men": {
+        "move": "Mirror of hers: steps forward, strikes the shell she offers with the opposite hand; the other arm curves back.",
+        "animation_moves": [
+          "km_p27a",
+          "km_p27b"
+        ]
+      },
+      "lyric_or_meaning": "Happy together.",
+      "certainty": "interpreted",
+      "notes": "Four steps forward, four one-hand partner strikes."
+    },
+    {
+      "id": "2-08",
+      "part": 2,
+      "book_step": "2.8–2.9",
+      "km": "គោះជាមួយគូ ស្មើត្រចៀក",
+      "en": "Held lunges; ear-level strikes",
+      "book_pages": [
+        43,
+        44
+      ],
+      "scan_pages": [
+        46,
+        47
+      ],
+      "bars": [
+        64,
+        67
+      ],
+      "beats_note": "Continuous left/right; one music 'tail' («កន្ទុយភ្លេង») with 5 couples, two with 7.",
+      "women": {
+        "move": "Held lunge. 2.8: her right hand at the ear strikes his left; 2.9: her left hand strikes his right. Two strikes a bar; drifting back to her place.",
+        "animation_moves": [
+          "kp2_s8a",
+          "kp2_s9a",
+          "kp2_s8b",
+          "kp2_s9b"
+        ]
+      },
+      "men": {
+        "move": "Held lunge; the striking hand meets hers at ear level, the other arm curved at the shoulder.",
+        "animation_moves": [
+          "km_p28a",
+          "km_p29a",
+          "km_p28b",
+          "km_p29b"
+        ]
+      },
+      "lyric_or_meaning": "Joyful together.",
+      "certainty": "interpreted",
+      "notes": "In the book this is where the circle turns into a straight line. We do 4 bars; the length of a 'music tail' is not known."
+    },
+    {
+      "id": "2-09",
+      "part": 2,
+      "book_step": "2.10",
+      "km": "បែរឆ្វេងបែរស្តាំ ៤ចង្វាក់",
+      "en": "Turning lunges, 4-beat pattern",
+      "book_pages": [
+        45
+      ],
+      "scan_pages": [
+        48
+      ],
+      "bars": [
+        68,
+        75
+      ],
+      "beats_note": "Beat 1 chest strike, 2 open, 3 left hand to the eyebrows, 4 right hand to the waist strikes the partner; half turn every 4 beats, 8 times.",
+      "women": {
+        "move": "Deep lunge, torso tipped back; the 4-beat hand pattern; a half turn on the balls of the feet every bar.",
+        "animation_moves": [
+          "kp2_p10s",
+          "kp2_p10b",
+          "kp2_p10a"
+        ]
+      },
+      "men": {
+        "move": "The same, mirrored: the hand on the side of the forward foot strikes her shell at the waist.",
+        "animation_moves": [
+          "km_p10s",
+          "km_p10b",
+          "km_p10a"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "follows book",
+      "notes": "Bar 68 starts with a quarter turn from facing to profile. Last step of Part 2."
+    },
+    {
+      "id": "3-01",
+      "part": 3,
+      "book_step": "3.1",
+      "km": "បែរឆ្វេងបែរស្តាំ",
+      "en": "Turning lunges (other side)",
+      "book_pages": [
+        46
+      ],
+      "scan_pages": [
+        49
+      ],
+      "bars": [
+        76,
+        83
+      ],
+      "beats_note": "One throw-away strike, then the 4-beat pattern, left/right 8 times.",
+      "women": {
+        "move": "Like 2-09 (book 2.10), torso tipped further back: beat 1 throw-away chest strike, 2 open, 3 far hand curved to the eyebrows, 4 near hand strikes his at the waist. One turn per bar.",
+        "animation_moves": [
+          "kp3_1a",
+          "kp3_1b"
+        ]
+      },
+      "men": {
+        "move": "The same, mirrored.",
+        "animation_moves": [
+          "km_p31a",
+          "km_p31b"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "3-02",
+      "part": 3,
+      "book_step": "3.1 (end)",
+      "km": "ស្រីឈានចុះ ប្រុសឈានឡើង",
+      "en": "Three throw-aways; the lines separate",
+      "book_pages": [
+        46
+      ],
+      "scan_pages": [
+        49
+      ],
+      "bars": [
+        84,
+        84
+      ],
+      "beats_note": "Both strike 3 throw-away strikes; women step 'down', men step 'up'.",
+      "women": {
+        "move": "Three throw-away chest strikes while walking to a spot behind him and to his side (upstage).",
+        "animation_moves": [
+          "kp3_sep"
+        ]
+      },
+      "men": {
+        "move": "Three throw-away chest strikes on the spot; turns to face her.",
+        "animation_moves": [
+          "km_p3sep"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "interpreted",
+      "notes": "The text reads as 'women downstage, men upstage', but the p.47 photo shows the men in the front line. We follow the photo."
+    },
+    {
+      "id": "3-03",
+      "part": 3,
+      "book_step": "3.2",
+      "km": "គោះបន្តរគ្នា",
+      "en": "The chain (first side)",
+      "book_pages": [
+        47
+      ],
+      "scan_pages": [
+        50
+      ],
+      "bars": [
+        85,
+        88
+      ],
+      "beats_note": "3 throw-away chest strikes, then chain strikes; left/right 7 times.",
+      "women": {
+        "move": "Bar 85 beats 1–3: three throw-away chest strikes. Then the chain: she strikes his shell at waist height, then leans away to strike an (unseen) neighbour. 7 in all.",
+        "animation_moves": [
+          "kp3_2a",
+          "kp3_2"
+        ]
+      },
+      "men": {
+        "move": "In front, turned toward her, wide lunge; arms open at waist height to strike with her and the neighbour on his other side; head and eyebrow flick.",
+        "animation_moves": [
+          "km_p32a",
+          "km_p32"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "interpreted",
+      "notes": "Bars 84 and 85 both have three throw-away strikes; the book may mean the same three (see open questions)."
+    },
+    {
+      "id": "3-04",
+      "part": 3,
+      "book_step": "3.3",
+      "km": "គោះបន្តរគ្នា",
+      "en": "The chain (other side)",
+      "book_pages": [
+        48
+      ],
+      "scan_pages": [
+        51
+      ],
+      "bars": [
+        89,
+        92
+      ],
+      "beats_note": "Left/right 7 times; ends with the women turned left, the men right.",
+      "women": {
+        "move": "Weight pushed from leg to leg; the right hand thrusts forward in the chain. Two strikes a bar.",
+        "animation_moves": [
+          "kp3_3"
+        ]
+      },
+      "men": {
+        "move": "Left foot now in front; the same chain strikes, looking back at her.",
+        "animation_moves": [
+          "km_p33"
+        ]
+      },
+      "lyric_or_meaning": "Joyful together.",
+      "certainty": "count differs from book",
+      "notes": "Animation 8, book 7."
+    },
+    {
+      "id": "3-05",
+      "part": 3,
+      "book_step": "3.4–3.5",
+      "km": "គោះត្រឹមចុងចិញ្ចើម",
+      "en": "Eyebrow strikes; the man sways",
+      "book_pages": [
+        49,
+        50
+      ],
+      "scan_pages": [
+        52,
+        53
+      ],
+      "bars": [
+        93,
+        96
+      ],
+      "beats_note": "Women: back and forth 4 times, ending left (each side). Men: fast then slow rhythm, 4 times.",
+      "women": {
+        "move": "Strikes her own shells at eyebrow level on the right (bars 93–94), then on the left (bars 95–96), the weight going side to side.",
+        "animation_moves": [
+          "kp3_4",
+          "kp3_5"
+        ]
+      },
+      "men": {
+        "move": "Wide, low stance; sways left/right, fast for a bar, then slow for a bar (twice); bobs the head («ង៉ិកង៉ក់») and flicks the eyebrows at her.",
+        "animation_moves": [
+          "km_p34f",
+          "km_p34s"
+        ]
+      },
+      "lyric_or_meaning": "Playful, coquettish («ក្រមិចក្រមើម»).",
+      "certainty": "interpreted",
+      "notes": "Women follow the book (4 + 4). The men's fast/slow alternation is done twice, not 4 times."
+    },
+    {
+      "id": "3-06",
+      "part": 3,
+      "book_step": "3.6",
+      "km": "ក្បាច់កណ្តូបសេះ",
+      "en": "The men's raised-shell pose; fast strikes",
+      "book_pages": [
+        51
+      ],
+      "scan_pages": [
+        54
+      ],
+      "bars": [
+        97,
+        98
+      ],
+      "beats_note": "Women: fast strikes, 8, ending left. Men: count hidden by a library stamp (probably 8).",
+      "women": {
+        "move": "Sweeps the shells down from above and strikes at the chest, fast (6 a bar, 12 in all).",
+        "animation_moves": [
+          "kp3_6"
+        ]
+      },
+      "men": {
+        "move": "Raised-shell pose: left shell lifted high and turned face down, right hand pulled back with the wrist bent up, chest out; sways left/right with the head pushing forward (8 sways).",
+        "animation_moves": [
+          "km_p36",
+          "km_p36h"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "count differs from book",
+      "notes": "The pose name on this page is hard to read; p.59 prints «ក្បាច់កណ្តូបសេះ». Women: 12 strikes against the book's 8."
+    },
+    {
+      "id": "3-07",
+      "part": 3,
+      "book_step": "3.7",
+      "km": "ក្បាច់កណ្តូបសេះ",
+      "en": "Raised-shell pose (other side); she comes back",
+      "book_pages": [
+        52
+      ],
+      "scan_pages": [
+        55
+      ],
+      "bars": [
+        99,
+        100
+      ],
+      "beats_note": "8 times (both).",
+      "women": {
+        "move": "Steps forward and walks back in front of him, striking at the chest, turned toward him.",
+        "animation_moves": [
+          "kp3_7a",
+          "kp3_7b"
+        ]
+      },
+      "men": {
+        "move": "Pivots left on the toes; right shell lifted high, face down; left hand pulled back, wrist up; 8 sways.",
+        "animation_moves": [
+          "km_p37",
+          "km_p37h"
+        ]
+      },
+      "lyric_or_meaning": "Happy.",
+      "certainty": "interpreted",
+      "notes": "Her walk back to the single line is ours; the book only says 'step one pace forward'."
+    },
+    {
+      "id": "3-08",
+      "part": 3,
+      "book_step": "3.8–3.9",
+      "km": "គោះទល់មុខ / លោត",
+      "en": "Face to face; hop and turn",
+      "book_pages": [
+        53,
+        54
+      ],
+      "scan_pages": [
+        56,
+        57
+      ],
+      "bars": [
+        101,
+        104
+      ],
+      "beats_note": "Left/right 8 times.",
+      "women": {
+        "move": "Faces him and strikes chest to chest; then hops («លោត»), changes feet with a half turn and strikes with the neighbour on the other side (unseen). Two strikes a bar.",
+        "animation_moves": [
+          "kp3_89"
+        ]
+      },
+      "men": {
+        "move": "The same, a little wider in legs and arms.",
+        "animation_moves": [
+          "km_p89a",
+          "km_p89"
+        ]
+      },
+      "lyric_or_meaning": "Joyful; flicking the face and eyebrows at each other.",
+      "certainty": "follows book",
+      "notes": "The word «លោត» is printed only in the women's block of p.54; the man hops too in the animation."
+    },
+    {
+      "id": "3-09",
+      "part": 3,
+      "book_step": "3.10",
+      "km": "គោះស្មើមាត់",
+      "en": "One line to the guests; mouth strikes",
+      "book_pages": [
+        55
+      ],
+      "scan_pages": [
+        58
+      ],
+      "bars": [
+        105,
+        106
+      ],
+      "beats_note": "No count given.",
+      "women": {
+        "move": "Walks to her place in the line and turns to the guests (bar 105); strikes at mouth level, foot stepping forward and then dragged back (bar 106).",
+        "animation_moves": [
+          "kp3_10a",
+          "kp3_10"
+        ]
+      },
+      "men": {
+        "move": "The same, beside her in the line.",
+        "animation_moves": [
+          "km_p310a",
+          "km_p310"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "interpreted",
+      "notes": null
+    },
+    {
+      "id": "3-10",
+      "part": 3,
+      "book_step": "3.11",
+      "km": "គោះមុខគោះក្រោយ",
+      "en": "Front and behind the back",
+      "book_pages": [
+        56
+      ],
+      "scan_pages": [
+        59
+      ],
+      "bars": [
+        107,
+        108
+      ],
+      "beats_note": "Front/behind 2 times, then front again and turn toward the partner (men: clasped strike «ឱប» twice).",
+      "women": {
+        "move": "Strikes at the chest and the mouth, then sweeps both hands behind the back to strike at the kben knot («ផ្នុកក្បិន») as the feet drag back; twice; ends turned toward him.",
+        "animation_moves": [
+          "kp3_11a",
+          "kp3_11b"
+        ]
+      },
+      "men": {
+        "move": "The same; ends turned toward her.",
+        "animation_moves": [
+          "km_p311a",
+          "km_p311b"
+        ]
+      },
+      "lyric_or_meaning": "Happy.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "3-11",
+      "part": 3,
+      "book_step": "3.12",
+      "km": "គោះឱប / ចំហៀងចុងចិញ្ចើម",
+      "en": "Front, back, clasp; to the side at the eyebrows",
+      "book_pages": [
+        57
+      ],
+      "scan_pages": [
+        60
+      ],
+      "bars": [
+        109,
+        112
+      ],
+      "beats_note": "Front 1, back 1, front 2 («ឱប»), side at the eyebrows 2; then the same to the other side.",
+      "women": {
+        "move": "Front, back, two clasped strikes in front (bars 109, 111), then both shells to the side at eyebrow level, two strikes: to her left (bar 110), then to her right (bar 112).",
+        "animation_moves": [
+          "kp3_12a",
+          "kp3_12bL",
+          "kp3_12bR"
+        ]
+      },
+      "men": {
+        "move": "The same, to his right first (bar 110), then his left (bar 112).",
+        "animation_moves": [
+          "km_p312a",
+          "km_p312bR",
+          "km_p312bL"
+        ]
+      },
+      "lyric_or_meaning": "Joyful.",
+      "certainty": "interpreted",
+      "notes": "The women's lead-in names the right side first, but the women's fields and the photo show the left; we use left first so the couple turn toward each other. The text runs on past p.57 and its end is not printed; Part 4 starts on the next page."
+    },
+    {
+      "id": "4-01",
+      "part": 4,
+      "book_step": "4.1",
+      "km": "គោះទល់មុខគ្នា",
+      "en": "Face to face, three strikes",
+      "book_pages": [
+        58
+      ],
+      "scan_pages": [
+        61
+      ],
+      "bars": [
+        113,
+        114
+      ],
+      "beats_note": "3 face-to-face strikes, right/left foot forward in turn.",
+      "women": {
+        "move": "Walks back into the face-to-face line (bar 113); three strikes with him at chest height in an open curve, stepping right then left foot forward, tilting opposite to the front foot.",
+        "animation_moves": [
+          "kp4_1in",
+          "kp4_1"
+        ]
+      },
+      "men": {
+        "move": "The same footwork; strikes with her.",
+        "animation_moves": [
+          "km_p41in",
+          "km_p41"
+        ]
+      },
+      "lyric_or_meaning": "Joyful; eyebrow flick at each other.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "4-02",
+      "part": 4,
+      "book_step": "4.2",
+      "km": "លាក់ត្រឡោក / ក្បាច់កណ្តូបសេះ",
+      "en": "Fourth strike; she hides the shells, he takes the pose",
+      "book_pages": [
+        59
+      ],
+      "scan_pages": [
+        62
+      ],
+      "bars": [
+        115,
+        116
+      ],
+      "beats_note": "After the 3 strikes, a 4th throw-away strike.",
+      "women": {
+        "move": "A 4th, throw-away strike; turns toward the guests and hides the shells behind at the kben tuck.",
+        "animation_moves": [
+          "kp4_2",
+          "kp4_2h"
+        ]
+      },
+      "men": {
+        "move": "Takes «ក្បាច់កណ្តូបសេះ»: right shell lifted high, face down; left hand pulled back, wrist bent up.",
+        "animation_moves": [
+          "km_p42",
+          "km_p42h"
+        ]
+      },
+      "lyric_or_meaning": "Happy together.",
+      "certainty": "follows book",
+      "notes": null
+    },
+    {
+      "id": "4-03",
+      "part": 4,
+      "book_step": "4.3",
+      "km": "ទៅខាងស្តាំមួយជុំ",
+      "en": "He walks around her (8 + 8 counts)",
+      "book_pages": [
+        60
+      ],
+      "scan_pages": [
+        63
+      ],
+      "bars": [
+        117,
+        120
+      ],
+      "beats_note": "Men: one full turn to the right in 8 counts, then to the left in 8 counts.",
+      "women": {
+        "move": "Sweeps the shells: left eyebrow → chest → right side → chest → left (one sweep a bar; ends on the left).",
+        "animation_moves": [
+          "kp4_3"
+        ]
+      },
+      "men": {
+        "move": "In the raised pose, walks on the toes in a full circle around her: to the right (bars 117–118), then to the left (bars 119–120); the head bobs with the feet.",
+        "animation_moves": [
+          "km_p43o",
+          "km_p43h",
+          "km_p43oL"
+        ]
+      },
+      "lyric_or_meaning": "Flirtatious («ក្រមិចក្រមើម»).",
+      "certainty": "follows book",
+      "notes": "The circle radius is ours. He passes between her and the audience on each circle."
+    },
+    {
+      "id": "4-04",
+      "part": 4,
+      "book_step": "4.4",
+      "km": "ព័ទ្ធមួយជុំ",
+      "en": "Fast side strikes; he circles again",
+      "book_pages": [
+        61
+      ],
+      "scan_pages": [
+        64
+      ],
+      "bars": [
+        121,
+        124
+      ],
+      "beats_note": "Women: left ↔ right, fast. Men: around from the left, around from the right, back to the left: 3 times.",
+      "women": {
+        "move": "Strikes at eyebrow level, left ↔ right, fast (two strikes a beat).",
+        "animation_moves": [
+          "kp4_4"
+        ]
+      },
+      "men": {
+        "move": "Circles her again in the raised pose: right (bars 121–122), left (bars 123–124).",
+        "animation_moves": [
+          "km_p43o",
+          "km_p43h",
+          "km_p43oL"
+        ]
+      },
+      "lyric_or_meaning": "Happy; teasing and playing with each other.",
+      "certainty": "count differs from book",
+      "notes": "Two circles here; the book says 3 times."
+    },
+    {
+      "id": "4-05",
+      "part": 4,
+      "book_step": "4.5",
+      "km": "លើកជង្គង់",
+      "en": "Knee lifts; the 9th strike with the partner",
+      "book_pages": [
+        62
+      ],
+      "scan_pages": [
+        65
+      ],
+      "bars": [
+        125,
+        128
+      ],
+      "beats_note": "Field 1: legs lift and lower 9 times; women's note: 15 times (the digit may be ១៩, 19); men: 8 strikes, the 9th with the partner.",
+      "women": {
+        "move": "Faces him (bar 125, beat 1). Knee lifts, thigh level, left/right on each count; bends forward and strikes at the chest, then behind the back when the left knee is up. Partner strike on count 9 (bar 127, beat 2). 15 counts in all.",
+        "animation_moves": [
+          "kp4_5in",
+          "kp4_5",
+          "kp4_5e"
+        ]
+      },
+      "men": {
+        "move": "Hops («លោត») onto each step with the knee lifts; strikes at the chest, then under the lifted leg; count 9 is with her at the chest.",
+        "animation_moves": [
+          "km_p45in",
+          "km_p45",
+          "km_p45e"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "interpreted",
+      "notes": "We read the note as 15. If it is 19, the step is one bar longer. The book places this in a circle of couples."
+    },
+    {
+      "id": "4-06",
+      "part": 4,
+      "book_step": "4.6",
+      "km": "គោះក្រោមជើង",
+      "en": "Right knee up; front/back and under-leg strikes",
+      "book_pages": [
+        63
+      ],
+      "scan_pages": [
+        66
+      ],
+      "bars": [
+        129,
+        131
+      ],
+      "beats_note": "9 strikes each.",
+      "women": {
+        "move": "Right knee lifted; the hands come from behind the back to strike twice in front at the mouth, then go back; the body leans forward and back.",
+        "animation_moves": [
+          "kp4_6"
+        ]
+      },
+      "men": {
+        "move": "Strikes at the chest, then under the right leg, chest, then under the left leg.",
+        "animation_moves": [
+          "km_p46"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "count differs from book",
+      "notes": "About 4 strikes a bar (12 for him; 6 front/back cycles with 12 front strikes for her) against the book's 9."
+    },
+    {
+      "id": "4-07",
+      "part": 4,
+      "book_step": "4.7",
+      "km": "លោតគោះចោល",
+      "en": "Hop, empty strike, strike together (×3)",
+      "book_pages": [
+        64
+      ],
+      "scan_pages": [
+        67
+      ],
+      "bars": [
+        132,
+        135
+      ],
+      "beats_note": "The 9th strike with the partner; then 3 × (hop, empty strike, strike with the next partner): 3 empty + 3 joint.",
+      "women": {
+        "move": "Left knee up; left hand curved up at the eyebrow, right hand curved at the waist strikes his (bar 132). Then three times: hop to the side, empty strike («គោះចោល»), hop back, strike together.",
+        "animation_moves": [
+          "kp4_7",
+          "kp4_7hop"
+        ]
+      },
+      "men": {
+        "move": "The same as hers.",
+        "animation_moves": [
+          "km_p47",
+          "km_p47hop"
+        ]
+      },
+      "lyric_or_meaning": "Happy, joyful.",
+      "certainty": "interpreted",
+      "notes": "In the book the dancers move on to a new partner each time (pp.79–80). With one couple, they hop back to each other."
+    },
+    {
+      "id": "4-08",
+      "part": 4,
+      "book_step": "4.8",
+      "km": "ចូលទៅក្នុងឆាក",
+      "en": "Exit with knee lifts",
+      "book_pages": [
+        65
+      ],
+      "scan_pages": [
+        68
+      ],
+      "bars": [
+        136,
+        146
+      ],
+      "beats_note": "One count per knee lift, until the dancers leave the stage one by one.",
+      "women": {
+        "move": "Knee lifts left/right on every count, instep pointed; right hand forward at the chest, left swept back taut (alternating with the legs); leans right. In place for 6 bars, then travels toward the wing (5 bars).",
+        "animation_moves": [
+          "kp4_8_x0",
+          "kp4_8_x1",
+          "kp4_8_x2",
+          "kp4_8_x3",
+          "kp4_8_x4",
+          "kp4_8_x5",
+          "kp4_8_t0",
+          "kp4_8_t1",
+          "kp4_8_t2",
+          "kp4_8_t3",
+          "kp4_8_t4"
+        ]
+      },
+      "men": {
+        "move": "The mirror (left hand forward, leaning left). In place for 7 bars, then travels (4 bars), one bar after her.",
+        "animation_moves": [
+          "km_p48_x0",
+          "km_p48_x1",
+          "km_p48_x2",
+          "km_p48_x3",
+          "km_p48_x4",
+          "km_p48_x5",
+          "km_p48_x6",
+          "km_p48_t0",
+          "km_p48_t1",
+          "km_p48_t2",
+          "km_p48_t3"
+        ]
+      },
+      "lyric_or_meaning": "Joyful; taking respectful leave of the guests («គោរពលាភ្ញៀវ»).",
+      "certainty": "interpreted",
+      "notes": "The book: the circle breaks into two lines that cross and exit to opposite sides (p.81). Here she leaves first and he follows a bar later. The clip ends on bar 146 with a short hold."
+    }
+  ],
+  "known_gaps": [
+    "One couple stands in for the lines, arches and circles of 5-7 couples. Neighbour strikes (3-03, 3-04, 3-08) go to an unseen neighbour; partner rotation (4-07) is not shown.",
+    "Counts that differ from the book: 1-16 (book p.33, scan 36): 12 strikes (9 side + 3 overhead) against the book's 14 (11 + 3). 2-03 (book p.38, scan 41): 6 high/low + 6 left/right against 5 + 5. 4-05 (book p.62, scan 65): 15 counts; the note's digit may be 19, and field 1 says 9. Also 1-11 (8 steps vs 16), 1-13 (8 alternations; the book may mean 16), 2-06 (12 strikes vs 15), 3-04 (8 vs 7), 3-06 women (12 vs 8), 4-04 (2 circles vs 3), 4-06 (about 12 vs 9).",
+    "The closing double strike «ឌុប» (book pp.28-30) is not a separate move; strike 38 is played as one strike.",
+    "During the Part 4 orbit (bars 117-124) the man walks four full circles around the woman, passing between her and the audience.",
+    "The man is offstage for bars 1-12 and enters in bar 13 (women's strike 6). His joint data exist for those bars (standing in the wing); hide or ignore him there.",
+    "Hops (feet off the floor) only where the book says «លោត» and the music has room: bar 15 (man), bars 59-61 (both), 101-104 (both), 125-128 (man), 133-135 (both). The side men's jumps (pp.24-26) and the hop-running circles of the floor patterns are not modelled.",
+    "The rig is a simple mannequin: no fingers, no face. Smiles and eyebrow flicks («ញាក់ចិញ្ចើម») are shown only as small head movements. The shells are props, not in the skeleton.",
+    "The release is silent: the men's shout («រងាវ», p.20) and the singing are not present.",
+    "At the end of book step 3.1 (step 3-02, bar 84) the woman goes upstage behind the man, following the photo on p.47, not the text («ស្រីឈានចុះ ប្រុសឈានឡើង»).",
+    "In steps 1-01 to 1-05 the book has the second shell lying on the floor; picking it up is animated as a reach only.",
+    "The reference recording has 146 bars; the printed score has about 136. The mapping of bars to steps is ours.",
+    "Clean-up in v1 (see SPEC.md §10.13): move-boundary snaps, the orbit hip drop, the seated-raise arm whip and the kneeling-foot flip are fixed; some raises and strikes still turn the upper arm 60-110 degrees between two frames."
+  ],
+  "floor_patterns": {
+    "book_pages": [
+      66,
+      81
+    ],
+    "scan_pages": [
+      69,
+      84
+    ],
+    "modelled": false,
+    "note": "Not modelled. The release shows ONE couple standing in for the lines and the circle. The drawings show 7 women and 7 men, seen from the front of the stage. Matches to steps are our inference.",
+    "sequence": [
+      {
+        "book_page": 66,
+        "formation": "Women kneel in an arch, stroking the shells; then a man hops out behind the centre woman (Nos. 1-2)",
+        "steps": "1-01 to 1-08"
+      },
+      {
+        "book_page": 67,
+        "formation": "The man behind the centre woman waves the others in; men enter from both sides through the gaps, crossing (Nos. 3-4)",
+        "steps": "1-09 to 1-10"
+      },
+      {
+        "book_page": 68,
+        "formation": "Men loop round to stand behind their women: two arches (Nos. 5-6)",
+        "steps": "1-11 to 1-17"
+      },
+      {
+        "book_page": 69,
+        "formation": "Men move into the gaps; the arch closes into one circle of 14, alternating (Nos. 7-8)",
+        "steps": "Part 2, about 2-05 to 2-08"
+      },
+      {
+        "book_page": 70,
+        "formation": "Circle exchange: men hop in / women hop out, 1st time",
+        "steps": "2-06"
+      },
+      {
+        "book_page": 71,
+        "formation": "Circle exchange, 2nd and 3rd times (end)",
+        "steps": "2-06"
+      },
+      {
+        "book_page": 72,
+        "formation": "The circle peels into one line; men step behind; two straight lines",
+        "steps": "2-08 to 3-02"
+      },
+      {
+        "book_page": 73,
+        "formation": "Rows swap through the gaps; women step back into the buffalo horns «ស្នែងក្របី»",
+        "steps": "Part 3 (uncertain)"
+      },
+      {
+        "book_page": 74,
+        "formation": "Rows interleave into one buffalo-horn arch",
+        "steps": "uncertain"
+      },
+      {
+        "book_page": 75,
+        "formation": "In the half circle, neighbours strike face to face, one side then the other, to the end of the phrase",
+        "steps": "4-01 to 4-02 (uncertain)"
+      },
+      {
+        "book_page": 76,
+        "formation": "All face in and sing the song to the end; then each man circles his woman to the right, back to place",
+        "steps": "4-03"
+      },
+      {
+        "book_page": 77,
+        "formation": "Men circle the women (end); two arcs run in opposite directions",
+        "steps": "4-04"
+      },
+      {
+        "book_page": 78,
+        "formation": "Concentric circles hop-run in opposite directions for 9 counts, then stop and strike with the partner",
+        "steps": "4-05 to 4-06"
+      },
+      {
+        "book_page": 79,
+        "formation": "Hop on and strike the next partner, skipping one",
+        "steps": "4-07"
+      },
+      {
+        "book_page": 80,
+        "formation": "Skipping strikes, 3 times, to the end of the phrase; 'STATIQUE' 3 counts, walk in on count 4",
+        "steps": "4-07"
+      },
+      {
+        "book_page": 81,
+        "formation": "Exit: two crossing spirals; women leave to one side, men to the other",
+        "steps": "4-08"
+      }
+    ]
+  }
+}

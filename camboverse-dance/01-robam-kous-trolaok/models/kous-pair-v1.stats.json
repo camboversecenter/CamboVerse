@@ -1,0 +1,146 @@
+{
+  "name": "Robam Kous Trolaok — pair v1",
+  "fps_source": 30,
+  "tiers": {
+    "normal": {
+      "file": "kous-pair-v1-normal.glb",
+      "bytes": 3412248,
+      "triangles": 1936,
+      "bones_per_dancer": 19,
+      "keys_fps": 15,
+      "frames_source": 8310,
+      "duration_s": 277.0
+    },
+    "ultra": {
+      "file": "kous-pair-v1-ultra.glb",
+      "bytes": 6863376,
+      "triangles": 7056,
+      "bones_per_dancer": 19,
+      "keys_fps": 30,
+      "frames_source": 8310,
+      "duration_s": 277.0
+    }
+  },
+  "bone_lengths_m": {
+    "KousWoman": {
+      "hips": 0.12,
+      "spine": 0.198,
+      "chest": 0.242,
+      "neck": 0.11,
+      "head": 0.225,
+      "leftShoulder": 0.1811,
+      "leftUpperArm": 0.29,
+      "leftLowerArm": 0.26,
+      "leftHand": 0.16,
+      "leftUpperLeg": 0.475,
+      "leftLowerLeg": 0.47,
+      "leftFoot": 0.1581,
+      "rightShoulder": 0.1811,
+      "rightUpperArm": 0.29,
+      "rightLowerArm": 0.26,
+      "rightHand": 0.16,
+      "rightUpperLeg": 0.475,
+      "rightLowerLeg": 0.47,
+      "rightFoot": 0.1581
+    },
+    "KousMan": {
+      "hips": 0.12,
+      "spine": 0.216,
+      "chest": 0.264,
+      "neck": 0.12,
+      "head": 0.225,
+      "leftShoulder": 0.2159,
+      "leftUpperArm": 0.31,
+      "leftLowerArm": 0.28,
+      "leftHand": 0.16,
+      "leftUpperLeg": 0.495,
+      "leftLowerLeg": 0.49,
+      "leftFoot": 0.1581,
+      "rightShoulder": 0.2159,
+      "rightUpperArm": 0.31,
+      "rightLowerArm": 0.28,
+      "rightHand": 0.16,
+      "rightUpperLeg": 0.495,
+      "rightLowerLeg": 0.49,
+      "rightFoot": 0.1581
+    }
+  },
+  "bones": [
+    {
+      "name": "hips",
+      "parent": null
+    },
+    {
+      "name": "spine",
+      "parent": "hips"
+    },
+    {
+      "name": "chest",
+      "parent": "spine"
+    },
+    {
+      "name": "neck",
+      "parent": "chest"
+    },
+    {
+      "name": "head",
+      "parent": "neck"
+    },
+    {
+      "name": "leftShoulder",
+      "parent": "chest"
+    },
+    {
+      "name": "leftUpperArm",
+      "parent": "leftShoulder"
+    },
+    {
+      "name": "leftLowerArm",
+      "parent": "leftUpperArm"
+    },
+    {
+      "name": "leftHand",
+      "parent": "leftLowerArm"
+    },
+    {
+      "name": "leftUpperLeg",
+      "parent": "hips"
+    },
+    {
+      "name": "leftLowerLeg",
+      "parent": "leftUpperLeg"
+    },
+    {
+      "name": "leftFoot",
+      "parent": "leftLowerLeg"
+    },
+    {
+      "name": "rightShoulder",
+      "parent": "chest"
+    },
+    {
+      "name": "rightUpperArm",
+      "parent": "rightShoulder"
+    },
+    {
+      "name": "rightLowerArm",
+      "parent": "rightUpperArm"
+    },
+    {
+      "name": "rightHand",
+      "parent": "rightLowerArm"
+    },
+    {
+      "name": "rightUpperLeg",
+      "parent": "hips"
+    },
+    {
+      "name": "rightLowerLeg",
+      "parent": "rightUpperLeg"
+    },
+    {
+      "name": "rightFoot",
+      "parent": "rightLowerLeg"
+    }
+  ]
+}
