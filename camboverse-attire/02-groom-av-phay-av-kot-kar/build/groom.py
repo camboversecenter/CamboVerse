@@ -134,7 +134,7 @@ def av_phay(body, L, c, support, dirs, angs, trunk, leg, hand, head, gold):
     # lower robe: hangs from the waist to below the knee, flaring a little, open in front
     NA = len(angs); rings = []
     s_hip = support(trunk, L["hip"], c)
-    zs = np.linspace(L["waist"] + 0.05, z_h, 36)
+    zs = np.linspace(max(L["waist"] + 0.05, L["belt_z"] + 0.05), z_h, 36)        # starts above the belt, so the belt stays under the robe
     for k, z in enumerate(zs):
         t = k / (len(zs) - 1)
         R = np.maximum(support(trunk, z, c), s_hip if z < L["hip"] else 0); R0 = R.copy()
@@ -185,7 +185,8 @@ def build():
     hair_m = BR.mat_basic("KA3D_hair", (0.03, 0.022, 0.018), rough=0.35)
     NA = 72; angs, dirs, support = support_fn(co, NA)
     leg = L["leg"]; hip = L["hip"]; z_cr = L["crotch"]
-    knee = 0.285 * H; z_g = 0.165 * H                             # chang kben gathered on the upper calf (p. 26)
+    knee = 0.285 * H; z_g = 0.19 * H                              # chang kben cuff: 0.19 of his height (measured, p. 26)
+    z_belt = float(A.get("belt_z", 0.61)) * H; L["belt_z"] = z_belt                     # belt centre: 0.61 of his height (measured, pp. 26 and 27)                             # chang kben gathered on the upper calf (p. 26)
     out = []
     # ---- chang kben (p. 26): one body from the waist to the crotch, then a full leg each side, gathered below the knee
     rings = []
@@ -212,7 +213,7 @@ def build():
         hem = 0.07 * H; rings = []
         s_low = support(trunk, hip - 0.05, c)
         da = np.angle(np.exp(1j * (angs - 1.5 * np.pi))); Rprev = np.zeros(NA)              # angle from the centre front (−Y)
-        for z in np.linspace(L["waist"] - 0.02, hem, 40):
+        for z in np.linspace(L["waist"] - 0.07, hem, 40):          # its top is hidden under the tunic
             R = np.maximum(support(trunk, z, c), s_hip * 0.98 if z < hip else 0) + 0.016
             if z < hip - 0.05: R = np.maximum(R, s_low + 0.016)
             for _ in range(4): R = 0.25 * np.roll(R, 1) + 0.5 * R + 0.25 * np.roll(R, -1)
@@ -220,7 +221,7 @@ def build():
             Rprev = R.copy()
             R = R + 0.018 * np.clip(1 - np.abs(da - 0.10) / 0.06, 0, 1) ** 0.7     # the front fold, a little to his left (p. 27)
             rings.append((z, [(c[0] + dirs[i][0] * R[i], c[1] + dirs[i][1] * R[i]) for i in range(NA)]))
-        top_z = L["waist"] - 0.02
+        top_z = L["waist"] - 0.02  # (the tube itself starts at waist - 0.02; see below)
         if OUTFIT == "samloy": out.append(loft("KA3D_samloy", rings, low_m, uscale=4.0, vscale=top_z - hem, v0=hem))
         else: out.append(loft("KA3D_samloy", rings, low_m, uscale=9.0, vscale=0.12))
     # ---- socks and shoes (pp. 26-27: dark socks to the knee, black shoes)
@@ -252,7 +253,7 @@ def build():
     hand = np.char.startswith(ds, "wrist") | np.char.startswith(ds, "finger") | np.char.startswith(ds, "metacarpal")
     top = offset_part(body, L, lambda i, p: (not leg[i]) and (not hand[i]) and (not head[i] or p.z < L["neck_base_z"] + 0.01) and p.z > L["waist"] - 0.10,
                       "KA3D_av_kot_kar", tun_m, 0.012, 0.003, 3, cut_top=L["neck_base_z"] + 0.006)
-    hem_t = L["crotch"] - (0.13 if OUTFIT == "samloy" else 0.10)                                           # tunic hem: the upper thigh (pp. 26-27)
+    hem_t = 0.455 * H                                             # tunic hem: 0.45-0.46 of his height (measured, pp. 26-27)                                           # tunic hem: the upper thigh (pp. 26-27)
     rings = []
     zs = np.linspace(L["waist"] + 0.01, hem_t, 24)
     for k, z in enumerate(zs):
@@ -279,24 +280,27 @@ def build():
     zc = L["neck_base_z"] - 0.13
     for s in ((1, -1) if OUTFIT != "phay" else ()):
         obj.append(flap(t_tun, c[0] + s * 0.085, zc, 0.10, 0.035, tun_m, "_pk"))
-        obj.append(flap(t_tun, c[0] + s * 0.095, L["waist"] - 0.085, 0.11, 0.04, tun_m, "_pk"))
-    zb = [L["neck_base_z"] - 0.025 - k * (L["neck_base_z"] - 0.025 - (L["waist"] - 0.13)) / 6 for k in range(7)]
+        obj.append(flap(t_tun, c[0] + s * 0.095, z_belt - 0.045, 0.11, 0.04, tun_m, "_pk"))
+    zb = [L["neck_base_z"] - 0.025 - k * (L["neck_base_z"] - 0.025 - (z_belt - 0.10)) / 6 for k in range(7)]
     for z in zb:
-        if abs(z - (L["waist"] - 0.045)) < 0.04: continue        # the belt covers this one
+        if abs(z - z_belt) < 0.035: continue        # the belt covers this one
         p = BR.cast_in(t_tun, Vector((c[0], -1.0, z)), Vector((c[0], 0.3, z)), 0.001)
         if p is None: continue
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0065, segments=16, ring_count=8, location=p); b = bpy.context.object; b.scale = (1, 0.55, 1)
         b.data.materials.append(gold); obj.append(b)
     for s in ((1, -1) if OUTFIT != "phay" else ()):               # a small button on each flap
-        for z in (zc - 0.022, L["waist"] - 0.085 - 0.026):
-            x = c[0] + s * (0.085 if z > L["waist"] else 0.095)
+        for z in (zc - 0.022, z_belt - 0.045 - 0.026):
+            x = c[0] + s * (0.085 if z > z_belt else 0.095)
             p = BR.cast_in(t_tun, Vector((x, -1.0, z)), Vector((x, 0.3, z)), 0.004)
             if p is None: continue
             bpy.ops.mesh.primitive_uv_sphere_add(radius=0.005, segments=12, ring_count=6, location=p); b = bpy.context.object; b.scale = (1, 0.55, 1)
             b.data.materials.append(gold); obj.append(b)
     BR.join(obj, "KA3D_av_kot_kar_details")
     # belt (khsae khem khat) and pendant necklace (khsae kor bantaung chi), p. 28
-    bt = BR.belt(L, BR.bvh_of([skirt]), gold); zc_b = L["waist"] - 0.045
+    # the belt is cast on the tunic body only (a copy without the sleeves), never on the arms
+    bb = offset_part(body, L, lambda i, p: (not leg[i]) and (not L["arm"][i]) and (not head[i]) and p.z > L["waist"] - 0.10, "_belt_base", tun_m, 0.012, 0.003, 3)
+    w0 = L["waist"]; L["waist"] = z_belt + 0.045                  # BR.belt puts its centre at waist - 0.045
+    bt = BR.belt(L, BR.bvh_of([bb, skirt]), gold); L["waist"] = w0; zc_b = z_belt
     for v in bt.data.vertices: v.co.z = zc_b + (v.co.z - zc_b) * 0.68                          # cast on the tunic body only, never on the sleeves
     # pendant necklace (khsae kor bantaung chi, pp. 26-28): a chain from under the collar to a large gold flower pendant on the chest
     t_nk = BR.bvh_of([top, col]); zp = L["neck_base_z"] - 0.105

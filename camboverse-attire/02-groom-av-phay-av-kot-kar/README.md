@@ -1,4 +1,4 @@
-# The groom (draft v1)
+# The groom (draft v2)
 
 The Ministry of Culture and Fine Arts booklet *Traditional Khmer Wedding* (MoCFA 2026, "Traditional Khmer Groom's
 Attire", pp. 26–28) shows the groom in three outfits. This folder has each one as a 3D figure, built only from what
@@ -6,18 +6,30 @@ the booklet says and shows.
 
 > ⚠️ **Draft, booklet only.** No booklet photo is bundled, traced, or used as a texture. Colours were measured from
 > its photos and are used as numbers only; every pattern is drawn by code (`build/groom_tex.py`). The booklet gives no
-> sizes, so all sizes are estimates.
+> sizes; the main heights were measured on its photos as fractions of the groom's height (below), the rest are estimates.
 
 ![The groom's three outfits](./previews/groom_three_outfits.jpg)
 
 | Outfit | MoCFA 2026 | The model | File |
 |---|---|---|---|
-| **Chang kben + av kot kar** | p. 26: "The groom traditionally wears a *Chang Kben* skirt in a colour coordinated with the bride's attire, most commonly gold"; p. 28: a high-collared tunic (*av kar kot*) | pale champagne-gold tunic with a standing collar, buttoned down the front, flap pockets on the chest and below the belt, to the upper thigh; orange-gold chang kben, full in the leg, gathered at mid-calf; dark socks, black shoes (as the photos show) | `models/groom-kben-v1.glb` |
-| **Samloy + av kot kar** | p. 27: "a *Samloy* skirt made of *Lboeuk*, *Sarabap*, or *Pha Muong* silk, typically in gold, deep red, or a combination of red tones, particularly for the *Sompeas Phtim* ceremony" | the same tunic in silver-grey, longer and slimmer; a rust-orange ikat samloy to the ankle with a gold border near the hem and a fold down the front | `models/groom-samloy-v1.glb` |
-| **Av phay over a sarabap shirt** (Grand Attire, *Preah Thong Toang Sbai*) | p. 28: "a *Sarabap* shirt or a high-collared tunic (*av kar kot*), with *Av Phay* worn over it, known in royal terminology as *Preah Phousa Phay*"; p. 20: "a splendid outer ceremonial robe (*av phay*) decorated with intricate beadwork" | a deep-red sarabap shirt; the av phay: gold brocade with a brown diamond lattice, open down the front, to the lower shin, wide sleeves, a wide creamy-gold embroidered border along the front edges, round the neck and at the hem; a gold-brown samloy; hands joined at the belly, at the robe's front edges | `models/groom-phay-v1.glb` |
+| **Chang kben + av kot kar** | p. 26: "The groom traditionally wears a *Chang Kben* skirt in a colour coordinated with the bride's attire, most commonly gold"; p. 28: a high-collared tunic (*av kar kot*) | pale champagne-gold tunic with a standing collar, buttoned down the front, flap pockets on the chest and below the belt, to the upper thigh; orange-gold chang kben, full in the leg, gathered at mid-calf; dark socks, black shoes (as the photos show) | `models/groom-kben-v2.glb` |
+| **Samloy + av kot kar** | p. 27: "a *Samloy* skirt made of *Lboeuk*, *Sarabap*, or *Pha Muong* silk, typically in gold, deep red, or a combination of red tones, particularly for the *Sompeas Phtim* ceremony" | the same tunic in silver-grey, longer and slimmer; a rust-orange ikat samloy to the ankle with a gold border near the hem and a fold down the front | `models/groom-samloy-v2.glb` |
+| **Av phay over a sarabap shirt** (Grand Attire, *Preah Thong Toang Sbai*) | p. 28: "a *Sarabap* shirt or a high-collared tunic (*av kar kot*), with *Av Phay* worn over it, known in royal terminology as *Preah Phousa Phay*"; p. 20: "a splendid outer ceremonial robe (*av phay*) decorated with intricate beadwork" | a deep-red sarabap shirt; the av phay: gold brocade with a brown diamond lattice, open down the front, to the lower shin, wide sleeves, a wide creamy-gold embroidered border along the front edges, round the neck and at the hem; a gold-brown samloy; hands joined at the belly, at the robe's front edges | `models/groom-phay-v2.glb` |
 
 All three wear the decorative belt (*khsae khem khat*) and the pendant necklace (*khsae kor bantaung chi*) that p. 28
 names: a narrow gold band with a round buckle, and a large lozenge-shaped gold pendant on a chain.
+
+### Heights measured on the booklet's photos (fractions of his height)
+| Point | Pages | Height |
+|---|---|---|
+| Belt centre | pp. 26–27 | 0.61 |
+| Tunic hem | pp. 26–27 | 0.455 |
+| Chang kben cuff | p. 26 | 0.19 |
+
+### Changes in v2
+- The belt is raised from 0.54 to 0.61 of his height, as on pp. 26–27 (v1 had it about 12 cm too low).
+- The tunic hem and the chang kben cuff follow the measured heights.
+- Av phay: the robe now covers the higher belt at the back; samloy: its top stays hidden under the tunic.
 
 ## Previews
 `previews/groom-<outfit>_full_0.jpg` (front), `_full_35.jpg` (three-quarter), `_full_160.jpg` (back),
