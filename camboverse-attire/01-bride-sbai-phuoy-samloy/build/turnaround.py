@@ -14,10 +14,12 @@ objs = [o for o in sc.objects if o.name.startswith("KA3D_")]
 H = max((o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box)
 # backdrop: plain warm grey, seamless curve
 w = bpy.data.worlds.new("studio"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.36, 0.33, 0.30, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+BG = tuple(A.get("bg", (0.36, 0.33, 0.30))) + (1,)   # optional backdrop colour (linear)
+bpy.context.scene.view_settings.exposure = float(A.get("exposure", 0.0))      # optional: darker or lighter overall
+w.node_tree.nodes["Background"].inputs[0].default_value = BG; w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0)); fl = bpy.context.object
 m = bpy.data.materials.new("backdrop"); m.use_nodes = True
-m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.36, 0.33, 0.30, 1); m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = BG; m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
 fl.data.materials.append(m); fl.is_shadow_catcher = True
 ang = math.radians(float(A.get("angle", 0))); shot = A.get("shot", "full")
 shots = {"full": (Vector((0, 0, H * 0.5)), 4.6, 50), "sbai": (Vector((0.05, 0, H * 0.72)), 1.9, 70),

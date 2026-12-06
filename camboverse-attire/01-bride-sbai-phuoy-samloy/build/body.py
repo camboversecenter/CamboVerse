@@ -11,11 +11,11 @@ def _mpfb():
 MACROS = {"gender": 0.0, "age": 0.5, "muscle": 0.45, "weight": 0.42, "proportions": 0.6, "height": 0.56,
           "cupsize": 0.45, "firmness": 0.55, "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0}}
 
-def build(arm_down_deg=37.0, leg_in_deg=None):
+def build(arm_down_deg=37.0, leg_in_deg=None, macros=None, arm_swing_deg=0.0, elbow_deg=8.0, elbow_in_deg=0.0):
     import os
     leg_in_deg = float(os.environ.get("LEG", "-6.5")) if leg_in_deg is None else leg_in_deg
     HS = _mpfb()
-    body = HS.create_human(macro_detail_dict=MACROS, mask_helpers=True)
+    body = HS.create_human(macro_detail_dict=macros or MACROS, mask_helpers=True)
     body.name = "KA3D_body"
     rig = HS.add_builtin_rig(body, "default")
     bpy.context.view_layer.objects.active = rig
@@ -23,8 +23,8 @@ def build(arm_down_deg=37.0, leg_in_deg=None):
     for side, s in (("L", 1), ("R", -1)):
         pb = rig.pose.bones["upperarm01." + side]; pb.rotation_mode = "XYZ"
         # rotate the arm down toward the body around the bone's local axis (sign found by test)
-        pb.rotation_euler = (0, 0, math.radians(-s * arm_down_deg))
-        fa = rig.pose.bones["lowerarm01." + side]; fa.rotation_mode = "XYZ"; fa.rotation_euler = (math.radians(8), 0, 0)
+        pb.rotation_euler = (math.radians(arm_swing_deg), 0, math.radians(-s * arm_down_deg))
+        fa = rig.pose.bones["lowerarm01." + side]; fa.rotation_mode = "XYZ"; fa.rotation_euler = (math.radians(elbow_deg), 0, math.radians(-s * elbow_in_deg))
     for side, s in (("L", 1), ("R", -1)):
         ul = rig.pose.bones["upperleg01." + side]; ul.rotation_mode = "XYZ"
         ul.rotation_euler = (0, 0, math.radians(-s * leg_in_deg))
