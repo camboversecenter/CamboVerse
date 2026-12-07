@@ -309,9 +309,25 @@ describe("the shipped templates", () => {
   });
 
   it("leave a ritual's Khmer name null rather than guessing at it", () => {
+    // The only exceptions are names printed in a cited publication. Adding one
+    // means recording its source here and in the template's reading record.
+    // Ministry of Culture and Fine Arts, Traditional Khmer Wedding (2026).
+    const sourced: Record<string, string> = {
+      "wedding/krong-peali": "ក្រុងពាលី",
+      "wedding/monks": "សូត្រមន្ត",
+      "wedding/cheav-khan-sla": "ជាវខាន់ស្លា",
+      "wedding/bok-lac": "បុកល័ក្ក",
+      "wedding/procession": "ហែជំនូន",
+      "wedding/ancestors": "និយាយជើងការ",
+      "wedding/hair-cutting": "កាត់សក់",
+      "wedding/kae-phka-sla": "កែផ្កាស្លា",
+      "wedding/knot-tying": "សំពះផ្ទឹម",
+      "wedding/scarf-leading": "ព្រះថោងតោងស្បៃ",
+    };
     for (const tpl of TEMPLATES) {
       for (const m of tpl.moments) {
-        expect(m.name.km, `${tpl.id}/${m.id}`).toBeNull();
+        const key = `${tpl.id}/${m.id}`;
+        expect(m.name.km, key).toBe(sourced[key] ?? null);
       }
     }
   });

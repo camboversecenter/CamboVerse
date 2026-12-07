@@ -154,6 +154,26 @@ function Grooming({ detail }: { detail: Detail }) {
   </group>;
 }
 
+function Resin({ detail }: { detail: Detail }) {
+  const n = detail === 'ultra' ? 24 : 10;
+  return <group>
+    <group position={[-.26,0,0]}><Vessel detail={detail} />
+      <mesh position={[0,.325,0]}><cylinderGeometry args={[.26,.26,.02,n]} /><meshStandardMaterial color="#6e1f1a" roughness={.35} /></mesh>
+    </group>
+    <group position={[.34,0,.08]}><Vessel detail={detail} bowl />
+      {Array.from({length:7},(_,i) => <mesh key={i} position={[Math.cos(i*2.4)*.025*i,.14,Math.sin(i*2.4)*.025*i]}><sphereGeometry args={[.04,8,6]} /><meshStandardMaterial color="#4a3320" roughness={.9} /></mesh>)}
+    </group>
+  </group>;
+}
+
+function Arrangements({ detail }: { detail: Detail }) {
+  return <group>{[-.62,0,.62].map(x => <group key={x} position={[x,0,0]}>
+    <Vessel detail={detail} />
+    <mesh position={[0,.47,0]} castShadow={detail==='ultra'}><coneGeometry args={[.14,.30,detail==='ultra'?24:8]} /><meshStandardMaterial color="#4f6b2c" roughness={.85} /></mesh>
+    <group position={[0,.55,0]} scale={.65}><Blossoms detail={detail} /></group>
+  </group>)}</group>;
+}
+
 function Popil({ detail }: { detail: Detail }) {
   return <group>
     {/* An interpretive metal leaf form; the small foot is a museum display support. */}
@@ -231,12 +251,13 @@ export function TraditionalWedding({ detail, moment, selected, onSelect, roof }:
       {active.includes('water') && pick('water',[.9,0,.5],<Vessel detail={detail} bowl />)}
       {moment==='monks' && <group position={[0,0,-1.6]}>{mat([0,.02,0],[2.8,.6],'monks')}</group>}
       {active.includes('grooming') && pick('grooming',[0,0,.55],<Grooming detail={detail} />)}
-      {active.includes('popil') && pick('popil',[0,0,.55],<Popil detail={detail} />)}
+      {active.includes('popil') && pick('popil',[0,0,.55],<group>{[-.22,.22].map(x=><group key={x} position={[x,0,0]}><Popil detail={detail} /></group>)}</group>)}
       {active.includes('thread') && pick('thread',[-.5,.02,.5],<Threads detail={detail} />)}
       {active.includes('sword') && pick('sword',[.5,.07,.55],<Sword detail={detail} />)}
       {active.includes('flowers') && pick('flowers',[.5,0,.4],<group><Vessel detail={detail} /><group position={[0,.30,0]}><Blossoms detail={detail} /></group></group>)}
       {active.includes('cloth') && pick('cloth',[0,0,-.3],<mesh rotation={[-Math.PI/2,0,.18]} position={[0,.025,-.6]}><planeGeometry args={[.42,2.5,1,detail==='ultra'?24:6]} /><meshStandardMaterial color="#965a42" map={weave} roughness={1} side={DoubleSide} /></mesh>)}
-      {active.includes('meal') && pick('meal',[0,0,-1.6],<group>{[-.75,0,.75].map(x=><group key={x} position={[x,0,0]}><Vessel detail={detail} bowl /><mesh position={[0,.22,0]} scale={[1,.25,1]}><sphereGeometry args={[.22,12,8]} /><meshStandardMaterial color="#e0cfa9" /></mesh></group>)}</group>)}
+      {active.includes('lac') && pick('lac',[0,0,.55],<Resin detail={detail} />)}
+      {active.includes('arrangements') && pick('arrangements',[0,0,.5],<Arrangements detail={detail} />)}
     </group>
   </group>;
 }

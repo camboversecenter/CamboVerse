@@ -4,6 +4,7 @@ import { BoxGeometry,Group,Mesh,MeshBasicMaterial,Raycaster,Vector3 } from 'thre
 import { ceremonyStops,nearestCeremonyStop } from './ceremonyWalk';
 import { templateById } from './ceremony';
 import { NEW_YEAR_ITEMS,NEW_YEAR_OBJECTS } from './khmerNewYearStudy';
+import { WEDDING_ITEMS,WEDDING_OBJECTS } from './weddingStudy';
 import { isWalkingSurface } from './terrainWalk';
 
 describe('ceremony walking and story routes',()=>{
@@ -25,6 +26,14 @@ describe('ceremony walking and story routes',()=>{
     mesh.material.transparent=true;mesh.material.opacity=0;expect(isWalkingSurface(hit)).toBe(false);
     mesh.userData.walkCollision=true;expect(isWalkingSurface(hit)).toBe(true);
     mesh.userData.walkCollision=false;mesh.material.opacity=1;root.visible=false;expect(isWalkingSurface(hit)).toBe(false);
+  });
+});
+describe('wedding study',()=>{
+  it('gives every moment objects that have information',()=>{
+    for(const m of templateById('wedding')!.moments){
+      expect(WEDDING_ITEMS[m.id]?.length).toBeGreaterThan(0);
+      for(const id of WEDDING_ITEMS[m.id])expect(WEDDING_OBJECTS[id]).toBeDefined();
+    }
   });
 });
 describe('Blender Khmer New Year delivery',()=>{
