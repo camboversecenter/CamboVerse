@@ -1,0 +1,1081 @@
+{
+ "collection": "CamboVerse Instruments",
+ "version": "draft v1",
+ "units": "metres, +Z up, player side toward -Y",
+ "naming": "each part is a mesh node KI3D_<id>_<part>",
+ "licence": {
+  "models_renders_data": "CC-BY-4.0",
+  "build_scripts": "Apache-2.0"
+ },
+ "certainty_key": {
+  "high": "simple form, well known",
+  "medium": "general form right, details are our choices",
+  "low": "form simplified; specialist review needed most"
+ },
+ "instruments": [
+  {
+   "n": 1,
+   "id": "tro_ou",
+   "khmer": "ទ្រអ៊ូ",
+   "romanised": "tro ou",
+   "english": "low two-string fiddle with a coconut-shell body",
+   "family": "bowed string",
+   "ensembles": [
+    "mahori",
+    "phleng kar"
+   ],
+   "typical_size_estimate": "neck ≈0.80 m, shell ≈0.13 m",
+   "certainty": "medium",
+   "questions": [
+    "Shell carving pattern and the head shape (here the carving is a painted texture, not geometry)."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/tro-ou-v1-normal.glb",
+     "bytes": 158188,
+     "triangles": 2164
+    },
+    "ultra": {
+     "file": "models/tro-ou-v1-ultra.glb",
+     "bytes": 1672656,
+     "triangles": 5442
+    }
+   },
+   "parts": [
+    "bow_frog",
+    "bow_hair",
+    "bow_heel",
+    "bow_stick",
+    "bow_tip",
+    "bridge",
+    "collar",
+    "face_rim",
+    "head",
+    "loop",
+    "neck",
+    "peg1_head",
+    "peg1_knob",
+    "peg1_shaft",
+    "peg2_head",
+    "peg2_knob",
+    "peg2_shaft",
+    "shell",
+    "skin",
+    "string1",
+    "string2"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "tro_sau",
+   "khmer": "ទ្រសោ",
+   "romanised": "tro sau",
+   "english": "high two-string fiddle with a hardwood tube body",
+   "family": "bowed string",
+   "ensembles": [
+    "mahori",
+    "phleng kar"
+   ],
+   "typical_size_estimate": "≈0.78 m tall, body ≈0.13 × 0.09 m",
+   "certainty": "medium",
+   "questions": [
+    "Body: tube or slightly tapered? Wood or ivory-coloured trim?",
+    "Exact head (scroll) shape."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/tro-sau-v1-normal.glb",
+     "bytes": 143736,
+     "triangles": 1376
+    },
+    "ultra": {
+     "file": "models/tro-sau-v1-ultra.glb",
+     "bytes": 2216032,
+     "triangles": 3400
+    }
+   },
+   "parts": [
+    "back_ring",
+    "body",
+    "bow_frog",
+    "bow_hair",
+    "bow_stick",
+    "bridge",
+    "collar",
+    "head",
+    "loop",
+    "neck",
+    "peg1",
+    "peg2",
+    "rim",
+    "skin",
+    "string1",
+    "string2"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "skor_dai",
+   "khmer": "ស្គរដៃ ឬ ស្គរដី",
+   "romanised": "skor dai",
+   "english": "goblet hand drum",
+   "family": "drum",
+   "ensembles": [
+    "mahori",
+    "folk music"
+   ],
+   "typical_size_estimate": "≈0.39 m tall, head ≈0.22 m across",
+   "certainty": "medium",
+   "questions": [
+    "Lacing pattern (V or straight) and the number of cords.",
+    "Is the body usually lacquered or bare wood?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/skor-dai-v1-normal.glb",
+     "bytes": 75296,
+     "triangles": 1440
+    },
+    "ultra": {
+     "file": "models/skor-dai-v1-ultra.glb",
+     "bytes": 897404,
+     "triangles": 3228
+    }
+   },
+   "parts": [
+    "body",
+    "head",
+    "hoop",
+    "lace_ring",
+    "lacing"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "khim",
+   "khmer": "ឃឹម",
+   "romanised": "khim",
+   "english": "hammered dulcimer",
+   "family": "struck string",
+   "ensembles": [
+    "mahori",
+    "modern ensembles"
+   ],
+   "typical_size_estimate": "≈0.86 × 0.36 m box",
+   "certainty": "medium",
+   "questions": [
+    "Number of courses varies (14 used here); bridge layout; rosette design."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/khim-v1-normal.glb",
+     "bytes": 267084,
+     "triangles": 3744
+    },
+    "ultra": {
+     "file": "models/khim-v1-ultra.glb",
+     "bytes": 1604660,
+     "triangles": 4256
+    }
+   },
+   "parts": [
+    "box",
+    "bridge1",
+    "bridge2",
+    "foot1",
+    "foot2",
+    "foot3",
+    "foot4",
+    "hammer1",
+    "hammer1_tip",
+    "hammer2",
+    "hammer2_tip",
+    "lid",
+    "lid_lining",
+    "pins",
+    "rosette1",
+    "rosette2",
+    "soundboard",
+    "strings"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "roneat_aek",
+   "khmer": "រនាតឯក",
+   "romanised": "roneat aek",
+   "english": "high xylophone in a boat-shaped trough",
+   "family": "keyed percussion",
+   "ensembles": [
+    "pinpeat",
+    "mahori"
+   ],
+   "typical_size_estimate": "≈1.2 m long, 21 keys",
+   "certainty": "medium",
+   "questions": [
+    "End-board carving shape; key wood (bamboo or hardwood)."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/roneat-aek-v1-normal.glb",
+     "bytes": 273556,
+     "triangles": 5518
+    },
+    "ultra": {
+     "file": "models/roneat-aek-v1-ultra.glb",
+     "bytes": 1488780,
+     "triangles": 10974
+    }
+   },
+   "parts": [
+    "body",
+    "cord_back",
+    "cord_front",
+    "end_left",
+    "end_left_panel",
+    "end_left_rim",
+    "end_right",
+    "end_right_panel",
+    "end_right_rim",
+    "key01",
+    "key02",
+    "key03",
+    "key04",
+    "key05",
+    "key06",
+    "key07",
+    "key08",
+    "key09",
+    "key10",
+    "key11",
+    "key12",
+    "key13",
+    "key14",
+    "key15",
+    "key16",
+    "key17",
+    "key18",
+    "key19",
+    "key20",
+    "key21",
+    "mallet1_head",
+    "mallet1_stick",
+    "mallet2_head",
+    "mallet2_stick",
+    "neck_block",
+    "pedestal",
+    "pedestal_band",
+    "plinth",
+    "plinth_band",
+    "rim_bottom_back",
+    "rim_bottom_front",
+    "rim_top_back",
+    "rim_top_front",
+    "trough"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "roneat_thung",
+   "khmer": "រនាតធុង (រនាតធំ)",
+   "romanised": "roneat thung (roneat thom)",
+   "english": "low xylophone in a box-shaped trough",
+   "family": "keyed percussion",
+   "ensembles": [
+    "pinpeat",
+    "mahori"
+   ],
+   "typical_size_estimate": "≈1.25 m long, 16 keys",
+   "certainty": "medium",
+   "questions": [
+    "Height of the ear-shaped end boards; number of keys (16 used)."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/roneat-thung-v1-normal.glb",
+     "bytes": 185964,
+     "triangles": 4476
+    },
+    "ultra": {
+     "file": "models/roneat-thung-v1-ultra.glb",
+     "bytes": 1415304,
+     "triangles": 9572
+    }
+   },
+   "parts": [
+    "body",
+    "cord_back",
+    "cord_front",
+    "end_left",
+    "end_left_hook",
+    "end_left_rim",
+    "end_right",
+    "end_right_hook",
+    "end_right_rim",
+    "foot1",
+    "foot2",
+    "foot3",
+    "foot4",
+    "key01",
+    "key02",
+    "key03",
+    "key04",
+    "key05",
+    "key06",
+    "key07",
+    "key08",
+    "key09",
+    "key10",
+    "key11",
+    "key12",
+    "key13",
+    "key14",
+    "key15",
+    "key16",
+    "mallet1_head",
+    "mallet1_stick",
+    "mallet2_head",
+    "mallet2_stick",
+    "rim_bottom_back",
+    "rim_bottom_front",
+    "rim_top_back",
+    "rim_top_front"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "chhap",
+   "khmer": "ឆាប",
+   "romanised": "chhap",
+   "english": "pair of flat cymbals",
+   "family": "cymbals",
+   "ensembles": [
+    "pinpeat",
+    "folk music"
+   ],
+   "typical_size_estimate": "≈0.15 m across",
+   "certainty": "high",
+   "questions": [],
+   "models": {
+    "normal": {
+     "file": "models/chhap-v1-normal.glb",
+     "bytes": 21104,
+     "triangles": 824
+    },
+    "ultra": {
+     "file": "models/chhap-v1-ultra.glb",
+     "bytes": 37564,
+     "triangles": 1616
+    }
+   },
+   "parts": [
+    "cord",
+    "cymbal1",
+    "cymbal2",
+    "knot"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "chhing",
+   "khmer": "ឈឹង",
+   "romanised": "chhing",
+   "english": "pair of small cup cymbals, the beat-keeper",
+   "family": "cymbals",
+   "ensembles": [
+    "pinpeat",
+    "mahori"
+   ],
+   "typical_size_estimate": "≈0.06 m across",
+   "certainty": "high",
+   "questions": [],
+   "models": {
+    "normal": {
+     "file": "models/chhing-v1-normal.glb",
+     "bytes": 24164,
+     "triangles": 944
+    },
+    "ultra": {
+     "file": "models/chhing-v1-ultra.glb",
+     "bytes": 47180,
+     "triangles": 2044
+    }
+   },
+   "parts": [
+    "cord",
+    "cup1",
+    "cup2",
+    "knot"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "kong_vong_toch",
+   "khmer": "គងវង់តូច",
+   "romanised": "kong vong toch",
+   "english": "small gong circle, 16 gongs",
+   "family": "gong",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈1.1 m across",
+   "certainty": "medium",
+   "questions": [
+    "Spindle count and rattan ring heights; gong tuning order direction."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/kong-vong-toch-v1-normal.glb",
+     "bytes": 294792,
+     "triangles": 10392
+    },
+    "ultra": {
+     "file": "models/kong-vong-toch-v1-ultra.glb",
+     "bytes": 1106256,
+     "triangles": 20328
+    }
+   },
+   "parts": [
+    "end_left",
+    "end_left_post0",
+    "end_left_post1",
+    "end_right",
+    "end_right_post0",
+    "end_right_post1",
+    "gong01",
+    "gong02",
+    "gong03",
+    "gong04",
+    "gong05",
+    "gong06",
+    "gong07",
+    "gong08",
+    "gong09",
+    "gong10",
+    "gong11",
+    "gong12",
+    "gong13",
+    "gong14",
+    "gong15",
+    "gong16",
+    "mallet1_head",
+    "mallet1_stick",
+    "mallet2_head",
+    "mallet2_stick",
+    "ring_inner_high",
+    "ring_inner_low",
+    "ring_outer_high",
+    "ring_outer_low",
+    "spindles_inner",
+    "spindles_outer",
+    "ties"
+   ]
+  },
+  {
+   "n": 10,
+   "id": "kong_vong_thom",
+   "khmer": "គងវង់ធំ",
+   "romanised": "kong vong thom",
+   "english": "large gong circle, 16 gongs",
+   "family": "gong",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈1.4 m across",
+   "certainty": "medium",
+   "questions": [
+    "Same questions as kong vong toch."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/kong-vong-thom-v1-normal.glb",
+     "bytes": 320944,
+     "triangles": 11228
+    },
+    "ultra": {
+     "file": "models/kong-vong-thom-v1-ultra.glb",
+     "bytes": 1132400,
+     "triangles": 21164
+    }
+   },
+   "parts": [
+    "end_left",
+    "end_left_post0",
+    "end_left_post1",
+    "end_right",
+    "end_right_post0",
+    "end_right_post1",
+    "gong01",
+    "gong02",
+    "gong03",
+    "gong04",
+    "gong05",
+    "gong06",
+    "gong07",
+    "gong08",
+    "gong09",
+    "gong10",
+    "gong11",
+    "gong12",
+    "gong13",
+    "gong14",
+    "gong15",
+    "gong16",
+    "mallet1_head",
+    "mallet1_stick",
+    "mallet2_head",
+    "mallet2_stick",
+    "ring_inner_high",
+    "ring_inner_low",
+    "ring_outer_high",
+    "ring_outer_low",
+    "spindles_inner",
+    "spindles_outer",
+    "ties"
+   ]
+  },
+  {
+   "n": 11,
+   "id": "takhe",
+   "khmer": "តាខេ",
+   "romanised": "takhe",
+   "english": "three-string floor zither (crocodile zither)",
+   "family": "plucked string",
+   "ensembles": [
+    "mahori"
+   ],
+   "typical_size_estimate": "≈1.25 m long",
+   "certainty": "low",
+   "questions": [
+    "Body outline: the classic crocodile form with a carved head is simplified here to a lobed body.",
+    "Fret count (11 used) and peg layout."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/takhe-v1-normal.glb",
+     "bytes": 122412,
+     "triangles": 1480
+    },
+    "ultra": {
+     "file": "models/takhe-v1-ultra.glb",
+     "bytes": 1372208,
+     "triangles": 2646
+    }
+   },
+   "parts": [
+    "body",
+    "bridge",
+    "foot1",
+    "foot2",
+    "foot3",
+    "foot4",
+    "foot5",
+    "fret01",
+    "fret02",
+    "fret03",
+    "fret04",
+    "fret05",
+    "fret06",
+    "fret07",
+    "fret08",
+    "fret09",
+    "fret10",
+    "fret11",
+    "inlay",
+    "nut",
+    "peg1",
+    "peg2",
+    "peg3",
+    "string1",
+    "string2",
+    "string3",
+    "tail"
+   ]
+  },
+  {
+   "n": 12,
+   "id": "roneat_dek",
+   "khmer": "រនាតដែក",
+   "romanised": "roneat dek",
+   "english": "metal xylophone",
+   "family": "keyed percussion",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈1.04 m long, 21 bars",
+   "certainty": "medium",
+   "questions": [
+    "Bar metal (bronze or iron) and the shape of the corner finials."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/roneat-dek-v1-normal.glb",
+     "bytes": 135768,
+     "triangles": 1832
+    },
+    "ultra": {
+     "file": "models/roneat-dek-v1-ultra.glb",
+     "bytes": 855604,
+     "triangles": 4120
+    }
+   },
+   "parts": [
+    "bar01",
+    "bar02",
+    "bar03",
+    "bar04",
+    "bar05",
+    "bar06",
+    "bar07",
+    "bar08",
+    "bar09",
+    "bar10",
+    "bar11",
+    "bar12",
+    "bar13",
+    "bar14",
+    "bar15",
+    "bar16",
+    "bar17",
+    "bar18",
+    "bar19",
+    "bar20",
+    "bar21",
+    "box_back",
+    "box_bottom",
+    "box_front",
+    "box_left",
+    "box_right",
+    "leg1",
+    "leg2",
+    "leg3",
+    "leg4",
+    "mallet1_head",
+    "mallet1_stick",
+    "mallet2_head",
+    "mallet2_stick",
+    "post1",
+    "post2",
+    "post3",
+    "post4",
+    "rail_back",
+    "rail_front",
+    "trim_back",
+    "trim_front"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "skor_sampho",
+   "khmer": "ស្គរសម្ភោរ",
+   "romanised": "skor sampho",
+   "english": "two-headed barrel drum on a stand",
+   "family": "drum",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈0.50 m long, heads ≈0.25 m",
+   "certainty": "medium",
+   "questions": [
+    "Lacing pattern and band; stand design."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/skor-sampho-v1-normal.glb",
+     "bytes": 130060,
+     "triangles": 1940
+    },
+    "ultra": {
+     "file": "models/skor-sampho-v1-ultra.glb",
+     "bytes": 1618964,
+     "triangles": 4308
+    }
+   },
+   "parts": [
+    "band",
+    "body",
+    "body_head1",
+    "body_head2",
+    "handle",
+    "hoop1",
+    "hoop2",
+    "lacing",
+    "stand_base",
+    "stand_cradleL",
+    "stand_cradleR",
+    "stand_postL",
+    "stand_postR"
+   ]
+  },
+  {
+   "n": 14,
+   "id": "skor_thom",
+   "khmer": "ស្គរធំ",
+   "romanised": "skor thom",
+   "english": "pair of large barrel drums on stands",
+   "family": "drum",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈0.46 m long, ≈0.48 m across",
+   "certainty": "medium",
+   "questions": [
+    "Painted decoration (the gold sun medallion is our choice); stand form and tilt."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/skor-thom-v1-normal.glb",
+     "bytes": 170836,
+     "triangles": 3024
+    },
+    "ultra": {
+     "file": "models/skor-thom-v1-ultra.glb",
+     "bytes": 1090788,
+     "triangles": 6376
+    }
+   },
+   "parts": [
+    "drum1",
+    "drum1_head1",
+    "drum1_head2",
+    "drum1_studs",
+    "drum1_sun",
+    "drum1_sun_rays",
+    "drum2",
+    "drum2_head1",
+    "drum2_head2",
+    "drum2_studs",
+    "drum2_sun",
+    "drum2_sun_rays",
+    "stand1_back-1",
+    "stand1_back1",
+    "stand1_cross",
+    "stand1_cross2",
+    "stand1_leg-1",
+    "stand1_leg1",
+    "stand1_peg-1",
+    "stand1_peg1",
+    "stand2_back-1",
+    "stand2_back1",
+    "stand2_cross",
+    "stand2_cross2",
+    "stand2_leg-1",
+    "stand2_leg1",
+    "stand2_peg-1",
+    "stand2_peg1"
+   ]
+  },
+  {
+   "n": 15,
+   "id": "sralai",
+   "khmer": "ស្រឡៃ",
+   "romanised": "sralai",
+   "english": "quadruple-reed oboe",
+   "family": "wind (reed)",
+   "ensembles": [
+    "pinpeat"
+   ],
+   "typical_size_estimate": "≈0.43 m with reed",
+   "certainty": "medium",
+   "questions": [
+    "Ring profile of the body; reed and staple shape."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/sralai-v1-normal.glb",
+     "bytes": 63780,
+     "triangles": 1384
+    },
+    "ultra": {
+     "file": "models/sralai-v1-ultra.glb",
+     "bytes": 680772,
+     "triangles": 3472
+    }
+   },
+   "parts": [
+    "body",
+    "holes",
+    "reed",
+    "staple"
+   ]
+  },
+  {
+   "n": 16,
+   "id": "khloy",
+   "khmer": "ខ្លុយ",
+   "romanised": "khloy",
+   "english": "bamboo duct flutes (two sizes)",
+   "family": "wind (flute)",
+   "ensembles": [
+    "mahori",
+    "folk music"
+   ],
+   "typical_size_estimate": "0.46 m and 0.40 m",
+   "certainty": "medium",
+   "questions": [
+    "Hole count and the duct (mouth) end are simplified."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/khloy-v1-normal.glb",
+     "bytes": 46004,
+     "triangles": 712
+    },
+    "ultra": {
+     "file": "models/khloy-v1-ultra.glb",
+     "bytes": 77452,
+     "triangles": 1784
+    }
+   },
+   "parts": [
+    "flute1",
+    "flute1_holes",
+    "flute1_node",
+    "flute2",
+    "flute2_holes",
+    "flute2_node"
+   ]
+  },
+  {
+   "n": 17,
+   "id": "pey_au",
+   "khmer": "ប៉ីអ",
+   "romanised": "pey au",
+   "english": "bamboo pipe with a free reed in a side mouthpiece",
+   "family": "wind (free reed)",
+   "ensembles": [
+    "phleng kar",
+    "folk music"
+   ],
+   "typical_size_estimate": "≈0.54 m",
+   "certainty": "low",
+   "questions": [
+    "Shape of the mouthpiece and reed holder."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/pey-au-v1-normal.glb",
+     "bytes": 50376,
+     "triangles": 348
+    },
+    "ultra": {
+     "file": "models/pey-au-v1-ultra.glb",
+     "bytes": 88064,
+     "triangles": 804
+    }
+   },
+   "parts": [
+    "holes",
+    "mouthpiece",
+    "pipe",
+    "reed_holder",
+    "ring"
+   ]
+  },
+  {
+   "n": 18,
+   "id": "pey_pok",
+   "khmer": "ប៉ីពក",
+   "romanised": "pey pok",
+   "english": "long bamboo free-reed pipe",
+   "family": "wind (free reed)",
+   "ensembles": [
+    "folk music"
+   ],
+   "typical_size_estimate": "≈0.56 m",
+   "certainty": "low",
+   "questions": [
+    "Reed position and decoration."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/pey-pok-v1-normal.glb",
+     "bytes": 35640,
+     "triangles": 328
+    },
+    "ultra": {
+     "file": "models/pey-pok-v1-ultra.glb",
+     "bytes": 80416,
+     "triangles": 824
+    }
+   },
+   "parts": [
+    "holes",
+    "pipe",
+    "reed_window",
+    "top"
+   ]
+  },
+  {
+   "n": 19,
+   "id": "sadiev",
+   "khmer": "សាដៀវ ឬ សាយដៀវ",
+   "romanised": "sadiev",
+   "english": "monochord stick zither with a half-gourd resonator",
+   "family": "plucked string",
+   "ensembles": [
+    "folk music"
+   ],
+   "typical_size_estimate": "≈0.92 m long",
+   "certainty": "low",
+   "questions": [
+    "Head shape and how the gourd is attached; display pose (gourd down) is ours."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/sadiev-v1-normal.glb",
+     "bytes": 77044,
+     "triangles": 580
+    },
+    "ultra": {
+     "file": "models/sadiev-v1-ultra.glb",
+     "bytes": 1318512,
+     "triangles": 1482
+    }
+   },
+   "parts": [
+    "end",
+    "gourd",
+    "gourd_post",
+    "peg",
+    "stick",
+    "string"
+   ]
+  },
+  {
+   "n": 20,
+   "id": "chapei_dong_veng",
+   "khmer": "ចាប៉ីដងវែង",
+   "romanised": "chapei dong veng",
+   "english": "long-necked two-string lute",
+   "family": "plucked string",
+   "ensembles": [
+    "solo sung stories",
+    "phleng kar"
+   ],
+   "typical_size_estimate": "≈1.25 m tall",
+   "certainty": "medium",
+   "questions": [
+    "Fret count and height; head curve; body outline."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/chapei-dong-veng-v1-normal.glb",
+     "bytes": 106112,
+     "triangles": 790
+    },
+    "ultra": {
+     "file": "models/chapei-dong-veng-v1-ultra.glb",
+     "bytes": 1339260,
+     "triangles": 1380
+    }
+   },
+   "parts": [
+    "body",
+    "bridge",
+    "fret01",
+    "fret02",
+    "fret03",
+    "fret04",
+    "fret05",
+    "fret06",
+    "fret07",
+    "fret08",
+    "fret09",
+    "fret10",
+    "fret11",
+    "fret12",
+    "head",
+    "neck",
+    "peg1",
+    "peg2",
+    "soundhole",
+    "string1",
+    "string2",
+    "tail"
+   ]
+  },
+  {
+   "n": 21,
+   "id": "skor_yike",
+   "khmer": "ស្គរយីកេ",
+   "romanised": "skor yike",
+   "english": "bowl-shaped frame drum for yike theatre",
+   "family": "drum",
+   "ensembles": [
+    "yike theatre"
+   ],
+   "typical_size_estimate": "≈0.44 m across, ≈0.19 m deep",
+   "certainty": "low",
+   "questions": [
+    "Lacing and the bowl's depth."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/skor-yike-v1-normal.glb",
+     "bytes": 65700,
+     "triangles": 1068
+    },
+    "ultra": {
+     "file": "models/skor-yike-v1-ultra.glb",
+     "bytes": 875352,
+     "triangles": 2320
+    }
+   },
+   "parts": [
+    "bowl",
+    "head",
+    "hoop",
+    "lacing"
+   ]
+  },
+  {
+   "n": 22,
+   "id": "skor_chhayam",
+   "khmer": "ស្គរឆៃយ៉ាំ",
+   "romanised": "skor chhayam",
+   "english": "pair of tall goblet drums dressed in ruffled cloth",
+   "family": "drum",
+   "ensembles": [
+    "chhayam procession"
+   ],
+   "typical_size_estimate": "≈0.66 m tall",
+   "certainty": "medium",
+   "questions": [
+    "Colours and number of cloth ruffles vary; the carving band is a texture."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/skor-chhayam-v1-normal.glb",
+     "bytes": 152812,
+     "triangles": 3400
+    },
+    "ultra": {
+     "file": "models/skor-chhayam-v1-ultra.glb",
+     "bytes": 1207664,
+     "triangles": 8768
+    }
+   },
+   "parts": [
+    "drum1_body",
+    "drum1_carved",
+    "drum1_cord",
+    "drum1_foot",
+    "drum1_head",
+    "drum1_ruffle1",
+    "drum1_ruffle2",
+    "drum1_ruffle3",
+    "drum1_ruffle4",
+    "drum2_body",
+    "drum2_carved",
+    "drum2_cord",
+    "drum2_foot",
+    "drum2_head",
+    "drum2_ruffle1",
+    "drum2_ruffle2",
+    "drum2_ruffle3",
+    "drum2_ruffle4"
+   ]
+  }
+ ]
+}
