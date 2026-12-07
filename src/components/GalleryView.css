@@ -1,0 +1,27 @@
+.gal { position:fixed; inset:0; display:grid; grid-template:auto auto minmax(0,1fr) auto / minmax(0,1fr); background:#17221f; color:#f0eee4; font:14px/1.5 system-ui; }
+.gal button { min-height:44px; padding:8px 14px; border:1px solid #5e7160; border-radius:12px; background:#2b3a30; color:#f4eeda; font:inherit; cursor:pointer; }
+.gal button[aria-pressed=true] { border-color:#e6bf78; background:#e6bf78; color:#26291f; }
+.gal button:focus-visible { outline:3px solid #ffe1a2; outline-offset:2px; }
+.gal-top { display:flex; align-items:center; gap:8px; padding:10px 16px; }
+.gal-top h1 { flex:1; margin:0; font-size:18px; color:#fff3d9; }
+.gal-tabs { display:flex; gap:8px; padding:0 16px 10px; overflow-x:auto; }
+.gal-tabs button { white-space:nowrap; }
+.gal-stage { grid-row:3; position:relative; min-height:0; background:radial-gradient(circle at 50% 40%,#dfe4d9,#a9b3a4); }
+.gal-empty { position:absolute; inset:0; display:grid; place-content:center; margin:0; padding:16px; text-align:center; color:#26372c; font-size:16px; }
+.gal-status { width:220px; margin:0; padding:12px; border-radius:12px; background:#18231f; color:#fff0d5; text-align:center; }
+.gal-failed { margin:24px auto; }
+.gal-play { position:absolute; right:12px; bottom:12px; }
+.gal-panel { grid-row:4; display:flex; flex-direction:column; min-height:0; max-height:38vh; padding:10px 16px; overflow:auto; }
+.gal-info h2 { margin:0; font-size:17px; color:#fff3d9; text-transform:capitalize; }
+.gal-info h2 span { margin-left:8px; font-weight:400; text-transform:none; }
+.gal-info p { margin:4px 0 8px; color:#d3d9cd; }
+.gal-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+.gal-list button { display:flex; flex-direction:column; align-items:flex-start; width:100%; height:100%; text-align:left; }
+.gal-list b { text-transform:capitalize; font-weight:600; }
+.gal-list small { opacity:.75; }
+.gal-note { margin:10px 0 0; font-size:12px; color:#aab6a6; }
+@media(min-width:900px) {
+  .gal { grid-template:auto auto minmax(0,1fr) / minmax(0,1fr) 380px; }
+  .gal-top, .gal-tabs { grid-column:1 / -1; }
+  .gal-panel { grid-row:3; max-height:none; }
+}

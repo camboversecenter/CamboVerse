@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ARTIFACTS } from "../artifacts";
+import { KHMER_LIFE } from "../khmerLife";
 import { ArtifactView } from "./ArtifactView";
 
 /**
@@ -9,7 +9,7 @@ import { ArtifactView } from "./ArtifactView";
  */
 export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const open = ARTIFACTS.find((a) => a.id === openId) ?? null;
+  const open = KHMER_LIFE.find((a) => a.id === openId) ?? null;
 
   if (open) return <ArtifactView artifact={open} onBack={() => setOpenId(null)} />;
 
@@ -26,7 +26,7 @@ export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
         it, learn its parts, and see how it's used. View in VR with a headset.
       </p>
       <div className="tools-grid">
-        {ARTIFACTS.map((a) => (
+        {KHMER_LIFE.map((a) => (
           <button key={a.id} className="tool-card" onClick={() => setOpenId(a.id)}>
             <span className="tool-card-cat">{a.category}</span>
             <span className="tool-card-km">{a.khmer}</span>

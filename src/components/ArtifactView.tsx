@@ -1,32 +1,51 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Viewer } from "./Viewer";
-import { METHOD_LABEL, DEFAULT_PROVENANCE, type Artifact } from "../artifacts";
+import { METHOD_LABEL, DEFAULT_PROVENANCE } from "../artifacts";
+import { settingOf, displaySize, type LifeEntry } from "../khmerLife";
+import { HOME_PLATFORM } from "./KhmerIndoor";
+import "./PartLabels.css";
 
 /**
  * Inspect a single Khmer artifact in 3D orbit it, tap its parts to learn how
  * it works, and read what it's for. Viewable in plain view or in VR (the Viewer
  * provides the Enter-VR button and headset locomotion). Educational first.
  */
-export function ArtifactView({ artifact, onBack }: { artifact: Artifact; onBack: () => void }) {
+export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack: () => void }) {
   const [poiId, setPoiId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const pois = artifact.pois;
   const activePoi = pois.find((p) => p.id === poiId) ?? null;
+  const pick = (id: string) => { setPoiId(id); playInstrumentSound(artifact.id); };
+  const setting = settingOf(artifact.id);
+  const lift = setting === "home" ? HOME_PLATFORM : 0;
+  // Step back on narrow screens so the whole object stays in the frame.
+  const overview = useMemo(() => {
+    const d = Math.max(1, 1.2 / (window.innerWidth / (window.innerHeight * 0.6)));
+    // Same distance for everything, so sizes compare; only the aim height moves.
+    // Indoors, look down a little more so flat things on mats can be seen.
+    const y = Math.min(2.6, Math.max(1.1, displaySize(artifact.id) * 0.4)) + lift;
+    const rise = setting === "yard" ? 1.1 : 2.3;
+    return { id: "overview", title: "Overview", info: "", target: [0, y, 0] as [number, number, number], camera: [3.4 * d, y + rise * d, 9.4 * d] as [number, number, number] };
+  }, [artifact]);
+  const partList = (
+    <div className="part-list">
+      {pois.map((p) => (
+        <button key={p.id} aria-pressed={p.id === poiId} onClick={() => (p.id === poiId ? setPoiId(null) : pick(p.id))}>
+          {p.title}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <>
       <Viewer
         modelUrl={artifact.model}
-        ultraModelUrl={artifact.ultraModel}
+        ultraModelUrl={artifact.ultraModel ?? artifact.model}
         blurb={artifact.blurb}
-        pois={pois}
-        activePoi={activePoi}
-        onSelectPoi={(id) => {
-          setPoiId(id);
-          playInstrumentSound(artifact.id);
-        }}
+        overview={overview}
+        inspect={{ artifactId: artifact.id, size: displaySize(artifact.id), setting, lift, parts: artifact.parts, partId: poiId, onPick: pick }}
         mode="orbit"
-        float={!artifact.ultraModel}
       />
 
       <button className="backbtn" onClick={onBack}>
@@ -47,7 +66,8 @@ export function ArtifactView({ artifact, onBack }: { artifact: Artifact; onBack:
             {activePoi.title}
             {activePoi.khmer && <span className="khmer"> {activePoi.khmer}</span>}
           </h2>
-          <p>{activePoi.info}</p>
+          {activePoi.info && <p>{activePoi.info}</p>}
+          {partList}
         </div>
       ) : (
         <div className={expanded ? "artifact-panel expanded" : "artifact-panel"}>
@@ -64,18 +84,22 @@ export function ArtifactView({ artifact, onBack }: { artifact: Artifact; onBack:
             </button>
           </div>
 
+          {partList}
+
           {expanded ? (
             <>
               <p className="artifact-story">{artifact.story}</p>
-              <h3>Good to know</h3>
-              <ul className="artifact-uses">
-                {artifact.utilities.map((u) => (
-                  <li key={u}>{u}</li>
-                ))}
-              </ul>
-              <p className="artifact-origin">
+              {artifact.utilities.length > 0 && <>
+                <h3>Good to know</h3>
+                <ul className="artifact-uses">
+                  {artifact.utilities.map((u) => (
+                    <li key={u}>{u}</li>
+                  ))}
+                </ul>
+              </>}
+              {artifact.origin && <p className="artifact-origin">
                 <b>Where it's from:</b> {artifact.origin}
-              </p>
+              </p>}
               {(() => {
                 const prov = artifact.provenance ?? DEFAULT_PROVENANCE;
                 const ai = prov.method === "ai-image";
@@ -109,7 +133,7 @@ export function ArtifactView({ artifact, onBack }: { artifact: Artifact; onBack:
             <p className="artifact-blurb">{artifact.blurb}</p>
           )}
 
-          <p className="artifact-hint">{artifact.ultraModel ? "◍ Show parts, then tap one to learn" : "◍ Tap a part to learn about it"} · 🥽 or view it in VR</p>
+          <p className="artifact-hint">◍ Tap a part to light it up · 🥽 or view it in VR</p>
         </div>
       )}
     </>
@@ -125,7 +149,7 @@ function playInstrumentSound(artifactId: string) {
   osc.connect(gain);
   gain.connect(ctx.destination);
   
-  if (artifactId === "roneat") {
+  if (artifactId === "roneat_aek") {
     osc.type = "sine";
     osc.frequency.setValueAtTime(880, ctx.currentTime);
     gain.gain.setValueAtTime(0, ctx.currentTime);
@@ -133,7 +157,7 @@ function playInstrumentSound(artifactId: string) {
     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.5);
-  } else if (artifactId === "skor") {
+  } else if (artifactId === "skor_thom") {
     osc.type = "triangle";
     osc.frequency.setValueAtTime(150, ctx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.3);
