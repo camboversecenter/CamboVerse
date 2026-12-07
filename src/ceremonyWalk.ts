@@ -2,10 +2,10 @@ import { PCHUM_STOPS } from './pchumBenStudy';
 
 export type CeremonyStop={id:string;name:string;position:readonly[number,number,number];radius:number;moment:string;text:string;yaw?:number;pitch?:number};
 const WEDDING_STOPS:CeremonyStop[]=[
-  {id:'arrival',name:'Arriving at the bride’s home',position:[0,1.585,4],radius:1.6,moment:'procession',text:'Begin with gifts arriving at the bride’s home. Read about the offering trays, then explore the other selected moments. This is a study of objects and setting, not a complete historical reenactment.'},
+  {id:'arrival',name:'Arriving at the bride’s home',position:[0,1.585,4],radius:1.6,moment:'procession',text:'Read about the gift procession to the bride’s home and its offering trays, then explore the other moments. This is a study of objects and setting, not a complete historical reenactment.'},
   {id:'objects',name:'Wedding ritual objects',position:[1.6,1.84,1.4],radius:1.3,yaw:.8,pitch:-.5,moment:'hair-cutting',text:'Inspect the comb, scissors and mirror associated with symbolic hair cutting. Use the moment tabs to compare the popil, threads, sword and blossoms used in other rites.'},
   {id:'blessing',name:'Family blessings',position:[-1.5,1.84,-.4],radius:1.3,yaw:-1.5,pitch:-.5,moment:'knot-tying',text:'White threads represent blessings offered to the couple. The model presents objects for observation; it does not ask you to perform a ceremony or prescribe its order.'},
-  {id:'home',name:'The house doorway',position:[0,2.85,-4.1],radius:1.1,yaw:Math.PI,moment:'scarf-leading',text:'The raised house provides the setting for the closing cloth-leading moment. Architecture is illustrative. You can return to the courtyard and explore any other moment.'},
+  {id:'home',name:'The house doorway',position:[0,2.85,-4.1],radius:1.1,yaw:Math.PI,moment:'scarf-leading',text:'The raised house provides the setting for the moment when the groom follows the bride, holding her sbai. Architecture is illustrative. You can return to the courtyard and explore any other moment.'},
 ];
 const HOUSE_STOPS:CeremonyStop[]=[
   {id:'entrance',name:'Stair and threshold',position:[0,1.58,5.5],radius:1.5,moment:'offerings',text:'Walk up the stair into a completed timber house. This study distinguishes entering a new home from earlier construction rites.'},

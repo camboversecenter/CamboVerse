@@ -448,7 +448,7 @@ export function CeremonyView({
         {isStudy && <details className="wedding-more"><summary>Learn more · books and interpretation</summary>
           {template.about.map(p => <p key={p.en}>{p.en}</p>)}
           <p>This is a study of ritual objects and setting. Participants, choreography, music and a complete historical timetable are not reconstructed. The arrangement, house and object shapes are illustrative and await Khmer cultural review.</p>
-          {studyBooks.map(book => <p key={book.url}><a href={book.url} target="_blank" rel="noreferrer">{book.title}</a><br />{book.detail}</p>)}
+          {studyBooks.map((book: {title: string; detail: string; url?: string}) => <p key={book.title}>{book.url ? <a href={book.url} target="_blank" rel="noreferrer">{book.title}</a> : <b>{book.title}</b>}<br />{book.detail}</p>)}
         </details>}
         {!isStudy && step === 0 && template.about.map((p) => (
           <p key={p.en.slice(0, 24)} className="cer-about">{p.en}</p>

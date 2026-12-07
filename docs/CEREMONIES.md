@@ -4,7 +4,7 @@ Pchum Ben now imports Blender-generated Normal/Ultra glTF scenes and presents fi
 
 The housewarming viewer now has four selected moments in a raised-house cutaway. See [the housewarming source record](./HOUSEWARMING-REFERENCES.md) for regional attribution and modelling limits.
 
-The wedding viewer now presents nine selected moments in a traditional-home study scene. See [the wedding reading and modelling record](./WEDDING-REFERENCES.md) for book references, evidence limits and review needs. This replaces the original generic wedding staging; it does not certify a canonical ceremony sequence.
+The wedding viewer now presents 12 moments in a traditional-home study scene. See [the wedding reading and modelling record](./WEDDING-REFERENCES.md) for book references, evidence limits and review needs. This replaces the original generic wedding staging; it does not certify a canonical ceremony sequence.
 
 **A family records their own wedding, and the app explains what is happening.**
 
@@ -85,9 +85,9 @@ to three days, each with its own name and meaning. Modelling the **sequence**
 rather than the day is what turns an album into an explanation and it is what
 lets a template supply the meanings while a family supplies the pictures.
 
-The wedding template currently carries seven: procession of gifts, honouring the
-ancestors, blessing by monks, symbolic hair cutting, passing the blessing
-candles, tying the wrists, the reception. Moments marked `optional` are regional
+The wedding template currently carries 12, from the opening offering to the
+land's guardians through to the groom holding the bride's sbai; see
+[the reading record](./WEDDING-REFERENCES.md). Moments marked `optional` are regional
 or family variation, so an instance that skips one is not treated as incomplete.
 
 ## Props are shared, not per-ceremony
@@ -255,7 +255,7 @@ speaker who knows the tradition:
 
 | Template | Moments awaiting a Khmer name |
 |---|---|
-| Wedding | all seven |
+| Wedding | ceremony title, popil and areca-flower moments (ten rite names are from the Ministry booklet; spelling needs a Khmer reader) |
 | Housewarming | all three |
 | Pchum Ben | all three (the ceremony's own name is confirmed: បុណ្យភ្ជុំបិណ្ឌ) |
 
