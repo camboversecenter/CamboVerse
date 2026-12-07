@@ -62,6 +62,11 @@ export function createBuilder() {
     push(g, color);
   }
 
+  /** Any authored triangle mesh (position + normal), one tone. */
+  function mesh(geom, color = SAND) {
+    push(geom.index ? geom.toNonIndexed() : geom, color);
+  }
+
   /** A tapered, tiered prang tower with cornices, base molding and a curved
    *  lotus finial. `faces` adds four outward faces near the top (Bayon). */
   function tower(cx, cz, baseW, y0, totalH, tiers, { faces = false, color = SAND } = {}) {
@@ -273,5 +278,5 @@ export function createBuilder() {
     console.log(`wrote ${OUT} - ${rec.length} splats, ${(buf.length / 1024).toFixed(1)} KB`);
   }
 
-  return { box, cyl, cone, sphere, tower, build, buildSplat };
+  return { box, cyl, cone, sphere, mesh, tower, build, buildSplat };
 }

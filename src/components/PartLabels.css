@@ -1,0 +1,4 @@
+.part-list { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.part-list button { min-height:36px; padding:6px 11px; border-radius:18px; border:1px solid #5e7160; background:#2b3a30; color:#eeeadc; font:13px system-ui,sans-serif; cursor:pointer; }
+.part-list button[aria-pressed=true] { border-color:#e6bf78; color:#ffe1a2; }
+.part-list button:focus-visible { outline:3px solid #ffe1a2; outline-offset:2px; }

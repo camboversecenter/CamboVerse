@@ -4354,3 +4354,6 @@ select.farm-modal-note { appearance: none; }
 .grove-tree-history { margin-top: 12px; font: .85rem system-ui, sans-serif; }
 .grove-tree-history summary { cursor: pointer; padding: 10px 0; }
 button.grove-tag { font-family: inherit; cursor: pointer; }
+
+/* Keep the page title clear of the fixed back button. */
+.tools-top .tools-title { margin-left: 92px; }

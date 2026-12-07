@@ -81,35 +81,25 @@ export const ARTIFACTS: Artifact[] = [
     blurb:
       "A round-bellied terracotta pot that stores drinking water and keeps it naturally cool.",
     story:
-      "The ក្អម (k'am) is a traditional Khmer water pot, hand-thrown from clay and fired by village potters. Its magic is simple physics: the fired earthenware is slightly porous, so a little water seeps to the outside and evaporates. Evaporation draws heat away, so the water inside stays cool even in the heat of the dry season a clay refrigerator, with no electricity. Its round belly holds plenty of water, the narrow neck keeps it clean and slows evaporation to the right amount, and a fitted lid keeps out dust and insects. For generations the k'am has sat in Khmer homes, at pagodas, and beside village paths offering cool water to family, monks, and passing travellers, a small everyday act of generosity.",
+      "The ក្អម (k'am) is a traditional Khmer water pot, hand-thrown from clay and fired by village potters. Its magic is simple physics: the fired earthenware is slightly porous, so a little water seeps to the outside and evaporates. Evaporation draws heat away, so the water inside stays cool even in the heat of the dry season a clay refrigerator, with no electricity. Its round belly holds plenty of water, and the narrow neck helps keep it clean and slows evaporation to the right amount. For generations the k'am has sat in Khmer homes, at pagodas, and beside village paths offering cool water to family, monks, and passing travellers, a small everyday act of generosity.",
     utilities: [
       "Stores drinking water in the home",
       "Cools the water naturally by evaporation through the clay no electricity",
-      "The narrow neck and lid keep the water clean from dust and insects",
+      "The narrow neck helps keep the water clean",
       "Placed at pagodas and roadsides to offer cool water to travellers (an act of merit)",
       "Made by hand from local clay by village potters a living craft",
     ],
     origin:
       "Hand-made by village potters across Cambodia Kampong Chhnang province is especially famous for its earthenware.",
-    model: "/models/local/khmer-kaom-v1-normal.glb",
-    ultraModel: "/models/local/khmer-kaom-v1-ultra.glb",
-    provenance: { ...DEFAULT_PROVENANCE, tool: "Blender · original illustrative reconstruction, pending artisan review" },
+    model: "/models/kaom.glb",
     pois: [
       {
         id: "mouth",
         title: "Mouth & neck",
         khmer: "មាត់ក្អម",
-        info: "The narrow neck keeps the water clean and slows evaporation to just the right amount. It's sized to dip a cup or coconut ladle, and to seat the lid snugly.",
+        info: "The narrow neck keeps the water clean and slows evaporation to just the right amount. It's sized to dip a cup or coconut ladle.",
         target: [0, 1.7, 0],
         camera: [1.7, 2.1, 2.5],
-      },
-      {
-        id: "lid",
-        title: "The lid",
-        khmer: "គំរប",
-        info: "A domed clay lid with a knob finial. It keeps out dust, leaves, and insects, and holds in a little coolness lifted by the knob when you draw water.",
-        target: [0, 2.0, 0],
-        camera: [1.5, 2.7, 2.3],
       },
       {
         id: "belly",

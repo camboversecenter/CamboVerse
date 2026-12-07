@@ -10,6 +10,9 @@ import { ModelErrorBoundary } from "./ModelErrorBoundary";
 import { Loader } from "./Loader";
 import { Scenery } from "./Scenery";
 import { SplatModel } from "./SplatModel";
+import { KhmerIndoor } from "./KhmerIndoor";
+import { KhmerYard } from "./KhmerYard";
+import { InspectModel, type Inspect } from "./InspectModel";
 import { PoiMarker } from "./PoiMarker";
 import { VRRig } from "./VRRig";
 import { FirstPersonControls, type WalkInput } from "./FirstPersonControls";
@@ -46,6 +49,7 @@ const ARTIFACT_OVERVIEW: Poi = { id: "overview", title: "Overview", info: "", ta
  * fails it falls back to a primitive placeholder so the canvas never breaks.
  */
 export function Viewer({
+  inspect,
   modelUrl,
   ultraModelUrl,
   heritageUltraUrl,
@@ -79,6 +83,8 @@ export function Viewer({
   overviewOnly = false,
   float = false,
 }: {
+  /** Khmer Life objects: fitted on the study mat, parts glow when chosen. */
+  inspect?: Inspect;
   modelUrl: string;
   ultraModelUrl?: string;
   heritageUltraUrl?: string;
@@ -163,7 +169,7 @@ export function Viewer({
         {(["normal", "ultra"] as const).map(tier => <button key={tier} aria-pressed={detail === tier} onClick={() => setDetail(tier)}>{tier === "normal" ? "Normal" : "Ultra"}</button>)}
       </div>}
       {ultraModelUrl && <div style={{ position: "absolute", top: 70, right: 18, zIndex: 10, display: "flex", gap: 6 }} aria-label="Model detail">
-        <button style={{ padding: "8px 12px", borderRadius: 18, background: "#18221c", color: "white", border: "1px solid #738175" }} aria-pressed={showParts} onClick={() => setShowParts(v => !v)}>{showParts ? "Hide parts" : "Show parts"}</button>
+        {!inspect && <button style={{ padding: "8px 12px", borderRadius: 18, background: "#18221c", color: "white", border: "1px solid #738175" }} aria-pressed={showParts} onClick={() => setShowParts(v => !v)}>{showParts ? "Hide parts" : "Show parts"}</button>}
         {(["normal", "ultra"] as const).map((tier) => <button key={tier} style={{ position: "static", padding: "8px 12px", borderRadius: 18, border: "1px solid #738175", background: (detailed ? "ultra" : "normal") === tier ? "#324c36" : "#18221c", color: "white", cursor: "pointer" }} aria-pressed={(detailed ? "ultra" : "normal") === tier} disabled={immersive} onClick={() => setDetail(tier)}>{tier === "normal" ? "Normal" : "Ultra"}</button>)}
       </div>}
       <div className="xr-buttons" style={{ position: "absolute", bottom: 20, right: 20, zIndex: 10, display: "flex", gap: "10px" }}>
@@ -188,7 +194,7 @@ export function Viewer({
         <XR store={store}>
         <SessionDetail onChange={setImmersive} />
         {capture ? <color attach="background" args={['#182322']} />
-          : ultraModelUrl ? <ArtifactStudio detailed={detailed} /> : <ConditionalScenery water={water} landscape={landscape} detailed={detailed} authoredSite={!!heritageUltraUrl} groundY={sceneryGroundY} shadowNormalBias={sceneryShadowNormalBias} regional={overviewOnly} />}
+          : inspect ? (inspect.setting === "yard" ? <KhmerYard detailed={detailed} /> : <KhmerIndoor variant={inspect.setting} detailed={detailed} />) : ultraModelUrl ? <ArtifactStudio detailed={detailed} /> : <ConditionalScenery water={water} landscape={landscape} detailed={detailed} authoredSite={!!heritageUltraUrl} groundY={sceneryGroundY} shadowNormalBias={sceneryShadowNormalBias} regional={overviewOnly} />}
 
         {/* Authored models rise into place on arrival; captures keep their
             calibrated transform fixed around the walking camera. */}
@@ -203,7 +209,8 @@ export function Viewer({
             ) : (
               <ModelErrorBoundary key={detailed ? heritageUltraUrl ?? ultraModelUrl ?? modelUrl : modelUrl} fallback={<HeritagePlaceholder />}>
                 <Suspense fallback={<Loader />}>
-                  <HeritageModel url={detailed ? heritageUltraUrl ?? ultraModelUrl ?? modelUrl : modelUrl} float={float} />
+                  {inspect ? <InspectModel url={detailed ? ultraModelUrl ?? modelUrl : modelUrl} inspect={inspect} />
+                    : <HeritageModel url={detailed ? heritageUltraUrl ?? ultraModelUrl ?? modelUrl : modelUrl} float={float} />}
                 </Suspense>
               </ModelErrorBoundary>
             )}
@@ -215,7 +222,7 @@ export function Viewer({
         {capture && onSelectCaptureObject && <ObjectHotspotMarkers key={vrReset} anchors={STAIRCASE_OBJECT_ANCHORS} onSelect={onSelectCaptureObject} vrScale={captureVRScale(capture)} vrPenhGuide vrHidden={vrMenuOpen||vrGuideOpen}/>}
 
         {/* Points of interest to walk between or a single info hotspot. */}
-        {capture || (ultraModelUrl && !showParts) ? null : pois && pois.length && onSelectPoi ? (
+        {capture || inspect || (ultraModelUrl && !showParts) ? null : pois && pois.length && onSelectPoi ? (
           // Keep a focused stop readable; every stop remains reachable through
           // the menu and Prev/Next while other floating labels are suppressed.
           pois.filter((p) => !heritageUltraUrl || !activePoi || p.id === activePoi.id).map((p) => (

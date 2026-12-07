@@ -1,0 +1,88 @@
+import { useEffect, useMemo } from 'react';
+import { useGLTF } from '@react-three/drei';
+import { Box3, BufferAttribute, BufferGeometry, Group, Mesh, Vector3, type MeshStandardMaterial, type Object3D } from 'three';
+import { segments } from '../artifactParts';
+import type { Setting } from '../khmerLife';
+
+export interface Inspect {
+  artifactId: string;
+  setting: Setting;
+  /** Height of the surface it stands on. */
+  lift: number;
+  /** Longest side in the scene. */
+  size: number;
+  /** Parts of this object; `has` says whether a named mesh or piece belongs. */
+  parts: { id: string; has: (name: string) => boolean }[];
+  partId: string | null;
+  onPick: (id: string) => void;
+}
+
+/** Split a merged builder mesh into one mesh per piece, named by its index. */
+function split(id: string, mesh: Mesh) {
+  const { position, normal, color } = mesh.geometry.attributes;
+  const triangles: number[][] = [];
+  segments(id, position.array, color.array).forEach((piece, t) => (triangles[piece] ??= []).push(t));
+  const group = new Group();
+  triangles.forEach((list, piece) => {
+    const geometry = new BufferGeometry();
+    for (const [name, source] of Object.entries({ position, normal, color })) {
+      const data = new Float32Array(list.length * 9);
+      list.forEach((t, i) => { for (let k = 0; k < 9; k++) data[i * 9 + k] = source.array[t * 9 + k]; });
+      geometry.setAttribute(name, new BufferAttribute(data, 3));
+    }
+    const part = new Mesh(geometry, mesh.material);
+    part.name = String(piece);
+    group.add(part);
+  });
+  return group;
+}
+
+/** A mesh with several materials loads as a named group of unnamed children. */
+const meshName = (o: Object3D) => (o.name.startsWith('KI3D_') || /^\d+$/.test(o.name) || !o.parent ? o.name : o.parent.name);
+
+/** One object standing in its setting, lighting up the chosen part. */
+export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }) {
+  const { scene } = useGLTF(url, false, true);
+  const { artifactId, lift, size: display, parts, partId, onPick } = inspect;
+  const { object, scale, position } = useMemo(() => {
+    let merged: Mesh | undefined;
+    scene.traverse(o => { const m = o as Mesh; if (m.isMesh && !m.name.startsWith('KI3D_') && m.geometry.attributes.color && !m.geometry.index) merged = m; });
+    const object: Object3D = merged ? split(artifactId, merged) : scene.clone(true);
+    object.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
+    object.updateMatrixWorld(true);
+    // Turn long things (cart, boat) side-on so they are not seen end-first.
+    const footprint = new Box3().setFromObject(object).getSize(new Vector3());
+    const turned = footprint.z > footprint.x * 1.3;
+    const holder = new Group().add(object);
+    if (turned) holder.rotation.y = Math.PI / 2;
+    holder.updateMatrixWorld(true);
+    const box = new Box3().setFromObject(holder);
+    const size = box.getSize(new Vector3());
+    const centre = box.getCenter(new Vector3());
+    const scale = Math.min(display / Math.max(size.x, size.y, size.z), 6.2 / size.y);
+    return { object: holder, scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
+  }, [scene, artifactId, display, lift]);
+
+  useEffect(() => {
+    const chosen = parts.find(p => p.id === partId);
+    const restore: (() => void)[] = [];
+    if (chosen) object.traverse(o => {
+      const mesh = o as Mesh;
+      if (!mesh.isMesh) return;
+      const original = mesh.material as MeshStandardMaterial;
+      const material = original.clone();
+      if (chosen.has(meshName(mesh))) { material.emissive.set('#ff9d00'); material.emissiveIntensity = .75; material.emissiveMap = null; }
+      else { material.transparent = true; material.opacity = .28; }
+      mesh.material = material;
+      restore.push(() => { mesh.material = original; material.dispose(); });
+    });
+    return () => restore.forEach(undo => undo());
+  }, [object, parts, partId]);
+
+  return <group scale={scale} position={position}>
+    <primitive object={object} onClick={(e: { delta: number; object: Object3D; stopPropagation: () => void }) => {
+      const hit = e.delta < 6 && parts.find(p => p.has(meshName(e.object)));
+      if (hit) { e.stopPropagation(); onPick(hit.id); }
+    }} />
+  </group>;
+}

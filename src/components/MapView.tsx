@@ -54,6 +54,7 @@ export function MapView({
   onOpenLab,
   onOpenCeremonies,
   onOpenProvinceSongs,
+  onOpenGallery,
   onOpenPanorama,
 }: {
   onEnter: (id: string) => void;
@@ -72,6 +73,7 @@ export function MapView({
   onOpenLab: () => void;
   onOpenCeremonies: () => void;
   onOpenProvinceSongs: () => void;
+  onOpenGallery: () => void;
   onOpenPanorama?: () => void;
 }) {
   const [passportOpen, setPassportOpen] = useState(false);
@@ -235,6 +237,7 @@ export function MapView({
         <button className="campus-btn" onClick={onOpenBuildings}>🏛 Buildings</button>
         <button className="lab-btn" onClick={onOpenLab}>🔬 Learning Lab</button>
         <button className="cer-btn" onClick={onOpenCeremonies}>🎊 Ceremonies</button>
+        <button className="cer-btn" onClick={onOpenGallery}>🧊 3D Gallery</button>
         <button className="med-btn" onClick={onOpenMeditation}>🧘 Meditation</button>
         <button className="passport-btn" onClick={() => setPassportOpen(true)}>🛂 Passport</button>
       </nav>
