@@ -177,9 +177,11 @@ export const UNGROUPED = KHMER_LIFE
   .filter(a => !LIFE_GROUPS.some(g => g.ids.includes(a.id)))
   .map(a => a.id);
 
+const BY_ID = new Map(KHMER_LIFE.map(a => [a.id, a]));
+
 /** The entries of a group, in the order the group lists them. */
 export const groupEntries = (g: LifeGroup): LifeEntry[] =>
-  g.ids.map(id => KHMER_LIFE.find(a => a.id === id)).filter((a): a is LifeEntry => !!a);
+  g.ids.map(id => BY_ID.get(id)).filter((a): a is LifeEntry => !!a);
 
 /** Card picture, rendered by `src/shootPreviews.ts`. */
 export const previewOf = (id: string) => `/previews/life/${id}.jpg`;

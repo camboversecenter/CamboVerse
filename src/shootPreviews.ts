@@ -29,7 +29,21 @@ const loader = new GLTFLoader();
 /** Flat parchment behind the object, so cards sit together as one set. */
 const backdrop = new THREE.Color(0xf1ede5);
 
-const shot = (o: THREE.Object3D) => new Promise<Blob>(done => {
+/** Free an object's GPU memory; 49 models in one context otherwise exhaust it. */
+function release(root: THREE.Object3D) {
+  root.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    m.geometry?.dispose();
+    for (const mat of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.Material[]) {
+      if (!mat) continue;
+      for (const v of Object.values(mat)) if ((v as THREE.Texture)?.isTexture) (v as THREE.Texture).dispose();
+      mat.dispose();
+    }
+  });
+}
+
+const shot = (o: THREE.Object3D) => new Promise<Blob>((done, fail) => {
   const scene = new THREE.Scene();
   scene.background = backdrop;
   scene.environment = env;
@@ -66,14 +80,16 @@ const shot = (o: THREE.Object3D) => new Promise<Blob>(done => {
   camera.updateProjectionMatrix();
 
   renderer.render(scene, camera);
-  renderer.domElement.toBlob(b => done(b!), 'image/jpeg', 0.82);
+  renderer.domElement.toBlob(b => (b ? done(b) : fail(new Error('toBlob produced nothing'))), 'image/jpeg', 0.82);
 });
 
 let ok = 0, failed = 0;
 for (const a of KHMER_LIFE) {
   try {
+    if (!a.model) throw new Error('no Normal model url — check the manifest and the glob');
     const gltf = await loader.loadAsync(a.model);
     const blob = await shot(gltf.scene);
+    release(gltf.scene);
     const res = await fetch(`${WRITER}?name=${encodeURIComponent(a.id)}`, { method: 'POST', body: blob });
     if (!res.ok) throw new Error(`writer said ${res.status}`);
     ok++;

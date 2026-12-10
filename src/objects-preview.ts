@@ -48,6 +48,22 @@ stage.appendChild(flags);
 
 const loader = new GLTFLoader();
 let current: THREE.Object3D | null = null;
+/** Bumped per request, so a slow load that lost the race cannot add itself. */
+let generation = 0;
+
+/** Give the GPU back what an object held; three.js frees none of it for us. */
+function release(root: THREE.Object3D) {
+  root.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    m.geometry?.dispose();
+    for (const mat of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.Material[]) {
+      if (!mat) continue;
+      for (const v of Object.values(mat)) if ((v as THREE.Texture)?.isTexture) (v as THREE.Texture).dispose();
+      mat.dispose();
+    }
+  });
+}
 
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
@@ -84,9 +100,11 @@ function show(i: number) {
   for (const b of list.querySelectorAll('.item')) b.setAttribute('aria-current', String(b.getAttribute('data-i') === String(i)));
   hud.innerHTML = `<h2>${o.khmer} · ${o.romanised}</h2><p>${o.about}</p>`;
   flags.innerHTML = '';
-  status.textContent = `Loading ${o.file}…`;
-  if (current) { scene.remove(current); current = null; }
+  status.textContent = `Loading ${o.models.ultra.file}…`;
+  const token = ++generation;
+  if (current) { scene.remove(current); release(current); current = null; }
   loader.load(url, gltf => {
+    if (token !== generation) { release(gltf.scene); return; }   // a newer pick won
     const root = gltf.scene;
     const r = inspect(root);
     // Centre on the grid, sitting on the floor, and frame it.
@@ -111,7 +129,10 @@ function show(i: number) {
     flags.innerHTML = f.length
       ? f.map(t => `<span class="flag">${t}</span>`).join('')
       : '<span class="flag ok">loads clean</span>';
-  }, undefined, err => { status.textContent = `FAILED: ${o.file} — ${err}`; });
+  }, undefined, err => {
+    if (token !== generation) return;
+    status.textContent = `FAILED: ${o.models.ultra.file} — ${err}`;
+  });
 }
 
 (data.objects as any[]).forEach((o, i) => {

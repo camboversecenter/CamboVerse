@@ -48,13 +48,15 @@ renderer.setPixelRatio(DPR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
-const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();   // the generator's own render targets; `env` outlives it
 const loader = new GLTFLoader();
 
 interface Tile {
   el: HTMLElement; ctx: CanvasRenderingContext2D;
   scene: THREE.Scene; camera: THREE.PerspectiveCamera; controls: OrbitControls;
-  spin: boolean; loaded: boolean; file: string;
+  spin: boolean; loaded: boolean; ready: boolean; file: string;
 }
 const tiles: Tile[] = [];
 
@@ -96,7 +98,7 @@ for (const i of data.instruments) {
 
   const t: Tile = {
     el: view, ctx: face.getContext('2d')!, scene, camera, controls,
-    spin: true, loaded: false, file: i.models.normal.file,
+    spin: true, loaded: false, ready: false, file: i.models.normal.file,
   };
   // A drag is the visitor taking over; stop spinning that one.
   view.addEventListener('pointerdown', () => { t.spin = false; });
@@ -109,7 +111,15 @@ const io = new IntersectionObserver(entries => {
     const t = tiles.find(x => x.el === e.target);
     if (!t || !e.isIntersecting || t.loaded) continue;
     t.loaded = true;
-    loader.load(urls[`../camboverse-instruments/${t.file}`], gltf => {
+    const url = urls[`../camboverse-instruments/${t.file}`];
+    // A blank tile is the worst failure mode for a page whose whole claim is
+    // "this is what landed", so a missing model says so on the tile itself.
+    const fail = (why: string) => {
+      t.el.innerHTML = `<p class="tile-missing" role="alert">model missing<br><small>${t.file}</small></p>`;
+      console.error(`sengtha-review: ${t.file} — ${why}`);
+    };
+    if (!url) return fail('no URL from the glob');
+    loader.load(url, gltf => {
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
       const c = box.getCenter(new THREE.Vector3());
@@ -122,15 +132,23 @@ const io = new IntersectionObserver(entries => {
       t.camera.position.set(1.0, 0.62, 1.95);
       t.controls.target.set(0, 0, 0);
       t.controls.update();
-    });
+      t.ready = true;
+    }, undefined, err => fail(String(err)));
   }
 }, { rootMargin: '300px' });
 tiles.forEach(t => io.observe(t.el));
 
 let size = { w: 0, h: 0 };
+let last = performance.now();
 
-function frame() {
+function frame(now: number) {
+  // Seconds since the previous frame, so the spin runs at one speed whether the
+  // display is 60 Hz or 120 Hz. Clamped so a backgrounded tab does not jump.
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+
   for (const t of tiles) {
+    if (!t.ready) continue;
     const r = t.el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || r.width === 0) continue;
 
@@ -142,7 +160,7 @@ function frame() {
       face.style.width = '100%'; face.style.height = '100%'; face.style.display = 'block';
     }
 
-    if (t.spin) t.scene.rotation.y += 0.004;
+    if (t.spin) t.scene.rotation.y += 0.25 * dt;
     t.controls.update();
     t.camera.aspect = w / h;
     t.camera.updateProjectionMatrix();
@@ -153,4 +171,4 @@ function frame() {
   }
   requestAnimationFrame(frame);
 }
-frame();
+requestAnimationFrame(frame);

@@ -22,7 +22,17 @@ export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
   const card = (a: LifeEntry) => (
     <button key={a.id} className="tool-card" onClick={() => setOpenId(a.id)}>
       <span className="tool-card-shot">
-        <img src={previewOf(a.id)} alt="" loading="lazy" decoding="async" width={480} height={360} />
+        {/* A missing picture must not leave a broken-image glyph in an alt=""
+            element; hide it and let the pale panel stand in. */}
+        <img
+          src={previewOf(a.id)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width={960}
+          height={720}
+          onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+        />
       </span>
       <span className="tool-card-body">
         <span className="tool-card-km">{a.khmer}</span>

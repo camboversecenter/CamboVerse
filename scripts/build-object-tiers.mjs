@@ -30,9 +30,10 @@
  * bytes save.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { weld, simplify, textureCompress, prune, dedup } from '@gltf-transform/functions';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
@@ -52,7 +53,10 @@ const BUDGET = {
 };
 const budgetOf = id => BUDGET[id.replace(/-/g, '_')] ?? 25_000;
 
-const io = new NodeIO();
+// Blender's exporter routinely writes KHR_materials_* and KHR_texture_transform.
+// An unregistered extension is dropped on write, so the Normal tier would
+// silently lose material data the Ultra file has.
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const dry = process.argv.includes('--dry');
 const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const targets = manifest.objects.filter(o => !only.length || only.includes(o.id));
@@ -64,21 +68,28 @@ await MeshoptSimplifier.ready;
 const rows = [];
 
 for (const o of targets) {
-  const src = resolve(dir, o.file);
+  const src = resolve(dir, o.models.ultra.file);
   const out = src.replace(/\.glb$/, '-normal.glb');
   const doc = await io.read(src);
   const before = { tris: Math.round(countTris(doc)), bytes: readFileSync(src).length };
 
   await doc.transform(
     weld(),
-    simplify({ simplifier: MeshoptSimplifier, ratio: budgetOf(o.id) / before.tris, error: 0.004 }),
+    // Clamped: an object already under budget must not be asked to grow.
+    simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, budgetOf(o.id) / Math.max(before.tris, 1)), error: 0.004 }),
     textureCompress({ encoder: sharp, targetFormat: 'jpeg', resize: [1024, 1024], quality: 82 }),
     prune(),
     dedup(),
   );
 
   const glb = await io.writeBinary(doc);
-  if (!dry) writeFileSync(out, glb);
+  if (!dry) {
+    writeFileSync(out, glb);
+    // Write the manifest back in the same pass. Keeping these by hand is what
+    // let the manifest and this script drift apart once already.
+    o.models.normal = { file: relative(dir, out).split(sep).join('/'), bytes: glb.length };
+    o.triangles = before.tris;
+  }
   rows.push({
     id: o.id,
     tris: `${(before.tris / 1000).toFixed(0)}k → ${(countTris(doc) / 1000).toFixed(1)}k`,
@@ -88,5 +99,7 @@ for (const o of targets) {
   });
 }
 
+if (!dry) writeFileSync(resolve(dir, 'objects.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+
 console.table(rows.map(({ file, ...r }) => r));
-if (dry) console.log('\n--dry: nothing written.');
+console.log(dry ? '\n--dry: nothing written.' : '\nobjects.json updated.');
