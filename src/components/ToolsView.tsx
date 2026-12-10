@@ -1,17 +1,37 @@
 import { useState } from "react";
-import { KHMER_LIFE } from "../khmerLife";
+import { KHMER_LIFE, LIFE_GROUPS, groupEntries, previewOf, type LifeEntry } from "../khmerLife";
 import { ArtifactView } from "./ArtifactView";
 
 /**
- * "Khmer Traditional Life" a gallery of everyday Khmer objects, tools, and
- * buildings you can open and inspect in 3D (and VR). Educational: each teaches
- * what it is, how it works, and how it's used. Grows as more are contributed.
+ * "Khmer Traditional Life" — everyday Khmer objects, tools, instruments and
+ * buildings you can open and inspect in 3D (and VR).
+ *
+ * The cards are divided by what a thing is *for* (see `LIFE_GROUPS`), because
+ * at 49 entries one flat grid read as a heap. Each card carries a picture of
+ * its own model, rendered by `src/shootPreviews.ts` at the Normal tier — the
+ * model most visitors actually get, so a card never promises detail the page
+ * will not deliver. Pictures are ~20 KB and load lazily, which keeps the index
+ * cheap on the low-end Android the project is measured against.
  */
 export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const open = KHMER_LIFE.find((a) => a.id === openId) ?? null;
 
   if (open) return <ArtifactView artifact={open} onBack={() => setOpenId(null)} />;
+
+  const card = (a: LifeEntry) => (
+    <button key={a.id} className="tool-card" onClick={() => setOpenId(a.id)}>
+      <span className="tool-card-shot">
+        <img src={previewOf(a.id)} alt="" loading="lazy" decoding="async" width={480} height={360} />
+      </span>
+      <span className="tool-card-body">
+        <span className="tool-card-km">{a.khmer}</span>
+        <span className="tool-card-name">{a.name}</span>
+        <span className="tool-card-en">{a.english}</span>
+        <span className="tool-card-cta">Explore in 3D →</span>
+      </span>
+    </button>
+  );
 
   return (
     <div className="tools">
@@ -22,21 +42,30 @@ export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
         <span className="tools-title">🏺 Khmer Traditional Life</span>
       </div>
       <p className="tools-intro">
-        Everyday Khmer objects, tools, and buildings in 3D. Tap one to explore it up close: orbit
-        it, learn its parts, and see how it's used. View in VR with a headset.
+        Everyday Khmer objects, tools, instruments and buildings in 3D — {KHMER_LIFE.length} in all.
+        Tap one to explore it up close: orbit it, learn its parts, and see how it's used. View in VR
+        with a headset.
       </p>
-      <div className="tools-grid">
-        {KHMER_LIFE.map((a) => (
-          <button key={a.id} className="tool-card" onClick={() => setOpenId(a.id)}>
-            <span className="tool-card-cat">{a.category}</span>
-            <span className="tool-card-km">{a.khmer}</span>
-            <span className="tool-card-name">{a.name}</span>
-            <span className="tool-card-en">{a.english}</span>
-            <span className="tool-card-blurb">{a.blurb}</span>
-            <span className="tool-card-cta">Explore in 3D →</span>
-          </button>
+
+      <nav className="tools-jump" aria-label="Sections">
+        {LIFE_GROUPS.map((g) => (
+          <a key={g.id} href={`#group-${g.id}`}>
+            {g.title} <b>{groupEntries(g).length}</b>
+          </a>
         ))}
-      </div>
+      </nav>
+
+      {LIFE_GROUPS.map((g) => (
+        <section key={g.id} id={`group-${g.id}`} className="tools-group">
+          <h2 className="tools-group-head">
+            <span className="tools-group-km">{g.khmer}</span>
+            <span className="tools-group-title">{g.title}</span>
+            <span className="tools-group-n">{groupEntries(g).length}</span>
+          </h2>
+          <p className="tools-group-blurb">{g.blurb}</p>
+          <div className="tools-grid">{groupEntries(g).map(card)}</div>
+        </section>
+      ))}
     </div>
   );
 }
