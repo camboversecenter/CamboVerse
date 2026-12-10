@@ -1,7 +1,7 @@
 import { Canvas, useThree } from "@react-three/fiber";
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { createXRStore, XR, XROrigin, useXR } from "@react-three/xr";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { OrbitControls as Controls } from 'three-stdlib';
 import {
   DAY_COLORS, VARIETIES, FASHION_ERAS, FASHION_CREDENTIAL, type Outfit,
@@ -10,16 +10,16 @@ import { claimCredential, getIdentity, earnedAchievements } from "../lib/identit
 import { FashionFigure } from "./FashionFigure";
 import { FashionTryOn } from "./FashionTryOn";
 import { FashionDayFigure, type FashionQuality, type FashionLoadState } from './FashionDayFigure';
+import { FashionAttireFigure } from './FashionAttireFigure';
+import { WEDDING_ATTIRE, ATTIRE_GROUPS, attireOf } from '../fashionAttire';
 import './FashionStudio.css';
-
-const WeddingAttireGallery = lazy(() => import("./GalleryView"));
 
 /**
  * Khmer Traditional Fashion (សម្លៀកបំពាក់ខ្មែរ) dress a procedural figure and
  * learn Khmer clothing three ways: the seven-day colour custom, the varieties of
  * garment, and how dress changed through the ages. Explorable in 3D and VR.
  */
-type Mode = "day" | "variety" | "ages";
+type Mode = "day" | "wedding" | "variety" | "ages";
 type View = 'Front' | 'Side' | 'Back';
 
 function initialQuality(): FashionQuality {
@@ -32,7 +32,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
   const [vrSupported, setVrSupported] = useState(false);
   const [mode, setMode] = useState<Mode>("day");
   const [tryOn, setTryOn] = useState(false);
-  const [weddingOpen, setWeddingOpen] = useState(false);
+  const [attireI, setAttireI] = useState(0);
   const [quality, setQuality] = useState<FashionQuality>(initialQuality);
   const [inVR, setInVR] = useState(false);
   const detail = inVR ? 'ultra' : quality;
@@ -70,6 +70,10 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
     }
   }, [seenEras, earned]);
 
+  const attire = WEDDING_ATTIRE[attireI];
+  /** The two modes that put a downloaded model on the pedestal. */
+  const modelled = mode === 'day' || mode === 'wedding';
+
   const day = DAY_COLORS[dayI];
   const variety = VARIETIES[varI];
   const era = FASHION_ERAS[eraI];
@@ -86,25 +90,13 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
     setSeenEras((s) => new Set(s).add(FASHION_ERAS[i].id));
   };
 
-  if (weddingOpen) return (
-    <Suspense fallback={<p role="status">Loading Khmer wedding attire…</p>}>
-      <WeddingAttireGallery
-        only="Attire"
-        initialId="bride"
-        title="Khmer Wedding Attire"
-        backLabel="← Khmer Fashion"
-        onBack={() => setWeddingOpen(false)}
-      />
-    </Suspense>
-  );
-
   return (
-    <div className={`fashion${mode === 'day' ? ' fashion-day' : ''}`}>
+    <div className={`fashion${modelled ? ' fashion-day' : ''}`}>
       <div className="fash-stage">
       <Canvas dpr={detail === 'normal' ? [1, 1.25] : [1, 2]} camera={{ position: [0, 1.05, 3.2], fov: 40 }} gl={{ antialias: true }} shadows={detail === 'ultra'}>
         <XR store={store}>
           <SessionQuality onChange={setInVR} />
-          <color attach="background" args={[mode === 'day' ? '#e7e3db' : '#efe7dc']} />
+          <color attach="background" args={[modelled ? '#e7e3db' : '#efe7dc']} />
           <ambientLight intensity={0.6} />
           <hemisphereLight args={["#fff9ed", "#89857b", 1]} />
           <directionalLight position={[-3, 5, 4]} intensity={2.1} castShadow={detail === 'ultra'} shadow-mapSize={[1024, 1024]} shadow-camera-left={-2} shadow-camera-right={2} shadow-camera-top={3} shadow-camera-bottom={-2} shadow-normalBias={0.015} />
@@ -114,15 +106,27 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
             <cylinderGeometry args={[0.52, 0.54, 0.1, detail === 'ultra' ? 64 : 24]} />
             <meshStandardMaterial color="#c9c1b2" roughness={0.9} />
           </mesh>
-          {mode === 'day' ? <FashionDayFigure key={retry} quality={detail} color={day.color} onStatus={setLoadState} /> : <FashionFigure outfit={outfit} />}
+          {mode === 'day'
+            ? <FashionDayFigure key={retry} quality={detail} color={day.color} onStatus={setLoadState} />
+            : mode === 'wedding'
+              ? <Suspense fallback={null}>
+                  <FashionAttireFigure key={`${attire.id}-${detail}-${retry}`} piece={attire} quality={detail} onStatus={setLoadState} />
+                </Suspense>
+              : <FashionFigure outfit={outfit} />}
           <XROrigin position={[0, 0, 2.6]} />
           <Nav view={view} revision={viewRevision} rotating={rotating} onInteract={() => setRotating(false)} mode={mode} />
         </XR>
       </Canvas>
-      {mode === 'day' && <>
-        <div className="fash-stage-caption"><span>THE COLOUR COLLECTION</span><b>Sampot &amp; sbai</b></div>
+      {modelled && <>
+        <div className="fash-stage-caption">
+          {mode === 'day'
+            ? <><span>THE COLOUR COLLECTION</span><b>Sampot &amp; sbai</b></>
+            : <><span>THE GRAND ATTIRE</span><b>{attire.name}</b></>}
+        </div>
         {loadState !== 'ready' && <div className="fash-load" role="status">
-          {loadState === 'loading' ? 'Preparing the mannequin…' : <>The mannequin could not load. <button onClick={() => setRetry(v => v + 1)}>Try again</button></>}
+          {loadState === 'loading'
+            ? (mode === 'day' ? 'Preparing the mannequin…' : `Loading ${attire.name} · ${attire.mb[detail].toFixed(1)} MB…`)
+            : <>The {mode === 'day' ? 'mannequin' : 'garment'} could not load. <button onClick={() => setRetry(v => v + 1)}>Try again</button></>}
         </div>}
         <div className="fash-view-controls" aria-label="Mannequin view">
           {(['Front', 'Side', 'Back'] as const).map(v => <button key={v} aria-pressed={view === v && !rotating} onClick={() => { setView(v); setViewRevision(n => n + 1); setRotating(false); }}>{v}</button>)}
@@ -145,8 +149,8 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
       {tryOn && <FashionTryOn onClose={() => setTryOn(false)} initialColor={outfit.topColor} />}
 
       <div className="fash-modes">
-        <button className="fash-seg" onClick={() => setWeddingOpen(true)}>💍 Wedding Attire</button>
         <button className={mode === "day" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("day")}>🎨 Colour by day</button>
+        <button className={mode === "wedding" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("wedding")}>💍 Wedding attire</button>
         <button className={mode === "variety" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("variety")}>👚 Varieties</button>
         <button className={mode === "ages" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("ages")}>⏳ Through the ages</button>
       </div>
@@ -180,6 +184,71 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
           </p>
           <details className="fash-garment-details"><summary>About the outfit</summary><p>The sampot wraps around the lower body. The sbai crosses the torso and drapes over one shoulder. This original display outfit uses simple folds and a woven-style border to show their form.</p><p>Colours and ways of dressing vary by community and occasion. This is an interpretation, not a reproduction of a particular royal or ceremonial costume.</p></details>
           <p className="fash-note">Traditional palette · shades vary across textiles and screens.</p>
+        </div>
+      )}
+
+      {mode === "wedding" && (
+        <div className="fash-panel fash-day-panel">
+          <div className="fash-eyebrow">KHMER WEDDING · ព្រះថោងតោងស្បៃ</div>
+          <h1>The Grand Attire</h1>
+          <p className="fash-intro">Choose a piece to stand it on the pedestal. Drag to turn it and see the cloth from every side.</p>
+
+          {ATTIRE_GROUPS.map(group => (
+            <div className="fash-attire-group" key={group}>
+              <h2 className="fash-attire-head">{group}</h2>
+              <div className="fash-swatches">
+                {attireOf(group).map(p => {
+                  const i = WEDDING_ATTIRE.indexOf(p);
+                  return (
+                    <button
+                      key={p.id}
+                      className={`fash-swatch fash-attire-swatch${i === attireI ? " on" : ""}`}
+                      aria-pressed={i === attireI}
+                      onClick={() => setAttireI(i)}
+                      title={`${p.name} · ${p.mb[detail].toFixed(1)} MB`}
+                    >
+                      <span className="fash-colour-dot" style={{ background: p.swatch }} />
+                      <span>{p.khmer ?? p.name.replace(/^Groom · /, "")}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          <div className="fash-info-head">
+            {attire.khmer && <span className="khmer">{attire.khmer}</span>}
+            <b>{attire.name}</b>
+            <span className="fash-years">{attire.mb[detail].toFixed(1)} MB</span>
+          </div>
+          <p className="fash-desc">{attire.about}</p>
+          {!attire.khmer && (
+            <p className="fash-note">
+              The Khmer name for this piece is not in the source, so none is shown here
+              rather than a guess — it still needs a specialist.
+            </p>
+          )}
+          <details className="fash-garment-details">
+            <summary>About these garments</summary>
+            <p>
+              ព្រះថោងតោងស្បៃ (Preah Thong Taong Sbai), the "Grand Attire", is worn at the
+              wedding only. The bride wears a ស្បៃភួយ — a thick, bead-embroidered scarf
+              about 240 cm long, folded lengthwise, wrapped once at the waist, carried up
+              across the front and over the left shoulder so its end falls down the back —
+              over a សម្លុយ tube skirt.
+            </p>
+            <p>
+              Garments follow the Ministry of Culture and Fine Arts, <i>Traditional Khmer
+              Wedding</i> (2026), pp. 20–25 and 33–34. Where the models go beyond what the
+              booklet settles — the exact way of wearing, cloth sizes, the fall of the
+              drape — those are a dresser's demonstration, an estimate, or cloth
+              simulation, not a documented rule.
+            </p>
+          </details>
+          <p className="fash-note">
+            Draft interpretive models made with AI assistance, awaiting specialist review ·
+            CamboVerse Center, CC BY 4.0.
+          </p>
         </div>
       )}
 
