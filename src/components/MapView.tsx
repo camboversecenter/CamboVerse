@@ -48,6 +48,7 @@ export function MapView({
   onOpenMeditation,
   onOpenVillage,
   onOpenFashion,
+  onOpenRobam,
   onOpenSakYant,
   onOpenGrove,
   onOpenBuildings,
@@ -67,6 +68,7 @@ export function MapView({
   onOpenMeditation: () => void;
   onOpenVillage: () => void;
   onOpenFashion: () => void;
+  onOpenRobam: () => void;
   onOpenSakYant: () => void;
   onOpenGrove: () => void;
   onOpenBuildings: () => void;
@@ -230,6 +232,7 @@ export function MapView({
         <button className="farm-btn" onClick={onOpenFarm}>🌾 Virtual Farm</button>
         <button className="village-btn" onClick={onOpenVillage}>🏡 Khmer Village</button>
         <button className="fashion-btn" onClick={onOpenFashion}>👗 Khmer Fashion</button>
+        <button className="fashion-btn" onClick={onOpenRobam}>💃 Robam · Khmer Dance</button>
         <button className="sakyant-btn" onClick={onOpenSakYant}>🪷 Sak Yant</button>
         <button className="grove-btn" onClick={onOpenGrove}>🌱 Grove Garden</button>
         {/* One button, not one per building. Sites and buildings are listed on

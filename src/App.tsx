@@ -30,6 +30,7 @@ import { templateById } from "./ceremony";
 import { SPOTS } from "./spots";
 
 const GalleryView = lazy(() => import('./components/GalleryView'));
+const RobamView = lazy(() => import('./components/RobamView'));
 const ProvinceSongs = lazy(() => import('./components/ProvinceSongs'));
 const PanoramaTour = import.meta.env.DEV ? lazy(() => import('./components/PanoramaTour')) : null;
 const VRInterfacePreview = import.meta.env.DEV ? lazy(() => import('./components/VRInterfacePreview')) : null;
@@ -50,6 +51,7 @@ export function App() {
   const [medOpen, setMedOpen] = useState(false);
   const [villageOpen, setVillageOpen] = useState(false);
   const [fashionOpen, setFashionOpen] = useState(false);
+  const [robamOpen, setRobamOpen] = useState(false);
   const [sakYantOpen, setSakYantOpen] = useState(false);
   const [groveOpen, setGroveOpen] = useState(false);
   // 🏛 Buildings is three layers deep: the directory, a walkable site, and a
@@ -153,6 +155,10 @@ export function App() {
         <VillageView onBackToMap={() => setVillageOpen(false)} />
       ) : fashionOpen ? (
         <FashionView onBackToMap={() => setFashionOpen(false)} />
+      ) : robamOpen ? (
+        <Suspense fallback={<p role="status">Loading Khmer dance…</p>}>
+          <RobamView onBackToMap={() => setRobamOpen(false)} />
+        </Suspense>
       ) : sakYantOpen ? (
         <SakYantView onBackToMap={() => setSakYantOpen(false)} />
       ) : groveOpen ? (
@@ -223,6 +229,7 @@ export function App() {
           onOpenMeditation={() => setMedOpen(true)}
           onOpenVillage={() => setVillageOpen(true)}
           onOpenFashion={() => setFashionOpen(true)}
+          onOpenRobam={() => setRobamOpen(true)}
           onOpenSakYant={() => setSakYantOpen(true)}
           onOpenGrove={() => setGroveOpen(true)}
           onOpenLab={() => setLabOpen(true)}

@@ -1,0 +1,89 @@
+.robam-view {
+  box-sizing: border-box;
+  max-width: 1080px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 28px);
+  color: #f7eee1;
+}
+
+.robam-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  color: #f0b38b;
+  font-size: 0.9rem;
+}
+
+.robam-nav .backbtn {
+  position: static;
+  min-height: 44px;
+  margin: 0;
+}
+
+.robam-view h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.5vw, 2.8rem);
+  line-height: 1.12;
+}
+
+.robam-khmer { margin: 0.35rem 0 0; color: #f0b38b; }
+.robam-stage { margin: 0.8rem 0 0; }
+
+.robam-player {
+  height: clamp(230px, 51svh, 550px);
+  overflow: hidden;
+  border: 1px solid #54606b;
+  border-radius: 14px 14px 0 0;
+  background: #202b34;
+}
+
+.robam-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #54606b;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: #242d35;
+}
+
+.robam-controls button {
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid #8b705b;
+  border-radius: 8px;
+  background: #473126;
+  color: #fff4e9;
+  font: inherit;
+  cursor: pointer;
+}
+
+.robam-controls button:disabled { opacity: 0.55; cursor: default; }
+.robam-controls button:hover:not(:disabled) { background: #634631; }
+.robam-controls :focus-visible { outline: 2px solid #ffc195; outline-offset: 2px; }
+
+.robam-controls input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 44px;
+  accent-color: #f0b38b;
+}
+
+.robam-time { font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.robam-stage figcaption, .robam-credit { color: #d9cabb; font-size: 0.875rem; }
+.robam-stage figcaption { margin-top: 0.45rem; }
+.robam-about { margin-top: 1.1rem; }
+.robam-about h2 { margin: 0; font-size: 1.1rem; }
+.robam-about p { margin: 0.4rem 0; }
+.robam-message { padding: 0.65rem 1rem; background: #202b34; border-radius: 8px; text-align: center; }
+
+@media (max-width: 420px) {
+  .robam-controls { gap: 0.4rem; padding-inline: 0.45rem; }
+  .robam-controls button { padding-inline: 0.55rem; font-size: 0.875rem; }
+}

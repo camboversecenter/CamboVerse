@@ -1,7 +1,7 @@
 import { Canvas, useThree } from "@react-three/fiber";
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { createXRStore, XR, XROrigin, useXR } from "@react-three/xr";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { OrbitControls as Controls } from 'three-stdlib';
 import {
   DAY_COLORS, VARIETIES, FASHION_ERAS, FASHION_CREDENTIAL, type Outfit,
@@ -11,6 +11,8 @@ import { FashionFigure } from "./FashionFigure";
 import { FashionTryOn } from "./FashionTryOn";
 import { FashionDayFigure, type FashionQuality, type FashionLoadState } from './FashionDayFigure';
 import './FashionStudio.css';
+
+const WeddingAttireGallery = lazy(() => import("./GalleryView"));
 
 /**
  * Khmer Traditional Fashion (សម្លៀកបំពាក់ខ្មែរ) dress a procedural figure and
@@ -30,6 +32,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
   const [vrSupported, setVrSupported] = useState(false);
   const [mode, setMode] = useState<Mode>("day");
   const [tryOn, setTryOn] = useState(false);
+  const [weddingOpen, setWeddingOpen] = useState(false);
   const [quality, setQuality] = useState<FashionQuality>(initialQuality);
   const [inVR, setInVR] = useState(false);
   const detail = inVR ? 'ultra' : quality;
@@ -83,6 +86,18 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
     setSeenEras((s) => new Set(s).add(FASHION_ERAS[i].id));
   };
 
+  if (weddingOpen) return (
+    <Suspense fallback={<p role="status">Loading Khmer wedding attire…</p>}>
+      <WeddingAttireGallery
+        only="Attire"
+        initialId="bride"
+        title="Khmer Wedding Attire"
+        backLabel="← Khmer Fashion"
+        onBack={() => setWeddingOpen(false)}
+      />
+    </Suspense>
+  );
+
   return (
     <div className={`fashion${mode === 'day' ? ' fashion-day' : ''}`}>
       <div className="fash-stage">
@@ -130,6 +145,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
       {tryOn && <FashionTryOn onClose={() => setTryOn(false)} initialColor={outfit.topColor} />}
 
       <div className="fash-modes">
+        <button className="fash-seg" onClick={() => setWeddingOpen(true)}>💍 Wedding Attire</button>
         <button className={mode === "day" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("day")}>🎨 Colour by day</button>
         <button className={mode === "variety" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("variety")}>👚 Varieties</button>
         <button className={mode === "ages" ? "fash-seg on" : "fash-seg"} onClick={() => setMode("ages")}>⏳ Through the ages</button>
