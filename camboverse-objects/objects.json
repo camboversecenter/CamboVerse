@@ -1,0 +1,293 @@
+{
+  "collection": "CamboVerse Objects",
+  "licence": "CC-BY-4.0",
+  "status": "draft",
+  "note": "Shapes read from the owner's photos; sizes are estimates. Normal tiers are built by scripts/build-object-tiers.mjs from the Ultra file.",
+  "objects": [
+    {
+      "id": "lop",
+      "khmer": "លាយ",
+      "romanised": "Lop",
+      "about": "Woven cone fish trap.",
+      "metres": 0.97,
+      "triangles": 87616,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/lop-v3-normal.glb",
+          "bytes": 826444
+        },
+        "ultra": {
+          "file": "models/lop-v3.glb",
+          "bytes": 2382048
+        }
+      }
+    },
+    {
+      "id": "tru",
+      "khmer": "ទ្រូ",
+      "romanised": "Tru",
+      "about": "Spindle fish trap: cone trap at the side, lid at the right end.",
+      "metres": 0.95,
+      "triangles": 137912,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/tru-v5-normal.glb",
+          "bytes": 1192468
+        },
+        "ultra": {
+          "file": "models/tru-v5.glb",
+          "bytes": 4512464
+        }
+      }
+    },
+    {
+      "id": "lon",
+      "khmer": "លាន់",
+      "romanised": "Lon",
+      "about": "Cylinder fish trap: lids at both ends, woven cone entrance at the side.",
+      "metres": 0.66,
+      "triangles": 65936,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/lon-v5-normal.glb",
+          "bytes": 767204
+        },
+        "ultra": {
+          "file": "models/lon-v5.glb",
+          "bytes": 1928004
+        }
+      }
+    },
+    {
+      "id": "lu",
+      "khmer": "ទ្រូរង្វើល",
+      "romanised": "Tru rongveul",
+      "about": "Tall upright trap.",
+      "metres": 0.9,
+      "triangles": 79284,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/lu-v3-normal.glb",
+          "bytes": 787396
+        },
+        "ultra": {
+          "file": "models/lu-v3.glb",
+          "bytes": 2130432
+        }
+      }
+    },
+    {
+      "id": "angrut",
+      "khmer": "អង្រុត",
+      "romanised": "Angrut",
+      "about": "Plunge basket.",
+      "metres": 0.82,
+      "triangles": 49540,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/angrut-v3-normal.glb",
+          "bytes": 623872
+        },
+        "ultra": {
+          "file": "models/angrut-v3.glb",
+          "bytes": 1326496
+        }
+      }
+    },
+    {
+      "id": "kantrong",
+      "khmer": "កន្ត្រងប្រហុក",
+      "romanised": "Kantrong prahok",
+      "about": "Prahok scoop-sieve: egg-shaped bag on a bundled handle.",
+      "metres": 0.81,
+      "triangles": 191298,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/kantrong-v5-normal.glb",
+          "bytes": 1617540
+        },
+        "ultra": {
+          "file": "models/kantrong-v5.glb",
+          "bytes": 6580392
+        }
+      }
+    },
+    {
+      "id": "chhneang",
+      "khmer": "ឈ្នាង",
+      "romanised": "Chhneang",
+      "about": "Scoop fishing basket: straight front on a bar, deep pocket at the back.",
+      "metres": 0.82,
+      "triangles": 489252,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/chhneang-v9-normal.glb",
+          "bytes": 1833444
+        },
+        "ultra": {
+          "file": "models/chhneang-v9.glb",
+          "bytes": 15136580
+        }
+      }
+    },
+    {
+      "id": "bangki",
+      "khmer": "បង្គី",
+      "romanised": "Bangki",
+      "about": "Open carrying basket: scoop shape, no front bar, two cord handles.",
+      "metres": 0.43,
+      "triangles": 301918,
+      "category": "Fishing tool",
+      "models": {
+        "normal": {
+          "file": "models/bangki-v9-normal.glb",
+          "bytes": 1516760
+        },
+        "ultra": {
+          "file": "models/bangki-v9.glb",
+          "bytes": 8553824
+        }
+      }
+    },
+    {
+      "id": "kanchreng",
+      "khmer": "កញ្ច្រែង",
+      "romanised": "Kanchreng",
+      "about": "Shallow oval basket.",
+      "metres": 0.49,
+      "triangles": 44512,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/kanchreng-v3-normal.glb",
+          "bytes": 496960
+        },
+        "ultra": {
+          "file": "models/kanchreng-v3.glb",
+          "bytes": 1204784
+        }
+      }
+    },
+    {
+      "id": "chang-er",
+      "khmer": "ចង្អេរ",
+      "romanised": "Chang-er",
+      "about": "Large round flat tray.",
+      "metres": 0.81,
+      "triangles": 49024,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/chang-er-v3-normal.glb",
+          "bytes": 594492
+        },
+        "ultra": {
+          "file": "models/chang-er-v3.glb",
+          "bytes": 1458728
+        }
+      }
+    },
+    {
+      "id": "lie",
+      "khmer": "ល្អី",
+      "romanised": "Lie",
+      "about": "Deep round bowl basket.",
+      "metres": 0.51,
+      "triangles": 38464,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/lie-v3-normal.glb",
+          "bytes": 485884
+        },
+        "ultra": {
+          "file": "models/lie-v3.glb",
+          "bytes": 1180148
+        }
+      }
+    },
+    {
+      "id": "chhnang",
+      "khmer": "ឆ្នាំងដី",
+      "romanised": "Chhnang dei",
+      "about": "Clay pot with lid.",
+      "metres": 0.26,
+      "triangles": 7488,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/chhnang-v3-normal.glb",
+          "bytes": 125696
+        },
+        "ultra": {
+          "file": "models/chhnang-v3.glb",
+          "bytes": 637084
+        }
+      }
+    },
+    {
+      "id": "tbal",
+      "khmer": "ត្បាល់កិនម្សៅ",
+      "romanised": "Tbal kin msao",
+      "about": "Stone flour mill.",
+      "metres": 0.95,
+      "triangles": 4732,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/tbal-v3-normal.glb",
+          "bytes": 381128
+        },
+        "ultra": {
+          "file": "models/tbal-v3.glb",
+          "bytes": 1652412
+        }
+      }
+    },
+    {
+      "id": "rohat",
+      "khmer": "រហាត់អំបោះ",
+      "romanised": "Rohat ambos",
+      "about": "Yarn reel.",
+      "metres": 0.95,
+      "triangles": 15476,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/rohat-v3-normal.glb",
+          "bytes": 322592
+        },
+        "ultra": {
+          "file": "models/rohat-v3.glb",
+          "bytes": 474080
+        }
+      }
+    },
+    {
+      "id": "ladle",
+      "khmer": "កាបោយ",
+      "romanised": "Kaboy",
+      "about": "Coconut-shell ladle.",
+      "metres": 0.44,
+      "triangles": 11808,
+      "category": "Household object",
+      "models": {
+        "normal": {
+          "file": "models/ladle-v3-normal.glb",
+          "bytes": 217516
+        },
+        "ultra": {
+          "file": "models/ladle-v3.glb",
+          "bytes": 534556
+        }
+      }
+    }
+  ]
+}
