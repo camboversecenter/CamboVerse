@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CamboVerse Objects · 3D review</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#12161a;color:#f3f1ea;font:15px/1.45 system-ui,-apple-system,"Noto Sans Khmer",sans-serif;display:grid;grid-template-columns:272px 1fr;height:100vh;overflow:hidden}
+#list{border-right:1px solid #2b3238;overflow-y:auto;padding:14px 10px 40px}
+#list h1{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#9fb0a6;margin:4px 8px 12px}
+.item{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:9px;padding:9px 10px;margin-bottom:2px;color:#e9e7df;cursor:pointer}
+.item:hover{background:#1c232a}
+.item[aria-current=true]{background:#24403a;color:#fff}
+.km{font-size:17px;display:block}
+.en{font-size:12px;color:#93a39a}
+.mb{float:right;font-size:11px;color:#8d9aa2;padding-top:5px}
+.mb.heavy{color:#f0a98b}
+#stage{position:relative}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:20px;top:18px;max-width:420px;pointer-events:none}
+#hud h2{margin:0;font-size:26px;font-weight:600}
+#hud p{margin:6px 0 0;color:#aab8b0}
+#status{position:absolute;left:20px;bottom:18px;color:#edcf9e;margin:0}
+#flags{position:absolute;right:20px;top:18px;text-align:right;max-width:330px}
+.flag{display:inline-block;background:#43261f;border:1px solid #7d4a3a;color:#ffbda6;border-radius:999px;padding:4px 11px;font-size:12px;margin:0 0 6px 6px}
+.flag.ok{background:#1e3328;border-color:#3d6b50;color:#a8dcb9}
+#hint{position:absolute;right:20px;bottom:18px;color:#7c8a92;font-size:12px;margin:0}
+@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:38vh 1fr}#list{border-right:0;border-bottom:1px solid #2b3238}}
+</style></head>
+<body>
+<p style="margin:0 0 14px;padding:8px 12px;border-radius:6px;background:#3a2f1c;color:#e8c98c;font-size:12.5px">Contributor tool — served by the dev server only; it is not part of the production build.</p>
+<nav id="list"><h1>CamboVerse Objects · draft</h1></nav>
+<main id="stage"><p id="status" role="status">Loading…</p><p id="hint">Drag to rotate · scroll to zoom · right-drag to pan</p></main>
+<script type="module" src="/src/objects-preview.ts"></script>
+</body></html>
