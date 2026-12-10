@@ -44,3 +44,52 @@
   .fash-intro { margin:8px 0 12px; }
   .fash-day-panel .fash-swatches { margin-bottom:17px; }
 }
+
+/* ---- Wedding attire (💍) -------------------------------------------------
+   Built on the Colour-by-day panel so the two modes read as one page. The day
+   row is a fixed seven columns because there are seven days; the attire comes
+   in families of two, three and six, so these rows size themselves instead.
+   Khmer labels are longer than "Sun" and carry subscripts, so the cells are
+   wider and the line-height is loosened to stop ្ and ៀ clipping. */
+.fash-attire-group { margin:0 0 18px; }
+.fash-attire-head {
+  margin:0 0 7px; font-size:10.5px; font-weight:700; letter-spacing:.09em;
+  text-transform:uppercase; color:#8b8d82;
+}
+.fash-day-panel .fash-attire-group .fash-swatches {
+  grid-template-columns:repeat(auto-fill,minmax(82px,1fr));
+  gap:5px; margin:0;
+}
+.fash-day-panel .fash-attire-swatch {
+  height:auto; min-height:72px; padding:9px 5px; gap:6px;
+  font-size:11px; line-height:1.75; text-align:center; word-break:break-word;
+}
+/* A garment is cloth, not a flat colour: a soft edge keeps the dot from
+   reading as a paint chip the way the day colours intentionally do. */
+.fash-attire-swatch .fash-colour-dot {
+  width:22px; height:22px; border-radius:7px;
+  box-shadow:inset 0 0 0 1px #0002, inset 0 -5px 9px #0000001f;
+}
+
+@media (max-width:420px) {
+  .fash-day-panel .fash-attire-group .fash-swatches {
+    grid-template-columns:repeat(auto-fill,minmax(72px,1fr));
+  }
+  .fash-attire-swatch { font-size:10.5px; min-height:66px; }
+}
+
+/* Four mode names do not fit one phone row, and the wrapped second row used to
+   land on top of the Normal/Ultra and Try-it-on controls, which sit at fixed
+   offsets below. Scroll the row sideways instead of wrapping it, so the bar
+   keeps one row's height whatever is in it. Pre-existing; it shows up here
+   because this page is measured on the low-end phone. */
+@media (max-width:560px) {
+  .fashion-day .fash-modes {
+    flex-wrap:nowrap; justify-content:flex-start;
+    overflow-x:auto; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    padding:0 10px; scroll-padding:0 10px;
+  }
+  .fashion-day .fash-modes::-webkit-scrollbar { display:none; }
+  .fashion-day .fash-seg { flex:0 0 auto; white-space:nowrap; }
+}

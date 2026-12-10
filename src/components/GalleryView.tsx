@@ -1,7 +1,11 @@
 /**
- * 3D gallery of the open collections in `camboverse-instruments/`,
- * `camboverse-attire/` and `camboverse-dance/`. Files are referenced where they
- * live (no copies) and a model downloads only when it is the one on screen.
+ * 3D gallery of the open collections in `camboverse-instruments/` and
+ * `camboverse-dance/`. Files are referenced where they live (no copies) and a
+ * model downloads only when it is the one on screen.
+ *
+ * The wedding attire is deliberately NOT here. It lives in 👗 Khmer Fashion
+ * (`src/fashionAttire.ts`), which is where someone looking for Khmer clothes
+ * goes; carrying it in both places meant two lists to keep in step.
  */
 import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
@@ -10,18 +14,6 @@ import { ExploreControls as OrbitControls } from './ExploreControls';
 import { createXRStore, XR, XROrigin } from '@react-three/xr';
 import { AnimationMixer, Box3, Vector3, type AnimationClip, type Mesh, type MeshStandardMaterial, type Object3D } from 'three';
 import instrumentData from '../../camboverse-instruments/instruments.json';
-import brideNormal from '../../camboverse-attire/01-bride-sbai-phuoy-samloy/models/bride-sbai-phuoy-samloy-v2-normal.glb?url';
-import brideUltra from '../../camboverse-attire/01-bride-sbai-phuoy-samloy/models/bride-sbai-phuoy-samloy-v2-ultra.glb?url';
-import groomKben from '../../camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-kben-v2.glb?url';
-import groomSamloy from '../../camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-samloy-v2.glb?url';
-import groomPhay from '../../camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-phay-v2.glb?url';
-import sbaiPhuoy from '../../camboverse-attire/01-bride-sbai-phuoy-samloy/sbai/models/sbai-phuoy-v1.glb?url';
-import sbaiChhiang from '../../camboverse-attire/03-sbai-seven-types/models/sbai-chhiang-v1.glb?url';
-import sbaiChibPhli from '../../camboverse-attire/03-sbai-seven-types/models/sbai-chib-phli-v2.glb?url';
-import sbaiKhviel from '../../camboverse-attire/03-sbai-seven-types/models/sbai-khviel-v2.glb?url';
-import sbaiLeat from '../../camboverse-attire/03-sbai-seven-types/models/sbai-leat-v1.glb?url';
-import sbaiTat from '../../camboverse-attire/03-sbai-seven-types/models/sbai-tat-v2.glb?url';
-import sbaiThom from '../../camboverse-attire/03-sbai-seven-types/models/sbai-thom-v9.glb?url';
 import danceNormal from '../../camboverse-dance/01-robam-kous-trolaok/models/kous-pair-v1-normal.glb?url';
 import danceUltra from '../../camboverse-dance/01-robam-kous-trolaok/models/kous-pair-v1-ultra.glb?url';
 import { ARTIFACTS } from '../artifacts';
@@ -30,7 +22,7 @@ import './GalleryView.css';
 import './PartLabels.css';
 
 type Detail = 'normal' | 'ultra';
-type Section = 'Instruments' | 'Attire' | 'Dance';
+type Section = 'Instruments' | 'Dance';
 interface Item {
   id: string; section: Section; name: string; km?: string; about: string;
   url: Record<Detail, string>; mb: Record<Detail, number>;
@@ -38,9 +30,6 @@ interface Item {
 
 const instrumentUrls = import.meta.glob('../../camboverse-instruments/models/*.glb', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const instrumentUrl = (file: string) => instrumentUrls[`../../camboverse-instruments/${file}`];
-const one = (url: string, mb: number) => ({ url: { normal: url, ultra: url }, mb: { normal: mb, ultra: mb } });
-const attire = (id: string, name: string, about: string, url: string, mb: number, km?: string): Item =>
-  ({ id, section: 'Attire', name, about, km, ...one(url, mb) });
 
 const ITEMS: Item[] = [
   ...instrumentData.instruments.map((i): Item => ({
@@ -49,17 +38,6 @@ const ITEMS: Item[] = [
     url: { normal: instrumentUrl(i.models.normal.file), ultra: instrumentUrl(i.models.ultra.file) },
     mb: { normal: i.models.normal.bytes / 1048576, ultra: i.models.ultra.bytes / 1048576 },
   })),
-  { id: 'bride', section: 'Attire', name: 'Bride', about: 'Sbai phuoy and samloy, the wedding Grand Attire.', url: { normal: brideNormal, ultra: brideUltra }, mb: { normal: 3.3, ultra: 10 } },
-  attire('groom-kben', 'Groom · chang kben', 'High-collared tunic with a wrapped and tucked chang kben.', groomKben, 6.2),
-  attire('groom-samloy', 'Groom · samloy', 'High-collared tunic with a samloy tube skirt.', groomSamloy, 6.1),
-  attire('groom-phay', 'Groom · av phay', 'Outer ceremonial robe for the Grand Attire.', groomPhay, 6.2),
-  attire('sbai-phuoy', 'Sbai phuoy', 'Thick, long wedding sbai, worn only at weddings.', sbaiPhuoy, 10.9, 'ស្បៃភួយ'),
-  attire('sbai-leat', 'Sbai leat', 'Fine, long, generally undecorated; once worn by women of all classes.', sbaiLeat, 1.8),
-  attire('sbai-chib-phli', 'Sbai chib phli', 'Fine, with small pleats.', sbaiChibPhli, 8.5),
-  attire('sbai-khviel', 'Sbai khviel', 'Used in the Royal Ballet and Lakhon Khol theatre.', sbaiKhviel, 8.7),
-  attire('sbai-chhiang', 'Sbai chhiang', 'One of the seven types of sbai.', sbaiChhiang, 5.3),
-  attire('sbai-tat', 'Sbai tat', 'One of the seven types of sbai.', sbaiTat, 1.8),
-  attire('sbai-thom', 'Sbai thom', 'One of the seven types of sbai.', sbaiThom, 1.3),
   { id: 'kous', section: 'Dance', name: 'Robam Kous Trolaok', km: 'របាំគោះត្រឡោក', about: 'Coconut-shell dance from Svay Rieng, shown by one animated couple. Without music; not the official choreography.', url: { normal: danceNormal, ultra: danceUltra }, mb: { normal: 3.3, ultra: 6.5 } },
 ];
 
@@ -202,7 +180,7 @@ export default function GalleryView({ onBack, only, initialId, title = '3D Galle
       {vr && item && <button onClick={() => { setDetail('ultra'); store.enterVR(); }}>🥽 VR</button>}
     </header>
     {!only && <nav className="gal-tabs">
-      {(['Instruments', 'Attire', 'Dance'] as const).map(s => <button key={s} aria-pressed={s === section} onClick={() => { setSection(s); setId(null); }}>{s} · {ITEMS.filter(i => i.section === s).length}</button>)}
+      {(['Instruments', 'Dance'] as const).map(s => <button key={s} aria-pressed={s === section} onClick={() => { setSection(s); setId(null); }}>{s} · {ITEMS.filter(i => i.section === s).length}</button>)}
     </nav>}
     <main className="gal-stage">
       {item ? <LoadGuard key={item.url[detail]}>
