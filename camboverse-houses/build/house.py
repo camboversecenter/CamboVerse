@@ -111,6 +111,18 @@ HOUSES = {
                        ("W", 0.0, "B"), ("E", 0.0, "B")],
                  STAIRS=[("S", -3.3, 0.95, 1.8)], AWN=None, GABLE_E=dict(over=0.50, both=True),
                  SPIRE=False, FAN=False, VIEW=dict(cz=3.3, ortho=13.5, k=0.9)),
+    # ផ្ទះខ្មែរ: NOT from a measured survey or a photo. The Norton report (p4) describes the basic Khmer house: two
+    # roof slopes meeting very steeply, built as a single unit standing alone (as in temple paintings of the early
+    # 20th century), or joined in pairs or rows. This is the single unit. Every size is an estimate: a small
+    # three-bay house; the steep pitch (about 54°, 1.4) follows the description.
+    "khmer": dict(GX=[-3.3, -1.1, 1.1, 3.3], GY=[-2.2, 0.0, 2.2], FLOOR=2.00, WALL=2.00,
+                  RIDGE=2.00 + 2.00 - 0.15 + 1.40 * 2.90, OX=0.50, OY=0.70, PITCH=1.40, BX=1.0, BY=0.0,
+                  PLAT=None, BW=0.20, PED=dict(s=0.28, h=0.25, base=0.45),
+                  BIGW=(0.70, 0.95), BIGS=0.65, SMALLW=(0.55, 0.60), SMALLS=1.00, DOOR=(0.90, 1.85),
+                  OPEN=[("S", 0.0, "D"), ("S", -2.2, "B"), ("S", 2.2, "B"),
+                        ("N", -2.2, "B"), ("N", 0.0, "B"), ("N", 2.2, "B"), ("W", 0.0, "B"), ("E", 0.0, "B")],
+                  STAIRS=[("S", 0.0, 0.90, 1.8)], AWN=None, GABLE_E=dict(over=0.45, both=True),
+                  SPIRE=False, FAN=False, VIEW=dict(cz=3.9, ortho=12.5, k=1.1)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]

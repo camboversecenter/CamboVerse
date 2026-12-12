@@ -13,6 +13,7 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 | 5 | ផ្ទះប៉ិត | low roof sloping on all four sides, no gable, finials on the ridge ends, one central front stair. **Not measured:** shape from a photo, sizes estimated | `models/pet-v1.glb` |
 | 6 | ផ្ទះកឹង | two-tier roof: a low hipped skirt all round, and above it a steep gable roof with sunburst gable faces. **Not measured:** shape from photos, sizes estimated | `models/keng-v1.glb` |
 | 7 | ផ្ទះរោង (also ផ្ទះកន្តាំង) | the common, plain house: two-slope roof with board gables at both ends. **Not measured:** shape from a photo and description, sizes estimated | `models/rong-v1.glb` |
+| 8 | ផ្ទះខ្មែរ | the basic Khmer house: a single unit standing alone, with a very steep two-slope roof. **Not measured:** shape from a written description only, sizes estimated | `models/khmer-v1.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
@@ -21,7 +22,7 @@ The Blender files are not in this repository, because the repository ignores `.b
 
 ## What the models contain
 
-The sizes of houses 1–3 come from measured surveys of real houses (1:50 drawings, see Sources). Houses 4–7 are not in
+The sizes of houses 1–3 come from measured surveys of real houses (1:50 drawings, see Sources). Houses 4–8 are not in
 the table: see their sections below. Metres; ground = 0.
 
 | | House 1 | House 2 (Koh Dach) | House 3 (Koh Dach, second) |
@@ -113,6 +114,19 @@ Every size is an estimate, a little smaller than the measured houses (it is the 
 is about +6.0. The report also mentions a variant with an added lean-to roof (ផ្ទះរោងកន្តាំងក្លាយ); this model
 is the plain one. The photo's house has framed panel walls; the model uses board-and-batten like the others.
 
+## House 8: ផ្ទះខ្មែរ, the basic house (estimated)
+
+The Norton University report (p4) describes the basic Khmer house in words only, with no photo or drawing: two roof
+slopes meeting very steeply, built as a single unit standing alone (as in temple paintings of the early 20th
+century), or joined in pairs or in rows. This model is the single unit:
+- a steep gable roof (about 54°, pitch 1.40) with plain board gables at both ends, curled bargeboard tips, an apex
+  spike;
+- board-and-batten walls, shutters, one front stair, concrete pedestals.
+
+Every size is an estimate: a small three-bay house, post grid 3 × 2.20 = 6.60 by 2 × 2.20 = 4.40, floor +2.00,
+walls 2.00, ridge about +7.9. The report names no roof material; the model uses clay tile like the others. The
+paired and row versions are not modelled.
+
 **Estimated, not measured.**
 - House 1: the roof slope (0.82) is read from the end elevation.
 - House 2: the side overhang is measured off the roof plan.
@@ -133,7 +147,7 @@ is the plain one. The photo's house has framed panel walls; the model uses board
 
 - `build/house.py` builds either house from code.
   - The measured dimensions of each house are in the `HOUSES` table at the top.
-  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach`, `HOUSE=koh-dach-2`, `HOUSE=rong-daol`, `HOUSE=pet`, `HOUSE=keng` or `HOUSE=rong`, or with `"house"` in the worker's
+  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach`, `HOUSE=koh-dach-2`, `HOUSE=rong-daol`, `HOUSE=pet`, `HOUSE=keng`, `HOUSE=rong` or `HOUSE=khmer`, or with `"house"` in the worker's
     `scene_args`.
   - It runs with Blender's Python module (`bpy` 5.3), and also as a scene on the KOMSAN Blender worker on RunPod.
     It builds the scene; the worker renders it.
@@ -173,6 +187,10 @@ HOUSE=keng python -I build/house.py models/keng-v1.glb
 
 ```bash
 HOUSE=rong python -I build/house.py models/rong-v1.glb
+```
+
+```bash
+HOUSE=khmer python -I build/house.py models/khmer-v1.glb
 ```
 
 ```bash
