@@ -85,7 +85,7 @@ HOUSES = {
                       ("W", 0.0, "B"), ("E", 0.0, "B")],
                 STAIRS=[("S", 0.0, 1.0, 1.9)], AWN=None, PIT=True,
                 SPIRE=False, FAN=False, VIEW=dict(cz=3.4, ortho=14.5, k=0.95)),
-    # ផ្ទះកឹង: NOT from a measured survey. The form follows the Norton report's photos and text (p9-10): a roof in two
+    # ផ្ទះកឹង: NOT from a measured survey. The form follows the Norton report's photo (p10) and text (p9): a roof in two
     # tiers, a low hipped skirt all round (like a ផ្ទះប៉ិត) and above it, past a short boarded band, a steep gable
     # roof whose eaves lap over the skirt; plain gable faces with a sunburst of battens; tall louvred windows. Sizes
     # are estimates from the measured houses; the pitches (about 22° and 45°) are read off the photo.
@@ -99,6 +99,18 @@ HOUSES = {
                  STAIRS=[("S", -3.6, 1.0, 2.0)], AWN=None,
                  KENG=dict(kx=4.1, ky=2.0, p1=0.40, p2=1.0, band=0.35, ou=0.40, og=0.35),
                  SPIRE=False, FAN=False, VIEW=dict(cz=3.9, ortho=15.0, k=1.0)),
+    # ផ្ទះរោង (later also called ផ្ទះកន្តាំង): NOT from a measured survey. The Norton report (p8-9) describes it as the
+    # common, cheap house with a plain two-slope roof, and shows a photo (p9). Plain board gables at both ends.
+    # Sizes are estimates, a little smaller than the measured houses; the pitch (about 31°) is read off the photo.
+    "rong": dict(GX=[-4.4, -2.2, 0.0, 2.2, 4.4], GY=[-2.4, 0.0, 2.4], FLOOR=2.00, WALL=2.30,
+                 RIDGE=2.00 + 2.30 - 0.20 + 0.60 * 3.20, OX=0.50, OY=0.80, PITCH=0.60, BX=1.0, BY=0.0,
+                 PLAT=None, BW=0.20, PED=dict(s=0.28, h=0.25, base=0.45),
+                 BIGW=(0.75, 1.00), BIGS=0.70, SMALLW=(0.55, 0.60), SMALLS=1.00, DOOR=(0.95, 1.95),
+                 OPEN=[("S", -3.3, "D"), ("S", -1.1, "B"), ("S", 1.1, "B"), ("S", 3.3, "B"),
+                       ("N", -3.3, "B"), ("N", -1.1, "B"), ("N", 1.1, "B"), ("N", 3.3, "B"),
+                       ("W", 0.0, "B"), ("E", 0.0, "B")],
+                 STAIRS=[("S", -3.3, 0.95, 1.8)], AWN=None, GABLE_E=dict(over=0.50, both=True),
+                 SPIRE=False, FAN=False, VIEW=dict(cz=3.3, ortho=13.5, k=0.9)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]
@@ -463,18 +475,20 @@ if not KG:
     PIT = H.get("PIT", False)                                     # ផ្ទះប៉ិត: a plain hip roof, no gable at all
     GO = 0.0 if PIT else 0.18                                     # upper roof overhangs the gable face
     slopeL = math.hypot(1, PITCH); slopeE = math.hypot(1, SE)
-    GE = H.get("GABLE_E")                                         # ផ្ទះរោងដោល: a plain full gable at the east end
-    EXG = HX + GE["over"] if GE else EX                           # east verge of the long planes
+    GE = H.get("GABLE_E")                     # plain full gables: east only (ផ្ទះរោងដោល) or both ends (ផ្ទះរោង)
+    GSIDES = ((-1, 1) if GE.get("both") else (1,)) if GE else ()
+    HIPS = tuple(t for t in (-1, 1) if t not in GSIDES)
+    EXG = HX + GE["over"] if GE else EX                           # verge of the long planes at a gable end
+    def xend(t): return t * (EXG if t in GSIDES else EX)          # eave-line end at side t
     for s in (-1, 1):                                             # long sides (continuous to the ridge)
-        P = [(-EX, s * EY, ZE), (EX, s * EY, ZE), (BX, s * BY, ZB), (BX + GO, s * BY * (1 - 0) , ZB),
-             (BX + GO, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB), (-BX, s * BY, ZB)]
-        if GE: P = [(-EX, s * EY, ZE), (EXG, s * EY, ZE), (EXG, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB),
-                    (-BX, s * BY, ZB)]
+        right = [(EXG, 0, RIDGE)] if 1 in GSIDES else [(BX, s * BY, ZB), (BX + GO, s * BY, ZB), (BX + GO, 0, RIDGE)]
+        left = [(-EXG, 0, RIDGE)] if -1 in GSIDES else [(-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB), (-BX, s * BY, ZB)]
+        P = [(xend(-1), s * EY, ZE), (xend(1), s * EY, ZE)] + right + left
         P = [Vector(p) for p in P]
         uvs = [(p.x, (EY - abs(p.y)) * slopeL) for p in P]
         if s < 0: P = P[::-1]; uvs = uvs[::-1]
         roof_quad("roof_%s" % ("N" if s > 0 else "S"), P, uvs, M_TILE)
-    for s in ((-1,) if GE else (-1, 1)):                         # hipped ends
+    for s in HIPS:                                                # hipped ends
         P = [Vector((s * EX, -EY, ZE)), Vector((s * EX, EY, ZE)), Vector((s * BX, BY, ZB)), Vector((s * BX, -BY, ZB))]
         uvs = [(p.y, (EX - abs(p.x)) * slopeE) for p in P]
         if s < 0: P = P[::-1]; uvs = uvs[::-1]
@@ -488,40 +502,40 @@ if not KG:
         rr = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=r, radius2=r, depth=d.length)
         bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=q.to_matrix(), verts=rr["verts"])
         bmesh.ops.translate(bm, vec=(p0 + p1) / 2, verts=rr["verts"])
-    cap((-BX - GO, 0, RIDGE + 0.03), (EXG if GE else BX + GO, 0, RIDGE + 0.03), 0.09)
-    for sx in ((-1,) if GE else (-1, 1)):
+    cap((-EXG if -1 in GSIDES else -BX - GO, 0, RIDGE + 0.03), (EXG if 1 in GSIDES else BX + GO, 0, RIDGE + 0.03), 0.09)
+    for sx in HIPS:
         for sy in (-1, 1):
             cap((sx * EX, sy * EY, ZE + 0.03), (sx * BX, sy * BY, ZB + 0.03))
         if not PIT: cap((sx * BX, -BY, ZB + 0.03), (sx * BX, BY, ZB + 0.03), 0.05)
     add("caps", bm, mat_plain("cap", (0.22, 0.055, 0.03), 0.7))
     bm = bmesh.new()
     for s in (-1, 1):
-        beam(bm, (-EX, s * EY, ZE - 0.06), (EXG, s * EY, ZE - 0.06), 0.03, 0.16, Vector((0, -s, 1)))
-        if not (GE and s > 0): beam(bm, (s * EX, -EY, ZE - 0.06), (s * EX, EY, ZE - 0.06), 0.03, 0.16, Vector((-s, 0, 1)))
+        beam(bm, (xend(-1), s * EY, ZE - 0.06), (xend(1), s * EY, ZE - 0.06), 0.03, 0.16, Vector((0, -s, 1)))
+        if s in HIPS: beam(bm, (s * EX, -EY, ZE - 0.06), (s * EX, EY, ZE - 0.06), 0.03, 0.16, Vector((-s, 0, 1)))
     add("fascia", bm, M_TRIM)
 
     # ---------------------------------------------------------------- gable (ហោ): pediment, bargeboards, ornaments
     bmg = bmesh.new(); bmo = bmesh.new()
-    if GE:                                                        # the full east gable: boards from the plate to the roof
-        xg = HX + WALL_OFF + 0.012; nbd = 27
+    for t in GSIDES:                                              # full gables: boards from the plate to the roof
+        xg = t * (HX + WALL_OFF + 0.012); nbd = 27; XG_ = t * EXG
         for i in range(nbd):
             y0 = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; y1 = -HY - 0.1 + 2 * (HY + 0.1) * (i + 1) / nbd; ym = (y0 + y1) / 2
             h = zl(ym) - 0.08 - (PLATE - 0.02)
             if h > 0.02: box(bmg, (xg, ym, PLATE - 0.02 + h / 2), (0.024, (y1 - y0) - 0.004, h))
         for i in range(1, nbd):                                   # battens on the gable
             y = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; h = zl(y) - 0.08 - (PLATE - 0.02)
-            if h > 0.05: box(bmg, (xg + 0.015, y, PLATE - 0.02 + h / 2), (0.012, 0.035, h))
-        box(bmg, (xg + 0.02, 0, PLATE - 0.02), (0.05, 2 * HY + 0.3, 0.10))     # gable sill
+            if h > 0.05: box(bmg, (xg + t * 0.015, y, PLATE - 0.02 + h / 2), (0.012, 0.035, h))
+        box(bmg, (xg + t * 0.02, 0, PLATE - 0.02), (0.05, 2 * HY + 0.3, 0.10))     # gable sill
         for sy in (-1, 1):                                        # bargeboards with curled tips, apex spike
-            beam(bmo, (EXG, sy * (EY + 0.05), ZE + 0.02), (EXG, 0, RIDGE + 0.10), 0.05, 0.24, Vector((0, 0, 1)))
-            cx, cy, cz = EXG, sy * (EY + 0.08), ZE + 0.08
+            beam(bmo, (XG_, sy * (EY + 0.05), ZE + 0.02), (XG_, 0, RIDGE + 0.10), 0.05, 0.24, Vector((0, 0, 1)))
+            cx, cy, cz = XG_, sy * (EY + 0.08), ZE + 0.08
             for k_ in range(9):
                 a = math.pi * k_ / 9; a2 = math.pi * (k_ + 1) / 9
                 beam(bmo, (cx, cy + sy * 0.10 * math.sin(a), cz + 0.10 * (1 - math.cos(a))),
                      (cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))), 0.05, 0.05)
-        beam(bmo, (EXG, 0, RIDGE + 0.05), (EXG, 0, RIDGE + 0.60), 0.05, 0.05)
-        box(bmo, (EXG, 0, RIDGE + 0.20), (0.06, 0.16, 0.16))
-    for s in ((-1,) if GE else (-1, 1)):
+        beam(bmo, (XG_, 0, RIDGE + 0.05), (XG_, 0, RIDGE + 0.60), 0.05, 0.05)
+        box(bmo, (XG_, 0, RIDGE + 0.20), (0.06, 0.16, 0.16))
+    for s in HIPS:
         xg = s * BX
         if PIT:                                                   # finials on the ridge ends (Norton p10 photo)
             z = RIDGE + 0.06
@@ -586,7 +600,7 @@ if not KG:
             q0 = p + d * 0.12 * math.sin(a0_) + Vector((0, 0, 0.12 * (1 - math.cos(a0_))))
             q1 = p + d * 0.12 * math.sin(a1_) + Vector((0, 0, 0.12 * (1 - math.cos(a1_))))
             beam(bm, q0, q1, 0.045, 0.045)
-    for sx in ((-1,) if GE else (-1, 1)):                        # (the plain east gable has curled bargeboard tips)
+    for sx in HIPS:                                               # (plain gables have curled bargeboard tips)
         for sy in (-1, 1):
             hook((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06), (sx, sy, 0))
             if not PIT: hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
