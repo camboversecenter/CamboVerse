@@ -85,6 +85,20 @@ HOUSES = {
                       ("W", 0.0, "B"), ("E", 0.0, "B")],
                 STAIRS=[("S", 0.0, 1.0, 1.9)], AWN=None, PIT=True,
                 SPIRE=False, FAN=False, VIEW=dict(cz=3.4, ortho=14.5, k=0.95)),
+    # ផ្ទះកឹង: NOT from a measured survey. The form follows the Norton report's photos and text (p9-10): a roof in two
+    # tiers, a low hipped skirt all round (like a ផ្ទះប៉ិត) and above it, past a short boarded band, a steep gable
+    # roof whose eaves lap over the skirt; plain gable faces with a sunburst of battens; tall louvred windows. Sizes
+    # are estimates from the measured houses; the pitches (about 22° and 45°) are read off the photo.
+    "keng": dict(GX=[-4.8, -2.4, 0.0, 2.4, 4.8], GY=[-2.7, 0.0, 2.7], FLOOR=2.30, WALL=2.60,
+                 RIDGE=2.30 + 2.60 - 0.15 + 0.40 * 3.60, OX=0.90, OY=0.90, PITCH=0.40, BX=1.0, BY=0.0,
+                 PLAT=None, BW=0.20, PED=dict(s=0.30, h=0.30, base=0.50),
+                 BIGW=(0.80, 1.40), BIGS=0.55, SMALLW=(0.55, 0.60), SMALLS=1.00, DOOR=(1.00, 2.05),
+                 OPEN=[("S", -3.6, "D"), ("S", -1.2, "B"), ("S", 1.2, "B"), ("S", 3.6, "B"),
+                       ("N", -3.6, "B"), ("N", -1.2, "B"), ("N", 1.2, "B"), ("N", 3.6, "B"),
+                       ("W", 1.35, "B"), ("W", -1.35, "B"), ("E", 1.35, "B"), ("E", -1.35, "B")],
+                 STAIRS=[("S", -3.6, 1.0, 2.0)], AWN=None,
+                 KENG=dict(kx=4.1, ky=2.0, p1=0.40, p2=1.0, band=0.35, ou=0.40, og=0.35),
+                 SPIRE=False, FAN=False, VIEW=dict(cz=3.9, ortho=15.0, k=1.0)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]
@@ -441,148 +455,239 @@ for P, uv in STAIR_AWN:
     roof_quad("awning", P, uv, M_TILE, 0.02)
 
 # ---------------------------------------------------------------- roof (roof plan p100, elevations p103-106)
-def zl(y): return RIDGE - PITCH * abs(y)                      # long-side planes
-SE = (ZB - ZE) / (EX - BX)                                    # end hip slope
-def ze(x): return ZE + SE * (EX - abs(x))
-PIT = H.get("PIT", False)                                     # ផ្ទះប៉ិត: a plain hip roof, no gable at all
-GO = 0.0 if PIT else 0.18                                     # upper roof overhangs the gable face
-slopeL = math.hypot(1, PITCH); slopeE = math.hypot(1, SE)
-GE = H.get("GABLE_E")                                         # ផ្ទះរោងដោល: a plain full gable at the east end
-EXG = HX + GE["over"] if GE else EX                           # east verge of the long planes
-for s in (-1, 1):                                             # long sides (continuous to the ridge)
-    P = [(-EX, s * EY, ZE), (EX, s * EY, ZE), (BX, s * BY, ZB), (BX + GO, s * BY * (1 - 0) , ZB),
-         (BX + GO, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB), (-BX, s * BY, ZB)]
-    if GE: P = [(-EX, s * EY, ZE), (EXG, s * EY, ZE), (EXG, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB),
-                (-BX, s * BY, ZB)]
-    P = [Vector(p) for p in P]
-    uvs = [(p.x, (EY - abs(p.y)) * slopeL) for p in P]
-    if s < 0: P = P[::-1]; uvs = uvs[::-1]
-    roof_quad("roof_%s" % ("N" if s > 0 else "S"), P, uvs, M_TILE)
-for s in ((-1,) if GE else (-1, 1)):                         # hipped ends
-    P = [Vector((s * EX, -EY, ZE)), Vector((s * EX, EY, ZE)), Vector((s * BX, BY, ZB)), Vector((s * BX, -BY, ZB))]
-    uvs = [(p.y, (EX - abs(p.x)) * slopeE) for p in P]
-    if s < 0: P = P[::-1]; uvs = uvs[::-1]
-    roof_quad("roof_%s" % ("E" if s > 0 else "W"), P, uvs, M_TILE)
+KG = H.get("KENG")                                            # ផ្ទះកឹង: its two-tier roof is built below instead
+if not KG:
+    def zl(y): return RIDGE - PITCH * abs(y)                      # long-side planes
+    SE = (ZB - ZE) / (EX - BX)                                    # end hip slope
+    def ze(x): return ZE + SE * (EX - abs(x))
+    PIT = H.get("PIT", False)                                     # ផ្ទះប៉ិត: a plain hip roof, no gable at all
+    GO = 0.0 if PIT else 0.18                                     # upper roof overhangs the gable face
+    slopeL = math.hypot(1, PITCH); slopeE = math.hypot(1, SE)
+    GE = H.get("GABLE_E")                                         # ផ្ទះរោងដោល: a plain full gable at the east end
+    EXG = HX + GE["over"] if GE else EX                           # east verge of the long planes
+    for s in (-1, 1):                                             # long sides (continuous to the ridge)
+        P = [(-EX, s * EY, ZE), (EX, s * EY, ZE), (BX, s * BY, ZB), (BX + GO, s * BY * (1 - 0) , ZB),
+             (BX + GO, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB), (-BX, s * BY, ZB)]
+        if GE: P = [(-EX, s * EY, ZE), (EXG, s * EY, ZE), (EXG, 0, RIDGE), (-BX - GO, 0, RIDGE), (-BX - GO, s * BY, ZB),
+                    (-BX, s * BY, ZB)]
+        P = [Vector(p) for p in P]
+        uvs = [(p.x, (EY - abs(p.y)) * slopeL) for p in P]
+        if s < 0: P = P[::-1]; uvs = uvs[::-1]
+        roof_quad("roof_%s" % ("N" if s > 0 else "S"), P, uvs, M_TILE)
+    for s in ((-1,) if GE else (-1, 1)):                         # hipped ends
+        P = [Vector((s * EX, -EY, ZE)), Vector((s * EX, EY, ZE)), Vector((s * BX, BY, ZB)), Vector((s * BX, -BY, ZB))]
+        uvs = [(p.y, (EX - abs(p.x)) * slopeE) for p in P]
+        if s < 0: P = P[::-1]; uvs = uvs[::-1]
+        roof_quad("roof_%s" % ("E" if s > 0 else "W"), P, uvs, M_TILE)
 
-# ridge and hip caps (half-round tiles), fascia boards along the eaves
-bm = bmesh.new()
-def cap(p0, p1, r=0.07):
-    p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
-    q = d.to_track_quat("Z", "Y")
-    rr = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=r, radius2=r, depth=d.length)
-    bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=q.to_matrix(), verts=rr["verts"])
-    bmesh.ops.translate(bm, vec=(p0 + p1) / 2, verts=rr["verts"])
-cap((-BX - GO, 0, RIDGE + 0.03), (EXG if GE else BX + GO, 0, RIDGE + 0.03), 0.09)
-for sx in ((-1,) if GE else (-1, 1)):
-    for sy in (-1, 1):
-        cap((sx * EX, sy * EY, ZE + 0.03), (sx * BX, sy * BY, ZB + 0.03))
-    if not PIT: cap((sx * BX, -BY, ZB + 0.03), (sx * BX, BY, ZB + 0.03), 0.05)
-add("caps", bm, mat_plain("cap", (0.22, 0.055, 0.03), 0.7))
-bm = bmesh.new()
-for s in (-1, 1):
-    beam(bm, (-EX, s * EY, ZE - 0.06), (EXG, s * EY, ZE - 0.06), 0.03, 0.16, Vector((0, -s, 1)))
-    if not (GE and s > 0): beam(bm, (s * EX, -EY, ZE - 0.06), (s * EX, EY, ZE - 0.06), 0.03, 0.16, Vector((-s, 0, 1)))
-add("fascia", bm, M_TRIM)
+    # ridge and hip caps (half-round tiles), fascia boards along the eaves
+    bm = bmesh.new()
+    def cap(p0, p1, r=0.07):
+        p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
+        q = d.to_track_quat("Z", "Y")
+        rr = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=r, radius2=r, depth=d.length)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=q.to_matrix(), verts=rr["verts"])
+        bmesh.ops.translate(bm, vec=(p0 + p1) / 2, verts=rr["verts"])
+    cap((-BX - GO, 0, RIDGE + 0.03), (EXG if GE else BX + GO, 0, RIDGE + 0.03), 0.09)
+    for sx in ((-1,) if GE else (-1, 1)):
+        for sy in (-1, 1):
+            cap((sx * EX, sy * EY, ZE + 0.03), (sx * BX, sy * BY, ZB + 0.03))
+        if not PIT: cap((sx * BX, -BY, ZB + 0.03), (sx * BX, BY, ZB + 0.03), 0.05)
+    add("caps", bm, mat_plain("cap", (0.22, 0.055, 0.03), 0.7))
+    bm = bmesh.new()
+    for s in (-1, 1):
+        beam(bm, (-EX, s * EY, ZE - 0.06), (EXG, s * EY, ZE - 0.06), 0.03, 0.16, Vector((0, -s, 1)))
+        if not (GE and s > 0): beam(bm, (s * EX, -EY, ZE - 0.06), (s * EX, EY, ZE - 0.06), 0.03, 0.16, Vector((-s, 0, 1)))
+    add("fascia", bm, M_TRIM)
 
-# ---------------------------------------------------------------- gable (ហោ): pediment, bargeboards, ornaments
-bmg = bmesh.new(); bmo = bmesh.new()
-if GE:                                                        # the full east gable: boards from the plate to the roof
-    xg = HX + WALL_OFF + 0.012; nbd = 27
-    for i in range(nbd):
-        y0 = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; y1 = -HY - 0.1 + 2 * (HY + 0.1) * (i + 1) / nbd; ym = (y0 + y1) / 2
-        h = zl(ym) - 0.08 - (PLATE - 0.02)
-        if h > 0.02: box(bmg, (xg, ym, PLATE - 0.02 + h / 2), (0.024, (y1 - y0) - 0.004, h))
-    for i in range(1, nbd):                                   # battens on the gable
-        y = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; h = zl(y) - 0.08 - (PLATE - 0.02)
-        if h > 0.05: box(bmg, (xg + 0.015, y, PLATE - 0.02 + h / 2), (0.012, 0.035, h))
-    box(bmg, (xg + 0.02, 0, PLATE - 0.02), (0.05, 2 * HY + 0.3, 0.10))     # gable sill
-    for sy in (-1, 1):                                        # bargeboards with curled tips, apex spike
-        beam(bmo, (EXG, sy * (EY + 0.05), ZE + 0.02), (EXG, 0, RIDGE + 0.10), 0.05, 0.24, Vector((0, 0, 1)))
-        cx, cy, cz = EXG, sy * (EY + 0.08), ZE + 0.08
-        for k_ in range(9):
-            a = math.pi * k_ / 9; a2 = math.pi * (k_ + 1) / 9
-            beam(bmo, (cx, cy + sy * 0.10 * math.sin(a), cz + 0.10 * (1 - math.cos(a))),
-                 (cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))), 0.05, 0.05)
-    beam(bmo, (EXG, 0, RIDGE + 0.05), (EXG, 0, RIDGE + 0.60), 0.05, 0.05)
-    box(bmo, (EXG, 0, RIDGE + 0.20), (0.06, 0.16, 0.16))
-for s in ((-1,) if GE else (-1, 1)):
-    xg = s * BX
-    if PIT:                                                   # finials on the ridge ends (Norton p10 photo)
-        z = RIDGE + 0.06
-        for r, h in ((0.10, 0.08), (0.07, 0.10), (0.09, 0.08), (0.05, 0.10), (0.065, 0.07), (0.035, 0.08)):
-            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
-            bmesh.ops.translate(bmo, vec=(xg, 0, z + h / 2), verts=cc["verts"]); z += h
-        cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.025, radius2=0.002, depth=RIDGE + 0.85 - z)
-        bmesh.ops.translate(bmo, vec=(xg, 0, (z + RIDGE + 0.85) / 2), verts=cc["verts"])
-        continue
-    # pediment: radiating boards (p107) as a solid triangle with fine vertical boards
-    nbd = 13
-    for i in range(nbd):
-        y0 = -BY + 2 * BY * i / nbd; y1 = -BY + 2 * BY * (i + 1) / nbd; ym = (y0 + y1) / 2
-        h = zl(ym) - ZB - 0.02
-        if h > 0.02: box(bmg, (xg + s * 0.02, ym, ZB + h / 2), (0.03, (y1 - y0) - 0.006, h))
-    # bargeboards along the gable edges, with curled tips at the bottom and a spike at the apex
-    for sy in (-1, 1):
-        beam(bmo, (xg + s * GO, sy * (BY + 0.10), zl(BY + 0.10) + 0.10), (xg + s * GO, 0, RIDGE + 0.10), 0.05, 0.22,
-             Vector((0, 0, 1)))
-        # curled tip (ក្បាលនាគ, simplified): a rising hook
-        cx, cy, cz = xg + s * GO, sy * (BY + 0.14), zl(BY + 0.10) + 0.18
-        for k_ in range(10):
-            a = math.pi * k_ / 9
-            p0 = Vector((cx, cy + sy * 0.10 * math.sin(a), cz + 0.10 * (1 - math.cos(a))))
-            a2 = math.pi * (k_ + 1) / 9
-            p1 = Vector((cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))))
-            if k_ < 9: beam(bmo, p0, p1, 0.05, 0.05)
-    if H["SPIRE"]:                                            # កំពូលមេប្រែ, 1 m (detail p134): tiered bulbs on a rod
-        px_ = xg + s * GO; z = RIDGE + 0.08
-        for r, h in ((0.09, 0.06), (0.13, 0.10), (0.10, 0.06), (0.075, 0.12), (0.11, 0.10), (0.06, 0.06), (0.08, 0.09),
-                     (0.045, 0.05), (0.035, 0.08)):
-            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
-            bmesh.ops.translate(bmo, vec=(px_, 0, z + h / 2), verts=cc["verts"]); z += h
-        cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.02, radius2=0.002, depth=RIDGE + 1.0 - z)
-        bmesh.ops.translate(bmo, vec=(px_, 0, (z + RIDGE + 1.0) / 2), verts=cc["verts"])
-    else:
-        beam(bmo, (xg + s * GO, 0, RIDGE + 0.05), (xg + s * GO, 0, RIDGE + 0.55), 0.05, 0.05)   # apex spike
-        box(bmo, (xg + s * GO, 0, RIDGE + 0.18), (0.06, 0.16, 0.16))
-    # carved panel at the base of the pediment (relief, drawn: a flame motif of curls round a lotus bud)
-    zc = ZB + 0.22
-    box(bmo, (xg + s * 0.05, 0, ZB + 0.04), (0.04, 2 * BY - 0.2, 0.06))
-    for sy in (-1, 1):
-        for j in range(4):
-            r = 0.11 - 0.015 * j; cy = sy * (0.18 + 0.20 * j); cz = zc - 0.02 * j
+    # ---------------------------------------------------------------- gable (ហោ): pediment, bargeboards, ornaments
+    bmg = bmesh.new(); bmo = bmesh.new()
+    if GE:                                                        # the full east gable: boards from the plate to the roof
+        xg = HX + WALL_OFF + 0.012; nbd = 27
+        for i in range(nbd):
+            y0 = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; y1 = -HY - 0.1 + 2 * (HY + 0.1) * (i + 1) / nbd; ym = (y0 + y1) / 2
+            h = zl(ym) - 0.08 - (PLATE - 0.02)
+            if h > 0.02: box(bmg, (xg, ym, PLATE - 0.02 + h / 2), (0.024, (y1 - y0) - 0.004, h))
+        for i in range(1, nbd):                                   # battens on the gable
+            y = -HY - 0.1 + 2 * (HY + 0.1) * i / nbd; h = zl(y) - 0.08 - (PLATE - 0.02)
+            if h > 0.05: box(bmg, (xg + 0.015, y, PLATE - 0.02 + h / 2), (0.012, 0.035, h))
+        box(bmg, (xg + 0.02, 0, PLATE - 0.02), (0.05, 2 * HY + 0.3, 0.10))     # gable sill
+        for sy in (-1, 1):                                        # bargeboards with curled tips, apex spike
+            beam(bmo, (EXG, sy * (EY + 0.05), ZE + 0.02), (EXG, 0, RIDGE + 0.10), 0.05, 0.24, Vector((0, 0, 1)))
+            cx, cy, cz = EXG, sy * (EY + 0.08), ZE + 0.08
+            for k_ in range(9):
+                a = math.pi * k_ / 9; a2 = math.pi * (k_ + 1) / 9
+                beam(bmo, (cx, cy + sy * 0.10 * math.sin(a), cz + 0.10 * (1 - math.cos(a))),
+                     (cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))), 0.05, 0.05)
+        beam(bmo, (EXG, 0, RIDGE + 0.05), (EXG, 0, RIDGE + 0.60), 0.05, 0.05)
+        box(bmo, (EXG, 0, RIDGE + 0.20), (0.06, 0.16, 0.16))
+    for s in ((-1,) if GE else (-1, 1)):
+        xg = s * BX
+        if PIT:                                                   # finials on the ridge ends (Norton p10 photo)
+            z = RIDGE + 0.06
+            for r, h in ((0.10, 0.08), (0.07, 0.10), (0.09, 0.08), (0.05, 0.10), (0.065, 0.07), (0.035, 0.08)):
+                cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
+                bmesh.ops.translate(bmo, vec=(xg, 0, z + h / 2), verts=cc["verts"]); z += h
+            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.025, radius2=0.002, depth=RIDGE + 0.85 - z)
+            bmesh.ops.translate(bmo, vec=(xg, 0, (z + RIDGE + 0.85) / 2), verts=cc["verts"])
+            continue
+        # pediment: radiating boards (p107) as a solid triangle with fine vertical boards
+        nbd = 13
+        for i in range(nbd):
+            y0 = -BY + 2 * BY * i / nbd; y1 = -BY + 2 * BY * (i + 1) / nbd; ym = (y0 + y1) / 2
+            h = zl(ym) - ZB - 0.02
+            if h > 0.02: box(bmg, (xg + s * 0.02, ym, ZB + h / 2), (0.03, (y1 - y0) - 0.006, h))
+        # bargeboards along the gable edges, with curled tips at the bottom and a spike at the apex
+        for sy in (-1, 1):
+            beam(bmo, (xg + s * GO, sy * (BY + 0.10), zl(BY + 0.10) + 0.10), (xg + s * GO, 0, RIDGE + 0.10), 0.05, 0.22,
+                 Vector((0, 0, 1)))
+            # curled tip (ក្បាលនាគ, simplified): a rising hook
+            cx, cy, cz = xg + s * GO, sy * (BY + 0.14), zl(BY + 0.10) + 0.18
             for k_ in range(10):
-                a0_ = 2 * math.pi * k_ / 10 * 0.8; a1_ = 2 * math.pi * (k_ + 1) / 10 * 0.8
-                p0 = Vector((xg + s * 0.06, cy + sy * r * math.cos(a0_), cz + r * math.sin(a0_) * 0.8))
-                p1 = Vector((xg + s * 0.06, cy + sy * r * math.cos(a1_), cz + r * math.sin(a1_) * 0.8))
-                beam(bmo, p0, p1, 0.035, 0.03)
-    for k_ in range(8):                                       # lotus bud in the centre
-        a = math.pi * k_ / 7
-        box(bmo, (xg + s * 0.07, 0.10 * math.cos(a), zc + 0.12 * math.sin(a)), (0.04, 0.05, 0.05))
-    box(bmo, (xg + s * 0.07, 0, zc + 0.16), (0.04, 0.06, 0.22))
-add("pediments", bmg, M_BOARD); add("gable_orn", bmo, M_ORN)
+                a = math.pi * k_ / 9
+                p0 = Vector((cx, cy + sy * 0.10 * math.sin(a), cz + 0.10 * (1 - math.cos(a))))
+                a2 = math.pi * (k_ + 1) / 9
+                p1 = Vector((cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))))
+                if k_ < 9: beam(bmo, p0, p1, 0.05, 0.05)
+        if H["SPIRE"]:                                            # កំពូលមេប្រែ, 1 m (detail p134): tiered bulbs on a rod
+            px_ = xg + s * GO; z = RIDGE + 0.08
+            for r, h in ((0.09, 0.06), (0.13, 0.10), (0.10, 0.06), (0.075, 0.12), (0.11, 0.10), (0.06, 0.06), (0.08, 0.09),
+                         (0.045, 0.05), (0.035, 0.08)):
+                cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
+                bmesh.ops.translate(bmo, vec=(px_, 0, z + h / 2), verts=cc["verts"]); z += h
+            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.02, radius2=0.002, depth=RIDGE + 1.0 - z)
+            bmesh.ops.translate(bmo, vec=(px_, 0, (z + RIDGE + 1.0) / 2), verts=cc["verts"])
+        else:
+            beam(bmo, (xg + s * GO, 0, RIDGE + 0.05), (xg + s * GO, 0, RIDGE + 0.55), 0.05, 0.05)   # apex spike
+            box(bmo, (xg + s * GO, 0, RIDGE + 0.18), (0.06, 0.16, 0.16))
+        # carved panel at the base of the pediment (relief, drawn: a flame motif of curls round a lotus bud)
+        zc = ZB + 0.22
+        box(bmo, (xg + s * 0.05, 0, ZB + 0.04), (0.04, 2 * BY - 0.2, 0.06))
+        for sy in (-1, 1):
+            for j in range(4):
+                r = 0.11 - 0.015 * j; cy = sy * (0.18 + 0.20 * j); cz = zc - 0.02 * j
+                for k_ in range(10):
+                    a0_ = 2 * math.pi * k_ / 10 * 0.8; a1_ = 2 * math.pi * (k_ + 1) / 10 * 0.8
+                    p0 = Vector((xg + s * 0.06, cy + sy * r * math.cos(a0_), cz + r * math.sin(a0_) * 0.8))
+                    p1 = Vector((xg + s * 0.06, cy + sy * r * math.cos(a1_), cz + r * math.sin(a1_) * 0.8))
+                    beam(bmo, p0, p1, 0.035, 0.03)
+        for k_ in range(8):                                       # lotus bud in the centre
+            a = math.pi * k_ / 7
+            box(bmo, (xg + s * 0.07, 0.10 * math.cos(a), zc + 0.12 * math.sin(a)), (0.04, 0.05, 0.05))
+        box(bmo, (xg + s * 0.07, 0, zc + 0.16), (0.04, 0.06, 0.22))
+    add("pediments", bmg, M_BOARD); add("gable_orn", bmo, M_ORN)
 
-# eave-corner hooks (p103-106: curled finials at the four eave corners and the gable-base corners)
-bm = bmesh.new()
-def hook(p, d):
-    p = Vector(p); d = Vector(d).normalized()
-    for k_ in range(9):
-        a0_ = math.pi * 1.2 * k_ / 9; a1_ = math.pi * 1.2 * (k_ + 1) / 9
-        q0 = p + d * 0.12 * math.sin(a0_) + Vector((0, 0, 0.12 * (1 - math.cos(a0_))))
-        q1 = p + d * 0.12 * math.sin(a1_) + Vector((0, 0, 0.12 * (1 - math.cos(a1_))))
-        beam(bm, q0, q1, 0.045, 0.045)
-for sx in ((-1,) if GE else (-1, 1)):                        # (the plain east gable has curled bargeboard tips)
-    for sy in (-1, 1):
-        hook((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06), (sx, sy, 0))
-        if not PIT: hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
-# ridge centrepiece (group 3, p105/p106: a fan-shaped ornament at mid-ridge)
-for k_ in (range(9) if H["FAN"] else []):
-    a = math.pi * k_ / 8
-    beam(bm, (0, 0, RIDGE + 0.12), (0.30 * math.cos(a), 0, RIDGE + 0.12 + 0.26 * math.sin(a)), 0.03, 0.03)
-for k_ in (range(16) if H["FAN"] else []):
-    a0_ = math.pi * k_ / 16; a1_ = math.pi * (k_ + 1) / 16
-    beam(bm, (0.30 * math.cos(a0_), 0, RIDGE + 0.12 + 0.26 * math.sin(a0_)),
-         (0.30 * math.cos(a1_), 0, RIDGE + 0.12 + 0.26 * math.sin(a1_)), 0.04, 0.04)
-add("finials", bm, M_ORN)
+    # eave-corner hooks (p103-106: curled finials at the four eave corners and the gable-base corners)
+    bm = bmesh.new()
+    def hook(p, d):
+        p = Vector(p); d = Vector(d).normalized()
+        for k_ in range(9):
+            a0_ = math.pi * 1.2 * k_ / 9; a1_ = math.pi * 1.2 * (k_ + 1) / 9
+            q0 = p + d * 0.12 * math.sin(a0_) + Vector((0, 0, 0.12 * (1 - math.cos(a0_))))
+            q1 = p + d * 0.12 * math.sin(a1_) + Vector((0, 0, 0.12 * (1 - math.cos(a1_))))
+            beam(bm, q0, q1, 0.045, 0.045)
+    for sx in ((-1,) if GE else (-1, 1)):                        # (the plain east gable has curled bargeboard tips)
+        for sy in (-1, 1):
+            hook((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06), (sx, sy, 0))
+            if not PIT: hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
+    # ridge centrepiece (group 3, p105/p106: a fan-shaped ornament at mid-ridge)
+    for k_ in (range(9) if H["FAN"] else []):
+        a = math.pi * k_ / 8
+        beam(bm, (0, 0, RIDGE + 0.12), (0.30 * math.cos(a), 0, RIDGE + 0.12 + 0.26 * math.sin(a)), 0.03, 0.03)
+    for k_ in (range(16) if H["FAN"] else []):
+        a0_ = math.pi * k_ / 16; a1_ = math.pi * (k_ + 1) / 16
+        beam(bm, (0.30 * math.cos(a0_), 0, RIDGE + 0.12 + 0.26 * math.sin(a0_)),
+             (0.30 * math.cos(a1_), 0, RIDGE + 0.12 + 0.26 * math.sin(a1_)), 0.04, 0.04)
+    add("finials", bm, M_ORN)
+
+# ---------------------------------------------------------------- ផ្ទះកឹង: two-tier roof (Norton report p9-10 photos)
+# a low hipped skirt all round (like a ផ្ទះប៉ិត) up to an inner block; a short boarded band; on it a steep gable
+# roof whose eaves lap over the skirt; plain gable faces with a sunburst of battens.
+if KG:
+    KX_, KY_ = KG["kx"], KG["ky"]; P1, P2 = KG["p1"], KG["p2"]
+    ZK = ZE + P1 * (EY - KY_)                                 # where the skirt meets the band
+    ZU = ZK + KG["band"]                                      # top of the band = upper roof springing at y = KY_
+    RU = ZU + P2 * KY_                                        # upper ridge
+    YU = KY_ + KG["ou"]; XU = KX_ + KG["og"]                  # upper eave / gable verge
+    def zu(y): return RU - P2 * abs(y)
+    sl1 = math.hypot(1, P1); sl2 = math.hypot(1, P2)
+    for s in (-1, 1):                                         # skirt: long sides
+        P = [Vector(p) for p in ((-EX, s * EY, ZE), (EX, s * EY, ZE), (KX_, s * KY_, ZK), (-KX_, s * KY_, ZK))]
+        uvs = [(p.x, (EY - abs(p.y)) * sl1) for p in P]
+        if s < 0: P = P[::-1]; uvs = uvs[::-1]
+        roof_quad("skirt_%s" % ("N" if s > 0 else "S"), P, uvs, M_TILE)
+    for s in (-1, 1):                                         # skirt: ends
+        P = [Vector(p) for p in ((s * EX, -EY, ZE), (s * EX, EY, ZE), (s * KX_, KY_, ZK), (s * KX_, -KY_, ZK))]
+        uvs = [(p.y, (EX - abs(p.x)) * sl1) for p in P]
+        if s < 0: P = P[::-1]; uvs = uvs[::-1]
+        roof_quad("skirt_%s" % ("E" if s > 0 else "W"), P, uvs, M_TILE)
+    for s in (-1, 1):                                         # upper gable roof
+        P = [Vector(p) for p in ((-XU, s * YU, zu(YU)), (XU, s * YU, zu(YU)), (XU, 0, RU), (-XU, 0, RU))]
+        uvs = [(p.x, (YU - abs(p.y)) * sl2) for p in P]
+        if s < 0: P = P[::-1]; uvs = uvs[::-1]
+        roof_quad("upper_%s" % ("N" if s > 0 else "S"), P, uvs, M_TILE)
+    bmg = bmesh.new(); bmo = bmesh.new()
+    for sx in (-1, 1):                                        # band boards (ends) and gable faces
+        nb_ = 24
+        for i in range(nb_):
+            y0 = -KY_ + 2 * KY_ * i / nb_; y1 = -KY_ + 2 * KY_ * (i + 1) / nb_; ym = (y0 + y1) / 2
+            h = zu(ym) - 0.06 - (ZK - 0.05)
+            box(bmg, (sx * KX_, ym, ZK - 0.05 + h / 2), (0.025, (y1 - y0) - 0.004, h))
+        cz = ZU + 0.25                                        # sunburst of battens from a hub near the gable base
+        for k_ in range(9):
+            a = math.pi * (k_ + 0.5) / 9; r = 0.25
+            p0 = Vector((sx * (KX_ + 0.02), r * math.cos(a), cz + r * math.sin(a)))
+            yt = math.cos(a); zt = math.sin(a)               # run the ray until it meets the roof line
+            L_ = 0.3
+            while True:
+                q = Vector((sx * (KX_ + 0.02), (r + L_) * yt, cz + (r + L_) * zt))
+                if q.z > zu(q.y) - 0.12 or abs(q.y) > KY_ - 0.05: break
+                L_ += 0.05
+            beam(bmo, p0, q, 0.03, 0.025)
+        for k_ in range(12):                                  # the hub: a half disc
+            a0_ = math.pi * k_ / 12; a1_ = math.pi * (k_ + 1) / 12
+            beam(bmo, (sx * (KX_ + 0.03), 0.22 * math.cos(a0_), cz + 0.22 * math.sin(a0_)),
+                 (sx * (KX_ + 0.03), 0.22 * math.cos(a1_), cz + 0.22 * math.sin(a1_)), 0.04, 0.04)
+        box(bmo, (sx * (KX_ + 0.03), 0, cz), (0.04, 0.5, 0.05))
+        for sy in (-1, 1):                                    # bargeboards with curled tips, apex spike
+            beam(bmo, (sx * XU, sy * (YU + 0.05), zu(YU) + 0.06), (sx * XU, 0, RU + 0.10), 0.05, 0.22, Vector((0, 0, 1)))
+            cx, cy, cz2 = sx * XU, sy * (YU + 0.09), zu(YU) + 0.12
+            for k_ in range(9):
+                a = math.pi * k_ / 9; a2 = math.pi * (k_ + 1) / 9
+                beam(bmo, (cx, cy + sy * 0.10 * math.sin(a), cz2 + 0.10 * (1 - math.cos(a))),
+                     (cx, cy + sy * 0.10 * math.sin(a2), cz2 + 0.10 * (1 - math.cos(a2))), 0.05, 0.05)
+        beam(bmo, (sx * XU, 0, RU + 0.05), (sx * XU, 0, RU + 0.50), 0.05, 0.05)
+    for sy in (-1, 1):                                        # band boards (long sides)
+        nb_ = int(2 * KX_ / 0.2)
+        for i in range(nb_):
+            x0 = -KX_ + 2 * KX_ * i / nb_; x1 = -KX_ + 2 * KX_ * (i + 1) / nb_
+            h = zu(KY_) - 0.04 - (ZK - 0.05)
+            box(bmg, ((x0 + x1) / 2, sy * KY_, ZK - 0.05 + h / 2), ((x1 - x0) - 0.004, 0.025, h))
+    add("upper_walls", bmg, M_BOARD); add("gable_orn", bmo, M_ORN)
+    bm = bmesh.new()
+    def cap(p0, p1, r=0.07):
+        p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
+        q = d.to_track_quat("Z", "Y")
+        rr = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=r, radius2=r, depth=d.length)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=q.to_matrix(), verts=rr["verts"])
+        bmesh.ops.translate(bm, vec=(p0 + p1) / 2, verts=rr["verts"])
+    cap((-XU, 0, RU + 0.03), (XU, 0, RU + 0.03), 0.09)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cap((sx * EX, sy * EY, ZE + 0.03), (sx * KX_, sy * KY_, ZK + 0.03))
+    add("caps", bm, mat_plain("cap", (0.22, 0.055, 0.03), 0.7))
+    bm = bmesh.new()
+    for s in (-1, 1):
+        beam(bm, (-EX, s * EY, ZE - 0.06), (EX, s * EY, ZE - 0.06), 0.03, 0.16, Vector((0, -s, 1)))
+        beam(bm, (s * EX, -EY, ZE - 0.06), (s * EX, EY, ZE - 0.06), 0.03, 0.16, Vector((-s, 0, 1)))
+        beam(bm, (-XU, s * YU, zu(YU) - 0.05), (XU, s * YU, zu(YU) - 0.05), 0.03, 0.12, Vector((0, -s, 1)))
+    for sx in (-1, 1):                                        # eave-corner hooks on the skirt
+        for sy in (-1, 1):
+            p = Vector((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06)); d = Vector((sx, sy, 0)).normalized()
+            for k_ in range(9):
+                a0_ = math.pi * 1.2 * k_ / 9; a1_ = math.pi * 1.2 * (k_ + 1) / 9
+                beam(bm, p + d * 0.12 * math.sin(a0_) + Vector((0, 0, 0.12 * (1 - math.cos(a0_)))),
+                     p + d * 0.12 * math.sin(a1_) + Vector((0, 0, 0.12 * (1 - math.cos(a1_)))), 0.045, 0.045)
+    add("fascia", bm, M_TRIM)
 
 # ---------------------------------------------------------------- kitchen bay (house 2 only)
 K = H.get("KITCHEN")
