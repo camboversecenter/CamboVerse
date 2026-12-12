@@ -9,6 +9,7 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 | 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` |
 | 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ), lower kitchen bay at the back with its own stair | `models/koh-dach-v3.glb` |
 | 3 | ផ្ទះរោងឌឿង (Koh Dach, second house) | smaller, lower house of the same type, open entry porch with a railing, concrete pedestals | `models/koh-dach-2-v1.glb` |
+| 4 | ផ្ទះរោងដោល | steep gable roof, a hipped skirt (ដោល) with a small raised gable at the west end, a plain full gable at the east end, two front stairs. **Not measured:** shape from photos, sizes estimated | `models/rong-daol-v1.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
@@ -17,7 +18,8 @@ The Blender files are not in this repository, because the repository ignores `.b
 
 ## What the models contain
 
-All sizes come from measured surveys of real houses (1:50 drawings, see Sources). Metres; ground = 0.
+The sizes of houses 1–3 come from measured surveys of real houses (1:50 drawings, see Sources). House 4 is not in the
+table: see "House 4" below. Metres; ground = 0.
 
 | | House 1 | House 2 (Koh Dach) | House 3 (Koh Dach, second) |
 |---|---|---|---|
@@ -39,7 +41,7 @@ All sizes come from measured surveys of real houses (1:50 drawings, see Sources)
 | Gable top | spike | 1 m spire finial (detail drawing): tiered bulbs on a rod | spike |
 | Ridge ornament | fan at mid-ridge | none | none |
 
-All three houses have the same roof form:
+Houses 1–3 have the same roof form:
 - a hipped lower roof, with a raised gable (ឌឿង) rising from it to the ridge;
 - clay-tile courses, with half-round caps on the ridge and the hips;
 - curled hooks at the eave corners and the gable-base corners;
@@ -47,6 +49,22 @@ All three houses have the same roof form:
 - a lean-to roof on struts over the stair (houses 1 and 2; house 3's stair is open).
 
 The carvings and hooks are simplified shapes drawn for these models, not copied from any source.
+
+## House 4: ផ្ទះរោងដោល (estimated)
+
+No measured survey of this type was available. Its form follows a photo and two scale models in the Norton
+University report (pp 5–6):
+- a steep gable roof along the house;
+- at the west end, a lower hipped skirt (ដោល) with a small raised gable and a carved panel;
+- at the east end, a plain full gable, boarded from the wall plate to the roof, with curled bargeboard tips and an
+  apex spike;
+- two stairs straight out from the front (south) wall, each to a door.
+
+Every size is an estimate:
+- **From the measured houses:** post grid 2.40 × 4 = 9.60 by 2.70 × 2 = 5.40, floor +2.30 on concrete pedestals,
+  walls 2.40, 200 mm boards, window and door sizes.
+- **From the photo:** roof pitch about 46° (1.05), so the ridge is about +7.7.
+- **Chosen:** the stair places (straight, 2 m run), the 0.6 m gable-end overhang, the window layout.
 
 **Estimated, not measured.**
 - House 1: the roof slope (0.82) is read from the end elevation.
@@ -68,7 +86,7 @@ The carvings and hooks are simplified shapes drawn for these models, not copied 
 
 - `build/house.py` builds either house from code.
   - The measured dimensions of each house are in the `HOUSES` table at the top.
-  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach` or `HOUSE=koh-dach-2`, or with `"house"` in the worker's
+  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach`, `HOUSE=koh-dach-2` or `HOUSE=rong-daol`, or with `"house"` in the worker's
     `scene_args`.
   - It runs with Blender's Python module (`bpy` 5.3), and also as a scene on the KOMSAN Blender worker on RunPod.
     It builds the scene; the worker renders it.
@@ -95,6 +113,10 @@ HOUSE=koh-dach-2 python -I build/house.py models/koh-dach-2-v1.glb
 ```
 
 ```bash
+HOUSE=rong-daol python -I build/house.py models/rong-daol-v1.glb
+```
+
+```bash
 HOUSE=koh-dach python -I build/house.py models/koh-dach-v3.glb
 ```
 
@@ -114,6 +136,7 @@ and nothing from them is used as texture.
   - House 3: the survey of another ផ្ទះរោងឌឿង on Koh Dach, by group 2.
 
   The materials and member sizes come from the same surveys.
-- **House types.** A student report on Khmer house types (Norton University).
+- **House types.** A student report on Khmer house types (Norton University). House 4's form comes from its photo and
+  scale models of a ផ្ទះរោងដោល.
 - **Context and reference photos.** Hok Sokol, "ផ្ទះបុរាណខ្មែរ", *Khmer Renaissance*, chapter 3, yosothor.org
   (© Yosothor.org, all rights reserved).
