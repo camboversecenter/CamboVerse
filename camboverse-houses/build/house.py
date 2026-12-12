@@ -71,7 +71,20 @@ HOUSES = {
                             ("W", 1.35, "B"), ("W", -1.35, "B"), ("E", 0.0, "s")],
                       STAIRS=[("S", -3.6, 1.0, 2.0), ("S", 3.6, 1.0, 2.0)], AWN=None,
                       GABLE_E=dict(over=0.60),
-                      SPIRE=False, FAN=False, VIEW=dict(cz=4.1, ortho=16.0, k=1.0)),
+                      SPIRE=False, FAN=False, VIEW=dict(cz=4.1, ortho=16.0, k=1.1)),
+    # ផ្ទះប៉ិត: NOT from a measured survey. The form follows the Norton report's photo and text (p10-11): a roof that
+    # slopes down on all four sides, with no gable (ហោ), finials on the ends of a short ridge; one stair up the middle
+    # of the front wall to the door, a louvred window either side. Sizes are estimates from the measured houses;
+    # the low pitch (about 29°) is read off the photo; the four slopes are equal.
+    "pet": dict(GX=[-4.8, -2.4, 0.0, 2.4, 4.8], GY=[-2.7, 0.0, 2.7], FLOOR=2.10, WALL=2.40,
+                RIDGE=2.10 + 2.40 - 0.25 + 0.55 * 3.50, OX=0.80, OY=0.80, PITCH=0.55, BX=5.60 - 3.50, BY=0.0,
+                PLAT=None, BW=0.20, PED=dict(s=0.30, h=0.30, base=0.50),
+                BIGW=(0.75, 1.05), BIGS=0.70, SMALLW=(0.55, 0.60), SMALLS=1.00, DOOR=(1.00, 2.00),
+                OPEN=[("S", -2.9, "B"), ("S", 0.0, "D"), ("S", 2.9, "B"),
+                      ("N", -3.6, "B"), ("N", -1.2, "B"), ("N", 1.2, "B"), ("N", 3.6, "B"),
+                      ("W", 0.0, "B"), ("E", 0.0, "B")],
+                STAIRS=[("S", 0.0, 1.0, 1.9)], AWN=None, PIT=True,
+                SPIRE=False, FAN=False, VIEW=dict(cz=3.4, ortho=14.5, k=0.95)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]
@@ -431,7 +444,8 @@ for P, uv in STAIR_AWN:
 def zl(y): return RIDGE - PITCH * abs(y)                      # long-side planes
 SE = (ZB - ZE) / (EX - BX)                                    # end hip slope
 def ze(x): return ZE + SE * (EX - abs(x))
-GO = 0.18                                                     # upper roof overhangs the gable face
+PIT = H.get("PIT", False)                                     # ផ្ទះប៉ិត: a plain hip roof, no gable at all
+GO = 0.0 if PIT else 0.18                                     # upper roof overhangs the gable face
 slopeL = math.hypot(1, PITCH); slopeE = math.hypot(1, SE)
 GE = H.get("GABLE_E")                                         # ផ្ទះរោងដោល: a plain full gable at the east end
 EXG = HX + GE["over"] if GE else EX                           # east verge of the long planes
@@ -462,7 +476,7 @@ cap((-BX - GO, 0, RIDGE + 0.03), (EXG if GE else BX + GO, 0, RIDGE + 0.03), 0.09
 for sx in ((-1,) if GE else (-1, 1)):
     for sy in (-1, 1):
         cap((sx * EX, sy * EY, ZE + 0.03), (sx * BX, sy * BY, ZB + 0.03))
-    cap((sx * BX, -BY, ZB + 0.03), (sx * BX, BY, ZB + 0.03), 0.05)
+    if not PIT: cap((sx * BX, -BY, ZB + 0.03), (sx * BX, BY, ZB + 0.03), 0.05)
 add("caps", bm, mat_plain("cap", (0.22, 0.055, 0.03), 0.7))
 bm = bmesh.new()
 for s in (-1, 1):
@@ -493,6 +507,14 @@ if GE:                                                        # the full east ga
     box(bmo, (EXG, 0, RIDGE + 0.20), (0.06, 0.16, 0.16))
 for s in ((-1,) if GE else (-1, 1)):
     xg = s * BX
+    if PIT:                                                   # finials on the ridge ends (Norton p10 photo)
+        z = RIDGE + 0.06
+        for r, h in ((0.10, 0.08), (0.07, 0.10), (0.09, 0.08), (0.05, 0.10), (0.065, 0.07), (0.035, 0.08)):
+            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
+            bmesh.ops.translate(bmo, vec=(xg, 0, z + h / 2), verts=cc["verts"]); z += h
+        cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.025, radius2=0.002, depth=RIDGE + 0.85 - z)
+        bmesh.ops.translate(bmo, vec=(xg, 0, (z + RIDGE + 0.85) / 2), verts=cc["verts"])
+        continue
     # pediment: radiating boards (p107) as a solid triangle with fine vertical boards
     nbd = 13
     for i in range(nbd):
@@ -551,7 +573,7 @@ def hook(p, d):
 for sx in ((-1,) if GE else (-1, 1)):                        # (the plain east gable has curled bargeboard tips)
     for sy in (-1, 1):
         hook((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06), (sx, sy, 0))
-        hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
+        if not PIT: hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
 # ridge centrepiece (group 3, p105/p106: a fan-shaped ornament at mid-ridge)
 for k_ in (range(9) if H["FAN"] else []):
     a = math.pi * k_ / 8

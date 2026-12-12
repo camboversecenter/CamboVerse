@@ -10,6 +10,7 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 | 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ), lower kitchen bay at the back with its own stair | `models/koh-dach-v3.glb` |
 | 3 | ផ្ទះរោងឌឿង (Koh Dach, second house) | smaller, lower house of the same type, open entry porch with a railing, concrete pedestals | `models/koh-dach-2-v1.glb` |
 | 4 | ផ្ទះរោងដោល | steep gable roof, a hipped skirt (ដោល) with a small raised gable at the west end, a plain full gable at the east end, two front stairs. **Not measured:** shape from photos, sizes estimated | `models/rong-daol-v1.glb` |
+| 5 | ផ្ទះប៉ិត | low roof sloping on all four sides, no gable, finials on the ridge ends, one central front stair. **Not measured:** shape from a photo, sizes estimated | `models/pet-v1.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
@@ -18,8 +19,8 @@ The Blender files are not in this repository, because the repository ignores `.b
 
 ## What the models contain
 
-The sizes of houses 1–3 come from measured surveys of real houses (1:50 drawings, see Sources). House 4 is not in the
-table: see "House 4" below. Metres; ground = 0.
+The sizes of houses 1–3 come from measured surveys of real houses (1:50 drawings, see Sources). Houses 4 and 5 are not in
+the table: see their sections below. Metres; ground = 0.
 
 | | House 1 | House 2 (Koh Dach) | House 3 (Koh Dach, second) |
 |---|---|---|---|
@@ -66,6 +67,22 @@ Every size is an estimate:
 - **From the photo:** roof pitch about 46° (1.05), so the ridge is about +7.7.
 - **Chosen:** the stair places (straight, 2 m run), the 0.6 m gable-end overhang, the window layout.
 
+## House 5: ផ្ទះប៉ិត (estimated)
+
+No measured survey of this type was available. Its form follows a photo and the description in the Norton
+University report (pp 10–11):
+- a roof that slopes down on all four sides, with no gable (ហោ);
+- finials on both ends of a short ridge, curled hooks at the eave corners;
+- one stair straight up the middle of the front wall to the door, a louvred window on each side.
+
+Every size is an estimate:
+- **From the measured houses:** post grid 9.60 × 5.40, concrete pedestals, walls 2.40, 200 mm boards, window and
+  door sizes.
+- **From the photo:** floor +2.10 (judged against the stair); a low pitch of about 29° (0.55), the same on all four
+  sides, so the ridge is about +6.2.
+- **Chosen:** the 0.8 m overhang, the windows on the back and the ends, the finial shape.
+- The photo's small tin awning over the door looks like a later addition and is not modelled.
+
 **Estimated, not measured.**
 - House 1: the roof slope (0.82) is read from the end elevation.
 - House 2: the side overhang is measured off the roof plan.
@@ -86,7 +103,7 @@ Every size is an estimate:
 
 - `build/house.py` builds either house from code.
   - The measured dimensions of each house are in the `HOUSES` table at the top.
-  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach`, `HOUSE=koh-dach-2` or `HOUSE=rong-daol`, or with `"house"` in the worker's
+  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach`, `HOUSE=koh-dach-2`, `HOUSE=rong-daol` or `HOUSE=pet`, or with `"house"` in the worker's
     `scene_args`.
   - It runs with Blender's Python module (`bpy` 5.3), and also as a scene on the KOMSAN Blender worker on RunPod.
     It builds the scene; the worker renders it.
@@ -117,6 +134,10 @@ HOUSE=rong-daol python -I build/house.py models/rong-daol-v1.glb
 ```
 
 ```bash
+HOUSE=pet python -I build/house.py models/pet-v1.glb
+```
+
+```bash
 HOUSE=koh-dach python -I build/house.py models/koh-dach-v3.glb
 ```
 
@@ -137,6 +158,6 @@ and nothing from them is used as texture.
 
   The materials and member sizes come from the same surveys.
 - **House types.** A student report on Khmer house types (Norton University). House 4's form comes from its photo and
-  scale models of a ផ្ទះរោងដោល.
+  scale models of a ផ្ទះរោងដោល, house 5's from its photo and description of a ផ្ទះប៉ិត.
 - **Context and reference photos.** Hok Sokol, "ផ្ទះបុរាណខ្មែរ", *Khmer Renaissance*, chapter 3, yosothor.org
   (© Yosothor.org, all rights reserved).
