@@ -32,7 +32,13 @@ HOUSES = {
                            ("S", -3.7, "B"), ("S", -1.3, "B"), ("S", 1.3, "s"), ("S", 3.7, "s"),
                            ("W", -0.68, "D"), ("W", 1.2, "B"), ("E", 0.62, "D")],
                      STAIRS=[("W", -0.68, 1.20, 1.45)], AWN=dict(z0=2.2, z1=1.05, out=2.3, w=1.9),
-                     SPIRE=True, FAN=False, VIEW=dict(cz=4.6, ortho=18.0, k=1.2)),
+                     SPIRE=True, FAN=False, VIEW=dict(cz=4.6, ortho=21.5, k=1.3, cx=1.6),
+                     # kitchen bay (ផ្ទះបាយ) at the back: survey text p118 gives the whole house as 14 x 6 m with the
+                     # kitchen behind, "lower than the other bays"; the back way is a stair on the right (south) side.
+                     # Not drawn in the survey: length 14 - 9.6 = 4.4 m (2 bays of 2.2), floor 0.5 m lower (two
+                     # steps), a lower tiled gable roof under the main eave: these sizes are estimates.
+                     KITCHEN=dict(bays=[2.2, 2.2], drop=0.50, ridge=5.05, eave=4.00, oy=0.50, oend=0.55,
+                                  door_x=1.2, win=[("N", 1.1), ("E", 0.0)], stair_run=1.9)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]
@@ -145,7 +151,9 @@ def quad_strip(bm_, pts, uv=None):
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=400)
 if H["PLAT"]:                                                 # raised earth platform (survey: -2.65 / -3.05)
     bmesh.ops.translate(bm, vec=(0, 0, -H["PLAT"]["h"]), verts=bm.verts)
-    box(bm, (0, 0, -H["PLAT"]["h"] / 2), (2 * H["PLAT"]["x"], 2 * H["PLAT"]["y"], H["PLAT"]["h"]))
+    x1 = max(H["PLAT"]["x"], HX + sum(H["KITCHEN"]["bays"]) + 1.6) if H.get("KITCHEN") else H["PLAT"]["x"]
+    x0 = -H["PLAT"]["x"]
+    box(bm, ((x0 + x1) / 2, 0, -H["PLAT"]["h"] / 2), (x1 - x0, 2 * H["PLAT"]["y"], H["PLAT"]["h"]))
 add("ground", bm, M_SOIL, "site")
 bm = bmesh.new()
 for x in GX:
@@ -441,6 +449,108 @@ for k_ in (range(16) if H["FAN"] else []):
          (0.30 * math.cos(a1_), 0, RIDGE + 0.12 + 0.26 * math.sin(a1_)), 0.04, 0.04)
 add("finials", bm, M_ORN)
 
+# ---------------------------------------------------------------- kitchen bay (house 2 only)
+K = H.get("KITCHEN")
+if K:
+    KX = [HX] + [HX + sum(K["bays"][:i + 1]) for i in range(len(K["bays"]))]   # post lines (the first is the house's)
+    KX1 = KX[-1]; KF = FLOOR - K["drop"]
+    KEY = HY + K["oy"]; KXE = KX1 + K["oend"]
+    KP = (K["ridge"] - K["eave"]) / KEY                        # kitchen roof slope
+    def kz(y): return K["ridge"] - KP * abs(y)
+    KPLATE = kz(HY) - 0.10
+    bm = bmesh.new()                                            # posts and footings (new post lines only)
+    for x in KX[1:]:
+        for y in GY:
+            box(bm, (x, y, (0.08 + KPLATE) / 2), (POST, POST, KPLATE - 0.08))
+    add("k_posts", bm, M_POST)
+    bm = bmesh.new()
+    for x in KX[1:]:
+        for y in GY: box(bm, (x, y, 0.04), (0.32, 0.32, 0.08))
+    add("k_footings", bm, M_CONC)
+    bm = bmesh.new()                                            # floor frame
+    zb0 = KF - 0.025 - 0.10; L_ = KX1 - HX; cx = (HX + KX1) / 2
+    for x in KX[1:]:
+        for s_ in (-1, 1): box(bm, (x + s_ * (POST / 2 + 0.025), 0, zb0 - 0.075), (0.05, 2 * HY + 0.35, 0.15))
+    for y in GY:
+        for s_ in (-1, 1): box(bm, (cx, y + s_ * (POST / 2 + 0.025), zb0 - 0.225), (L_ + 0.35, 0.05, 0.15))
+    for i in range(15):
+        y = -HY + 2 * HY * i / 14; box(bm, (cx, y, zb0 + 0.05), (L_, 0.05, 0.10))
+    add("k_floor_frame", bm, M_BEAM)
+    bm = bmesh.new()
+    for i in range(int((2 * HY + 0.1) / 0.2)):
+        y = -HY - 0.05 + 0.2 * (i + 0.5); box(bm, (cx + 0.05, y, KF - 0.0125), (L_ - 0.1, 0.196, 0.025))
+    add("k_floor", bm, M_BOARD)
+    bm = bmesh.new()                                            # two steps down from the house's east door
+    for i, dz in enumerate((K["drop"] / 3, 2 * K["drop"] / 3)):
+        box(bm, (HX + 0.25 + 0.26 * i, 0.62, FLOOR - dz), (0.26, 1.0, 0.035))
+    add("k_steps", bm, M_TRIM)
+    # walls (N, S, E) with openings
+    KOPEN = [("S", HX + K["door_x"], DOOR_W * 0.9, 1.9, 0.0)] + \
+            [(w, (cx + u if w != "E" else u), SMALLW[0], SMALLW[1], 0.9) for w, u in K["win"]]
+    bmw = bmesh.new(); bmf = bmesh.new()
+    for w in "NSE":
+        if w == "E": O = Vector((KX1 + WALL_OFF, 0, 0)); U = Vector((0, 1, 0)); Nn = Vector((1, 0, 0)); u0, u1 = -HY - 0.09, HY + 0.09
+        else:
+            sy = 1 if w == "N" else -1
+            O = Vector((0, sy * (HY + WALL_OFF), 0)); U = Vector((1, 0, 0)); Nn = Vector((0, sy, 0)); u0, u1 = HX + 0.09, KX1 + 0.09
+        ops = [(o[1] if w == "E" else o[1], o[2], o[3], o[4]) for o in KOPEN if o[0] == w]
+        k_ = int(round((u1 - u0) / H["BW"]))
+        for i in range(k_):
+            a = u0 + (u1 - u0) * i / k_; b = u0 + (u1 - u0) * (i + 1) / k_
+            cuts_u = sorted(set([a, b] + [v for o in ops for v in (o[0] - o[1] / 2, o[0] + o[1] / 2) if a < v < b]))
+            for a2, b2 in zip(cuts_u[:-1], cuts_u[1:]):
+                m_ = (a2 + b2) / 2
+                # wall top follows the roof: under the gable on the east wall, at the plate on the long walls
+                ztop = (kz(m_) - 0.06) if w == "E" else KPLATE
+                cuts = [(KF + o[3], KF + o[3] + o[2]) for o in ops if abs(m_ - o[0]) < o[1] / 2]
+                for z0, z1 in intervals_minus(KF - 0.02, ztop, cuts):
+                    c = O + U * m_ + Vector((0, 0, (z0 + z1) / 2)); sv = (b2 - a2 - 0.003) * U + Vector((0, 0, z1 - z0)) + 0.012 * Nn
+                    box(bmw, c, (abs(sv.x) or 0.012, abs(sv.y) or 0.012, sv.z))
+        for uc, ow, oh, sill in ops:                            # frames
+            zb = KF + sill; zt = zb + oh; t = 0.05
+            for (cu, cz_, su, sz) in ((uc - ow / 2 - t / 2, (zb + zt) / 2, t, oh + 2 * t), (uc + ow / 2 + t / 2, (zb + zt) / 2, t, oh + 2 * t),
+                                      (uc, zt + t / 2, ow + 2 * t + 0.1, t), (uc, zb - t / 2, ow + 2 * t, t)):
+                c = O + U * cu + Vector((0, 0, cz_)) + Nn * 0.03; sv = su * U + 0.04 * Nn + Vector((0, 0, sz))
+                box(bmf, c, (abs(sv.x) or 0.04, abs(sv.y) or 0.04, sv.z))
+            for side in (-1, 1):                                # leaves
+                c = O + U * (uc + side * ow / 4) + Vector((0, 0, (zb + zt) / 2)) - Nn * 0.01
+                sv = (ow / 2 - 0.008) * U + 0.03 * Nn + Vector((0, 0, oh - 0.01))
+                box(bmf, c, (abs(sv.x) or 0.03, abs(sv.y) or 0.03, sv.z))
+    add("k_walls", bmw, M_BOARD); add("k_frames", bmf, M_TRIM)
+    bm = bmesh.new()
+    for s_ in (-1, 1): box(bm, (cx, s_ * HY, KPLATE - 0.075), (L_ + 0.3, 0.15, 0.15))
+    add("k_plate", bm, M_BEAM)
+    # roof: a gable roof tucked under the main eave
+    slK = math.hypot(1, KP)
+    for s_ in (-1, 1):
+        P = [Vector((HX - 0.3, s_ * KEY, K["eave"])), Vector((KXE, s_ * KEY, K["eave"])), Vector((KXE, 0, K["ridge"])),
+             Vector((HX - 0.3, 0, K["ridge"]))]
+        uv = [(p.x, (KEY - abs(p.y)) * slK) for p in P]
+        if s_ < 0: P = P[::-1]; uv = uv[::-1]
+        roof_quad("k_roof_%d" % s_, P, uv, M_TILE)
+    bm = bmesh.new()
+    cap((HX - 0.3, 0, K["ridge"] + 0.03), (KXE, 0, K["ridge"] + 0.03), 0.08)
+    add("k_cap", bm, mat_plain("k_capm", (0.22, 0.055, 0.03), 0.7))
+    bm = bmesh.new()
+    for s_ in (-1, 1):
+        beam(bm, (HX - 0.3, s_ * KEY, K["eave"] - 0.06), (KXE, s_ * KEY, K["eave"] - 0.06), 0.03, 0.14, Vector((0, -s_, 1)))
+        beam(bm, (KXE, s_ * KEY, K["eave"] + 0.08), (KXE, 0, K["ridge"] + 0.08), 0.05, 0.18)     # bargeboards
+    add("k_trim", bm, M_TRIM)
+    # back stair: on the south (right) side, down from the kitchen door
+    sx_ = HX + K["door_x"]                                    # x of the kitchen door
+    bm = bmesh.new()
+    top = Vector((sx_, -(HY + 0.10), KF)); bot = Vector((sx_, -(HY + 0.10 + K["stair_run"]), 0.10))
+    for s_ in (-1, 1):
+        beam(bm, bot + Vector((s_ * 0.475, 0, 0.05)), top + Vector((s_ * 0.475, 0, -0.05)), 0.05, 0.18)
+    for i in range(1, 9):
+        p = bot.lerp(top, i / 9.0); box(bm, (sx_, p.y, p.z), (0.9, 0.24, 0.035))
+    for s_ in (-1, 1):
+        for f in (0.0, 0.5, 1.0):
+            p = bot.lerp(top, f); box(bm, (sx_ + s_ * 0.48, p.y, p.z + 0.475), (0.05, 0.05, 0.95))
+        beam(bm, bot + Vector((s_ * 0.48, 0, 0.95)), top + Vector((s_ * 0.48, 0, 0.95)), 0.05, 0.05)
+    add("k_stair", bm, M_TRIM)
+    bm = bmesh.new(); box(bm, (sx_, bot.y - 0.25, 0.05), (1.3, 0.7, 0.10)); add("k_stair_pad", bm, M_CONC)
+
 # ---------------------------------------------------------------- render setup (render_job.py sets engine/samples/res)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = -0.3
 w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
@@ -458,7 +568,7 @@ so = bpy.data.objects.new("sun", sd); sc.collection.objects.link(so)
 so.rotation_euler = (math.radians(52), 0, math.radians(215 - 180))
 
 VIEWS = A.get("views") or ["W", "E", "N", "S", "SW", "NE", "under"]
-CZ, ORT, KC = H["VIEW"]["cz"], H["VIEW"]["ortho"], H["VIEW"]["k"]
+CZ, ORT, KC = H["VIEW"]["cz"], H["VIEW"]["ortho"], H["VIEW"]["k"]; CX = H["VIEW"].get("cx", 0.0)
 def cam(name, loc, tgt, ortho=None, lens=35):
     cd = bpy.data.cameras.new(name); c = bpy.data.objects.new(name, cd); sc.collection.objects.link(c)
     c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
@@ -468,14 +578,14 @@ def cam(name, loc, tgt, ortho=None, lens=35):
     return c
 CAMS = {
     "W": lambda: cam("cW", (-40, 0, CZ), (0, 0, CZ), ORT), "E": lambda: cam("cE", (40, 0, CZ), (0, 0, CZ), ORT),
-    "N": lambda: cam("cN", (0, 40, CZ), (0, 0, CZ), ORT), "S": lambda: cam("cS", (0, -40, CZ), (0, 0, CZ), ORT),
-    "SW": lambda: cam("cSW", (-12.5 * KC, -14.5 * KC, 2.2 * KC), (-0.6, 0, 3.4 * KC), lens=28),
-    "NE": lambda: cam("cNE", (13.5 * KC, 13.0 * KC, 6.0 * KC), (0, 0, 3.4 * KC), lens=28),
+    "N": lambda: cam("cN", (CX, 40, CZ), (CX, 0, CZ), ORT), "S": lambda: cam("cS", (CX, -40, CZ), (CX, 0, CZ), ORT),
+    "SW": lambda: cam("cSW", (CX - 12.5 * KC, -14.5 * KC, 2.2 * KC), (CX - 0.6, 0, 3.4 * KC), lens=28),
+    "NE": lambda: cam("cNE", (CX + 13.5 * KC, 13.0 * KC, 6.0 * KC), (CX, 0, 3.4 * KC), lens=28),
     "under": lambda: cam("cU", (-9.0 * KC, -6.0 * KC, 1.2 * KC), (-2.5, 0, 1.6 * KC), lens=24),
 }
 if VIEWS == ["orbit"]:                                      # turntable: the camera circles the house once
     NF = int(A.get("frames", 240))
-    piv = bpy.data.objects.new("orbit", None); sc.collection.objects.link(piv); piv.location = (0, 0, 0)
+    piv = bpy.data.objects.new("orbit", None); sc.collection.objects.link(piv); piv.location = (CX, 0, 0)
     c = cam("cO", (0, 0, 0), (0, 1, 0), lens=28)
     R_, H_, T_ = 18.0 * KC, 4.2 * KC, Vector((0, 0, 3.1 * KC))
     c.location = (0, -R_, H_); c.rotation_euler = (T_ - Vector(c.location)).to_track_quat("-Z", "Y").to_euler()

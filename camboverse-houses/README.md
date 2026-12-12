@@ -7,7 +7,7 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 | # | Khmer name | What it is | Model |
 |---|---|---|---|
 | 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` |
-| 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ) | `models/koh-dach-v2.glb` |
+| 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ), lower kitchen bay at the back with its own stair | `models/koh-dach-v3.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
@@ -30,7 +30,8 @@ All sizes come from measured surveys of real houses (1:50 drawings, see Sources)
 | Eave tips | about +4.3 | +5.15 |
 | Gable base | +6.05 (drawings +6.15) | +7.29 (drawings +7.37) |
 | Ridge | +7.15 | +8.61 |
-| Stair | west end: 9 steps, 1.2 m wide, 2.0 m run | west end: 9 steps, 1.2 m wide, 1.45 m run (steep) |
+| Stair | west end: 9 steps, 1.2 m wide, 2.0 m run | west end: 9 steps, 1.2 m wide, 1.45 m run (steep); back stair at the kitchen (estimated) |
+| Kitchen bay | none | east end, 4.4 m (estimated), floor 0.5 m lower, own gable roof |
 | Doors | one at each end | one at each end |
 | Windows | large 0.8 × 1.1, small 0.5 × 0.6, sill 0.45 | large 0.75 × 1.1 (sill 0.86), small 0.6 × 0.52 (sill 1.14) |
 | Gable top | spike | 1 m spire finial (detail drawing): tiered bulbs on a rod |
@@ -48,10 +49,14 @@ The carvings and hooks are simplified shapes drawn for these models, not copied 
 **Estimated, not measured.**
 - House 1: the roof slope (0.82) is read from the end elevation.
 - House 2: the side overhang is measured off the roof plan.
-- House 2's back elevation draws a stair under the east door, but its side elevations show none, so the model
-  has no back stair.
-- House 2's survey text gives the whole house as 14 × 6 m, with a lower kitchen bay. The drawings show only the
-  9.6 m main house, which is what is built.
+- House 2's survey text gives the whole house as 14 × 6 m, with a lower kitchen bay and "a stair on the right
+  side". The drawings show only the 9.6 m main house, so the kitchen (v3) is estimated:
+  - length 14 − 9.6 = 4.4 m, in two 2.2 m bays;
+  - floor 0.5 m below the house floor, with two steps down from the east door;
+  - its gable roof: ridge +5.05, eaves +4.0;
+  - door and window places;
+  - the back stair: on the south side, at the kitchen door, 1.9 m run.
+- `models/koh-dach-v2.glb` is house 2 without the kitchen, kept for comparison.
 
 ## How it was made
 
@@ -76,11 +81,11 @@ HOUSE=rong-deung python -I build/house.py models/rong-deung-v3.glb
 ```
 
 ```bash
-HOUSE=koh-dach python -I build/house.py blend/koh-dach-v2.blend
+HOUSE=koh-dach python -I build/house.py blend/koh-dach-v3.blend
 ```
 
 ```bash
-HOUSE=koh-dach python -I build/house.py models/koh-dach-v2.glb
+HOUSE=koh-dach python -I build/house.py models/koh-dach-v3.glb
 ```
 
 Render the views on the Blender worker: `{"scene_url": <house.py>, "scene_args": {"house": "koh-dach", "views":
