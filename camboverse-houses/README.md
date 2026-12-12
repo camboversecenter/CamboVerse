@@ -4,12 +4,15 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 
 ![ផ្ទះរោងឌឿង](previews/rong-deung-v3_sw.jpg)
 
-| # | Khmer name | What it is | Model | Blender file |
-|---|---|---|---|---|
-| 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` | `blend/rong-deung-v3.blend` |
-| 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ) | `models/koh-dach-v2.glb` | `blend/koh-dach-v2.blend` |
+| # | Khmer name | What it is | Model |
+|---|---|---|---|
+| 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` |
+| 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ) | `models/koh-dach-v2.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
+
+The Blender files are not in this repository, because the repository ignores `.blend` files. Rebuild them with
+`build/house.py` (commands below); copies are kept in the project's R2 storage.
 
 ## What the models contain
 
