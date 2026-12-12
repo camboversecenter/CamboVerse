@@ -4,45 +4,60 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 
 ![ផ្ទះរោងឌឿង](previews/rong-deung-v3_sw.jpg)
 
-| Khmer name | What it is | Model | Blender file |
-|---|---|---|---|
-| ផ្ទះរោងឌឿង | stilt house with a hipped lower roof and a raised gable (ឌឿង) on top | `models/rong-deung-v3.glb` | `blend/rong-deung-v3.blend` |
+| # | Khmer name | What it is | Model | Blender file |
+|---|---|---|---|---|
+| 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` | `blend/rong-deung-v3.blend` |
+| 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ) | `models/koh-dach-v2.glb` | `blend/koh-dach-v2.blend` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
-## ផ្ទះរោងឌឿង: what the model contains
+## What the models contain
 
-All sizes come from a measured survey of a real house (1:50 drawings, see Sources). Metres; ground = 0.
+All sizes come from measured surveys of real houses (1:50 drawings, see Sources). Metres; ground = 0.
 
-- **Frame.** 15 posts of 15 × 15 cm on a 5 × 3 grid. Bays: 2.20, 2.55, 2.55, 2.20 m along the house (9.50 m),
-  2.75, 2.75 m across (5.50 m). Footings sit 0.4 m below the ground.
-- **Floor** at +2.10 m. Crossbeams clamp each post line on both faces, with long beams, joists and floorboards
-  on top, and a skirt board round the edge.
-- **Walls.** Vertical boards 200 × 12 mm on the outside of the posts, with 35 mm battens over the joints. The
-  walls run from the floor to the wall plate.
-- **Openings.**
-  - Doors: 1.0 × 2.1 m, one at each end.
-  - Large windows: 0.8 × 1.1 m. Small windows: 0.5 × 0.6 m.
-  - Sill height is 0.45 m. Each opening is placed where the survey elevations show it.
-- **Stair.** At the west end: 9 steps, 1.2 m wide, a 2.0 m run, and handrails 0.95 m high. It has a lean-to
-  roof on struts.
-- **Roof.**
-  - Shape: a hipped lower roof, with the raised gable (ឌឿង) rising from it to the ridge at +7.15 m.
-  - Overhangs past the post lines: 1.19 m at the ends, 0.76 m at the sides.
-  - Gable base: the roof plan puts it at ±2.50 × ±1.34 m.
-  - Tiles: clay-tile courses, with half-round caps on the ridge and the hips.
-- **Ornaments.** Curled hooks at the eave corners and at the base of each gable. A spike on each gable apex. A
-  carved panel on each gable face, and a fan ornament at the middle of the ridge. These are simplified shapes
-  drawn for this model, not copied from any source.
+| | House 1 | House 2 (Koh Dach) |
+|---|---|---|
+| Posts | 15 posts, 15 × 15 cm | 15 posts, 15 × 15 cm |
+| Post grid, along the house | 2.20, 2.55, 2.55, 2.20 = 9.50 | 2.20, 2.60, 2.60, 2.20 = 9.60 |
+| Post grid, across | 2.75, 2.75 = 5.50 | 2.60, 2.60 = 5.20 |
+| Ground | footings 0.4 m down | raised earth platform, 0.4 m |
+| Floor | +2.10 | +2.65 (above the platform) |
+| Wall boards | 200 × 12 mm, 35 mm battens | 165 × 12 mm, 35 mm battens |
+| Roof overhang, ends / sides | 1.19 / 0.76 | 0.875 / about 0.55 |
+| Eave tips | about +4.3 | +5.15 |
+| Gable base | +6.05 (drawings +6.15) | +7.29 (drawings +7.37) |
+| Ridge | +7.15 | +8.61 |
+| Stair | west end: 9 steps, 1.2 m wide, 2.0 m run | west end: 9 steps, 1.2 m wide, 1.45 m run (steep) |
+| Doors | one at each end | one at each end |
+| Windows | large 0.8 × 1.1, small 0.5 × 0.6, sill 0.45 | large 0.75 × 1.1 (sill 0.86), small 0.6 × 0.52 (sill 1.14) |
+| Gable top | spike | 1 m spire finial (detail drawing): tiered bulbs on a rod |
+| Ridge ornament | fan at mid-ridge | none |
 
-Estimated, not measured: the roof slope (0.82), read from the end elevation, where the eave tips are at about
-4.3 m. With this slope the gable base comes out at 6.05 m; the drawings give 6.15 m.
+Both houses have the same roof form:
+- a hipped lower roof, with a raised gable (ឌឿង) rising from it to the ridge;
+- clay-tile courses, with half-round caps on the ridge and the hips;
+- curled hooks at the eave corners and the gable-base corners;
+- a carved panel on each gable face;
+- a lean-to roof on struts over the stair.
+
+The carvings and hooks are simplified shapes drawn for these models, not copied from any source.
+
+**Estimated, not measured.**
+- House 1: the roof slope (0.82) is read from the end elevation.
+- House 2: the side overhang is measured off the roof plan.
+- House 2's back elevation draws a stair under the east door, but its side elevations show none, so the model
+  has no back stair.
+- House 2's survey text gives the whole house as 14 × 6 m, with a lower kitchen bay. The drawings show only the
+  9.6 m main house, which is what is built.
 
 ## How it was made
 
-- `build/house.py` builds the whole house from code; the measured dimensions are constants at the top.
-  - Run it with Blender's Python module (`bpy` 5.3).
-  - It also runs as a scene on the KOMSAN Blender worker on RunPod. It builds the scene; the worker renders it.
+- `build/house.py` builds either house from code.
+  - The measured dimensions of each house are in the `HOUSES` table at the top.
+  - Choose the house with `HOUSE=rong-deung` or `HOUSE=koh-dach`, or with `"house"` in the worker's
+    `scene_args`.
+  - It runs with Blender's Python module (`bpy` 5.3), and also as a scene on the KOMSAN Blender worker on RunPod.
+    It builds the scene; the worker renders it.
 - **Textures** are procedural and drawn by code: wood grain, clay tiles, soil, concrete. The GLB carries flat
   colours instead, because glTF cannot store Blender's procedural textures.
 - `build/turn_cut.py` joins turntable clips and adds the house's name.
@@ -50,16 +65,24 @@ Estimated, not measured: the roof slope (0.82), read from the end elevation, whe
 Rebuild:
 
 ```bash
-python -I build/house.py blend/rong-deung-v3.blend
+HOUSE=rong-deung python -I build/house.py blend/rong-deung-v3.blend
 ```
 
 ```bash
-python -I build/house.py models/rong-deung-v3.glb
+HOUSE=rong-deung python -I build/house.py models/rong-deung-v3.glb
 ```
 
-Render the views on the Blender worker: `{"scene_url": <house.py>, "scene_args": {"views": ["SW", "NE", "under",
-"W", "S", "N", "E"]}, "samples": 128, "res_x": 1920, "res_y": 1080, "frame_start": 1, "frame_end": 7}`.
-For a 10-second turntable, use `{"views": ["orbit"], "frames": 240}`.
+```bash
+HOUSE=koh-dach python -I build/house.py blend/koh-dach-v2.blend
+```
+
+```bash
+HOUSE=koh-dach python -I build/house.py models/koh-dach-v2.glb
+```
+
+Render the views on the Blender worker: `{"scene_url": <house.py>, "scene_args": {"house": "koh-dach", "views":
+["SW", "NE", "under", "W", "S", "N", "E"]}, "samples": 128, "res_x": 1920, "res_y": 1080, "frame_start": 1,
+"frame_end": 7}`. For a 10-second turntable, use `"views": ["orbit"], "frames": 240`.
 
 ## Sources
 
@@ -67,8 +90,11 @@ Used only to understand and measure the houses. None of their drawings, photos o
 and nothing from them is used as texture.
 
 - **Measured survey drawings.** Institute of Technology of Cambodia, Department of Architectural Engineering,
-  Atelier 1, 2023–2024: the survey of a ផ្ទះរោងឌឿង by group 3 (I2-GAR-A2). The materials and member sizes come
-  from the same survey.
+  Atelier 1, 2023–2024:
+  - House 1: the survey of a ផ្ទះរោងឌឿង by group 3 (I2-GAR-A2).
+  - House 2: the survey of a ផ្ទះរោងឌឿង on Koh Dach, Phnom Penh, by group 4 (I3-GAR-A2).
+
+  The materials and member sizes come from the same surveys.
 - **House types.** A student report on Khmer house types (Norton University).
 - **Context and reference photos.** Hok Sokol, "ផ្ទះបុរាណខ្មែរ", *Khmer Renaissance*, chapter 3, yosothor.org
   (© Yosothor.org, all rights reserved).

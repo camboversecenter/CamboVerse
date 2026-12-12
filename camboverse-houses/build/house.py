@@ -11,20 +11,45 @@ from mathutils import Vector, Matrix
 A = json.loads(os.environ.get("SCENE_ARGS", "{}"))
 
 # ---------------------------------------------------------------- measured dimensions (survey drawings)
-GX = [-4.75, -2.55, 0.0, 2.55, 4.75]        # post lines ក..ង : bays 2200 2550 2550 2200 (= 9500)
-GY = [-2.75, 0.0, 2.75]                     # post lines 3..1 : bays 2750 2750 (= 5500)
+HOUSES = {
+    # ITC group 3: ផ្ទះរោងឌឿង (plans p95-102, elevations p103-106, sections p107-108, stair p109)
+    "rong-deung": dict(GX=[-4.75, -2.55, 0.0, 2.55, 4.75], GY=[-2.75, 0.0, 2.75], FLOOR=2.10, WALL=2.70, RIDGE=7.15,
+                       OX=1.189, OY=0.759, PITCH=0.82, BX=2.50, BY=1.34, PLAT=None, BW=0.20,
+                       BIGW=(0.80, 1.10), BIGS=0.45, SMALLW=(0.50, 0.60), SMALLS=0.45, DOOR=(1.00, 2.10),
+                       OPEN=[("S", -3.65, "B"), ("S", -1.275, "B"), ("S", 1.275, "B"), ("S", 3.65, "s"),
+                             ("N", -3.65, "B"), ("N", -1.275, "B"), ("N", 1.275, "s"), ("N", 3.65, "s"),
+                             ("W", -0.62, "D"), ("W", 1.375, "B"), ("E", -0.62, "D"), ("E", 1.375, "s")],
+                       STAIRS=[("W", -0.62, 1.20, 2.00)], AWN=dict(z0=1.85, z1=1.15, out=1.90, w=1.9),
+                       SPIRE=False, FAN=True, VIEW=dict(cz=3.7, ortho=14.5, k=1.0)),
+    # ITC group 4: ផ្ទះរោងឌឿង, Koh Dach, Phnom Penh (grid p125, plan p126, roof p128, elevations p130-133,
+    # details p134-135). Levels are from the floor (±0.00): platform -2.65, ground -3.05, eave +2.50, gable base
+    # +4.72, ridge +5.96, finial tips +6.95. Roof plan: overhangs 875 (ends) / ~550 (sides), stair run 1450.
+    "koh-dach": dict(GX=[-4.8, -2.6, 0.0, 2.6, 4.8], GY=[-2.6, 0.0, 2.6], FLOOR=2.65, WALL=2.75, RIDGE=2.65 + 5.96,
+                     OX=0.875, OY=0.55, PITCH=(5.96 - 2.50) / (2.6 + 0.55), BX=2.65, BY=1.20,
+                     PLAT=dict(x=7.8, y=4.7, h=0.40), BW=0.165,
+                     BIGW=(0.75, 1.10), BIGS=0.86, SMALLW=(0.60, 0.52), SMALLS=1.14, DOOR=(1.00, 2.05),
+                     OPEN=[("N", 3.7, "s"), ("N", 1.3, "B"), ("N", -1.3, "B"), ("N", -3.7, "B"),
+                           ("S", -3.7, "B"), ("S", -1.3, "B"), ("S", 1.3, "s"), ("S", 3.7, "s"),
+                           ("W", -0.68, "D"), ("W", 1.2, "B"), ("E", 0.62, "D")],
+                     STAIRS=[("W", -0.68, 1.20, 1.45)], AWN=dict(z0=2.2, z1=1.05, out=2.3, w=1.9),
+                     SPIRE=True, FAN=False, VIEW=dict(cz=4.6, ortho=18.0, k=1.2)),
+}
+HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
+H = HOUSES[HN]
+GX, GY = H["GX"], H["GY"]                   # post lines (x: ក..ង, y: 3..1)
+HX, HY = GX[-1], GY[-1]                     # half length / half width on the post lines
 POST = 0.15                                 # សសរ 150 x 150
-FLOOR = 2.10                                # floor level +2100
-PLATE = 4.80                                # wall plate (under the roof; drawings +4950 = top of plate/roof line)
-RIDGE = 7.15                                # ridge +7150
-OX, OY = 1.189, 0.759                       # roof overhang past the post lines: ends 1189, sides 759
-EX, EY = 4.75 + OX, 2.75 + OY               # eave edge 5.939 x 3.509
-PITCH = 0.82                                # long-side roof slope (end elevation: eave tip ~ +4.2 m, apex +7.15)
-BX, BY = 2.50, 1.34                         # raised-gable (ឌឿង) break line, from the roof plan p100
-ZE = RIDGE - PITCH * EY                     # eave edge height  ~4.27
-ZB = RIDGE - PITCH * BY                     # break height       ~6.05 (drawings +6150)
-DOOR_W, DOOR_H = 1.00, 2.10
-BIGW = (0.80, 1.10); SMALLW = (0.50, 0.60); SILL = 0.45
+FLOOR = H["FLOOR"]                          # floor level
+PLATE = FLOOR + H["WALL"]                   # wall plate (top of the walls, under the roof)
+RIDGE = H["RIDGE"]
+OX, OY = H["OX"], H["OY"]                   # roof overhang past the post lines (ends, sides)
+EX, EY = HX + OX, HY + OY                   # eave edge
+PITCH = H["PITCH"]                          # long-side roof slope
+BX, BY = H["BX"], H["BY"]                   # raised-gable (ឌឿង) break line, from the roof plan
+ZE = RIDGE - PITCH * EY                     # eave edge height
+ZB = RIDGE - PITCH * BY                     # break height
+DOOR_W, DOOR_H = H["DOOR"]
+BIGW = H["BIGW"]; SMALLW = H["SMALLW"]
 
 sc = bpy.context.scene
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -117,7 +142,11 @@ def quad_strip(bm_, pts, uv=None):
     return f
 
 # ---------------------------------------------------------------- ground, footings, posts
-bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=400); add("ground", bm, M_SOIL, "site")
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=400)
+if H["PLAT"]:                                                 # raised earth platform (survey: -2.65 / -3.05)
+    bmesh.ops.translate(bm, vec=(0, 0, -H["PLAT"]["h"]), verts=bm.verts)
+    box(bm, (0, 0, -H["PLAT"]["h"] / 2), (2 * H["PLAT"]["x"], 2 * H["PLAT"]["y"], H["PLAT"]["h"]))
+add("ground", bm, M_SOIL, "site")
 bm = bmesh.new()
 for x in GX:
     for y in GY:
@@ -134,45 +163,39 @@ bm = bmesh.new()
 ZB0 = FLOOR - 0.025 - 0.10                                   # under the joists
 for x in GX:                                                  # cross beams (ធ្នឹមទទឹង) clamp each post line, both faces
     for s in (-1, 1):
-        box(bm, (x + s * (POST / 2 + 0.025), 0, ZB0 - 0.075), (0.05, 5.5 + 0.35, 0.15))
+        box(bm, (x + s * (POST / 2 + 0.025), 0, ZB0 - 0.075), (0.05, 2 * HY + 0.35, 0.15))
 for y in GY:                                                  # long beams (ធ្នឹមរនោច)
     for s in (-1, 1):
-        box(bm, (0, y + s * (POST / 2 + 0.025), ZB0 - 0.075 - 0.15), (9.5 + 0.35, 0.05, 0.15))
+        box(bm, (0, y + s * (POST / 2 + 0.025), ZB0 - 0.075 - 0.15), (2 * HX + 0.35, 0.05, 0.15))
 n = 14
 for i in range(n + 1):                                        # joists along x
-    y = -2.75 + 5.5 * i / n
-    box(bm, (0, y, ZB0 + 0.05), (9.5 + 0.10, 0.05, 0.10))
+    y = -HY + 2 * HY * i / n
+    box(bm, (0, y, ZB0 + 0.05), (2 * HX + 0.10, 0.05, 0.10))
 add("floor_frame", bm, M_BEAM)
 bm = bmesh.new()
-nb = int(5.6 / 0.2)
+nb = int((2 * HY + 0.1) / 0.2)
 for i in range(nb):                                           # floor boards (ក្តារ) along x
-    y = -2.80 + 0.2 * (i + 0.5)
-    box(bm, (0, y, FLOOR - 0.0125), (9.6, 0.196, 0.025))
+    y = -HY - 0.05 + 0.2 * (i + 0.5)
+    box(bm, (0, y, FLOOR - 0.0125), (2 * HX + 0.1, 0.196, 0.025))
 add("floor", bm, M_BOARD)
 bm = bmesh.new()                                              # rim / skirt board round the floor
 for s in (-1, 1):
-    box(bm, (0, s * 2.84, FLOOR - 0.10), (9.75, 0.03, 0.22))
-    box(bm, (s * 4.84, 0, FLOOR - 0.10), (0.03, 5.71, 0.22))
+    box(bm, (0, s * (HY + 0.09), FLOOR - 0.10), (2 * HX + 0.25, 0.03, 0.22))
+    box(bm, (s * (HX + 0.09), 0, FLOOR - 0.10), (0.03, 2 * HY + 0.21, 0.22))
 add("skirt", bm, M_TRIM)
 
 # ---------------------------------------------------------------- openings (survey elevations p103-106)
 # (wall, centre along wall, width, height, sill, kind)  wall: N/S long walls (u = x), W/E end walls (u = y)
-OPEN = [
-    ("S", -3.65, *BIGW, SILL, "win"), ("S", -1.275, *BIGW, SILL, "win"), ("S", 1.275, *BIGW, SILL, "win"),
-    ("S", 3.65, *SMALLW, SILL, "win"),
-    ("N", -3.65, *BIGW, SILL, "win"), ("N", -1.275, *BIGW, SILL, "win"), ("N", 1.275, *SMALLW, SILL, "win"),
-    ("N", 3.65, *SMALLW, SILL, "win"),
-    ("W", -0.62, DOOR_W, DOOR_H, 0.0, "door"), ("W", 1.375, *BIGW, SILL, "win"),
-    ("E", -0.62, DOOR_W, DOOR_H, 0.0, "door"), ("E", 1.375, *SMALLW, SILL, "win"),
-]
+KIND = {"B": (*BIGW, H["BIGS"], "win"), "s": (*SMALLW, H["SMALLS"], "win"), "D": (DOOR_W, DOOR_H, 0.0, "door")}
+OPEN = [(w, u, *KIND[k]) for w, u, k in H["OPEN"]]
 WALL_OFF = POST / 2 + 0.012                                   # boards on the outside face of the posts
 
 def wall_frame(w):
     """returns origin, u axis (along wall), n (outward normal), length"""
-    if w == "S": return Vector((0, -2.75 - WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, -1, 0)), 9.5
-    if w == "N": return Vector((0, 2.75 + WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, 1, 0)), 9.5
-    if w == "W": return Vector((-4.75 - WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), 5.5
-    return Vector((4.75 + WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((1, 0, 0)), 5.5
+    if w == "S": return Vector((0, -HY - WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, -1, 0)), 2 * HX
+    if w == "N": return Vector((0, HY + WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, 1, 0)), 2 * HX
+    if w == "W": return Vector((-HX - WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), 2 * HY
+    return Vector((HX + WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((1, 0, 0)), 2 * HY
 
 def intervals_minus(a, b, cuts):
     out = [(a, b)]
@@ -191,7 +214,7 @@ for w in "SNWE":
     O, U, Nn, Lw = wall_frame(w)
     ops = [o for o in OPEN if o[0] == w]
     half = Lw / 2 + WALL_OFF + 0.012
-    BW = 0.20                                                 # ក្តារជញ្ជាំង 200 x 12
+    BW = H["BW"]                                              # ក្តារជញ្ជាំង (200 or 165) x 12
     k = int(round(2 * half / BW))
     for i in range(k):
         u0 = -half + 2 * half * i / k; u1 = -half + 2 * half * (i + 1) / k
@@ -216,8 +239,8 @@ add("walls", bmw, M_BOARD); add("battens", bmb, M_TRIM)
 # wall plate, belt rail at floor level
 bm = bmesh.new()
 for s in (-1, 1):
-    box(bm, (0, s * 2.75, PLATE - 0.075), (9.5 + 0.3, 0.15, 0.15))
-    box(bm, (s * 4.75, 0, PLATE - 0.075), (0.15, 5.5 + 0.3, 0.15))
+    box(bm, (0, s * HY, PLATE - 0.075), (2 * HX + 0.3, 0.15, 0.15))
+    box(bm, (s * HX, 0, PLATE - 0.075), (0.15, 2 * HY + 0.3, 0.15))
 add("plate", bm, M_BEAM)
 
 # window / door frames and leaves (closed, as drawn)
@@ -246,36 +269,45 @@ for w, uc, ow, oh, sill, kind in OPEN:
             box(bms, c, (abs(s.x) or 0.012, abs(s.y) or 0.012, s.z))
 add("frames", bmf, M_TRIM); add("leaves", bms, M_SHUT)
 
-# ---------------------------------------------------------------- stair (p109: 9 steps, run 2000, width 1200, rails 950)
-SY, SW, RUN = -0.62, 1.20, 2.00
-X0 = -4.75 - 0.10                                             # top, at the floor edge
-bm = bmesh.new()
-top = Vector((X0, 0, FLOOR)); bot = Vector((X0 - RUN, 0, 0.10))
-for s in (-1, 1):
-    y = SY + s * (SW / 2 + 0.025)
-    beam(bm, bot + Vector((0, y, 0.05)), top + Vector((0, y, -0.05)), 0.05, 0.18, Vector((0, 0, 1)))
-for i in range(1, 10):
-    f = i / 10.0
-    p = bot.lerp(top, f)
-    box(bm, (p.x, SY, p.z), (0.26, SW, 0.035))
-for s in (-1, 1):                                             # handrails
-    y = SY + s * (SW / 2 + 0.03)
-    for f in (0.0, 0.5, 1.0):
-        p = bot.lerp(top, f)
-        box(bm, (p.x, y, p.z + 0.475), (0.05, 0.05, 0.95))
-    beam(bm, bot + Vector((0, y, 0.95)), top + Vector((0, y, 0.95)), 0.05, 0.05)
-    beam(bm, bot + Vector((0, y, 0.50)), top + Vector((0, y, 0.50)), 0.04, 0.04)
-add("stair", bm, M_TRIM)
-bm = bmesh.new(); box(bm, (bot.x - 0.25, SY, 0.05), (0.7, 1.6, 0.10)); add("stair_pad", bm, M_CONC)
-
-# awning over the stair (lean-to on struts, elevations p105/p106)
-bm = bmesh.new()
-a0 = Vector((-4.75 - 0.10, 0, 3.95)); a1 = Vector((-4.75 - 1.90, 0, 3.25))
-for s in (-1, 1):
-    y = SY + s * 0.85
-    beam(bm, a0 + Vector((0, y, 0)), a1 + Vector((0, y, 0)), 0.05, 0.08)
-    beam(bm, Vector((-4.85, y, 3.0)), a0.lerp(a1, 0.6) + Vector((0, y, -0.04)), 0.04, 0.04)
-add("awning_frame", bm, M_BEAM)
+# ---------------------------------------------------------------- stairs (9 steps, handrails 950) and the awning
+def stair(end, SY, SW, RUN, awning):
+    sx = -1 if end == "W" else 1
+    X0 = sx * (HX + 0.10)                                     # top, at the floor edge
+    bm = bmesh.new()
+    top = Vector((X0, 0, FLOOR)); bot = Vector((X0 + sx * RUN, 0, 0.10))
+    for s in (-1, 1):
+        y = SY + s * (SW / 2 + 0.025)
+        beam(bm, bot + Vector((0, y, 0.05)), top + Vector((0, y, -0.05)), 0.05, 0.18, Vector((0, 0, 1)))
+    for i in range(1, 10):
+        p = bot.lerp(top, i / 10.0)
+        box(bm, (p.x, SY, p.z), (0.26, SW, 0.035))
+    for s in (-1, 1):                                         # handrails
+        y = SY + s * (SW / 2 + 0.03)
+        for f in (0.0, 0.5, 1.0):
+            p = bot.lerp(top, f)
+            box(bm, (p.x, y, p.z + 0.475), (0.05, 0.05, 0.95))
+        beam(bm, bot + Vector((0, y, 0.95)), top + Vector((0, y, 0.95)), 0.05, 0.05)
+        beam(bm, bot + Vector((0, y, 0.50)), top + Vector((0, y, 0.50)), 0.04, 0.04)
+    add("stair_" + end, bm, M_TRIM)
+    bm = bmesh.new(); box(bm, (bot.x + sx * 0.25, SY, 0.05), (0.7, SW + 0.4, 0.10)); add("stair_pad_" + end, bm, M_CONC)
+    if not awning: return
+    AW = H["AWN"]                                             # lean-to over the stair, on struts (side elevations)
+    bm = bmesh.new()
+    a0 = Vector((X0, 0, FLOOR + AW["z0"])); a1 = Vector((sx * (HX + AW["out"]), 0, FLOOR + AW["z1"]))
+    for s in (-1, 1):
+        y = SY + s * (AW["w"] / 2 - 0.1)
+        beam(bm, a0 + Vector((0, y, 0)), a1 + Vector((0, y, 0)), 0.05, 0.08)
+        beam(bm, Vector((sx * (HX + 0.10), y, FLOOR + 0.9)), a0.lerp(a1, 0.6) + Vector((0, y, -0.04)), 0.04, 0.04)
+    add("awning_frame_" + end, bm, M_BEAM)
+    L_ = (a1 - a0).length; e = a1 + (a1 - a0).normalized() * 0.15
+    P = [Vector((a0.x, SY - AW["w"] / 2, a0.z + 0.06)), Vector((e.x, SY - AW["w"] / 2, e.z + 0.06)),
+         Vector((e.x, SY + AW["w"] / 2, e.z + 0.06)), Vector((a0.x, SY + AW["w"] / 2, a0.z + 0.06))]
+    uv = [(0, L_ + 0.15), (0, 0), (AW["w"], 0), (AW["w"], L_ + 0.15)]
+    if sx > 0: P = P[::-1]; uv = uv[::-1]
+    STAIR_AWN.append((P, uv))
+STAIR_AWN = []
+for i_, (end, SY, SW, RUN) in enumerate(H["STAIRS"]):
+    stair(end, SY, SW, RUN, i_ == 0)
 
 def roof_quad(name, P, uvs, m, thick=0.04):
     bm_ = bmesh.new()
@@ -294,10 +326,8 @@ def roof_quad(name, P, uvs, m, thick=0.04):
     for p_ in o.data.polygons: p_.material_index = 0 if p_.normal.z > 0.2 else 1
     return o
 
-aw_len = (a1 - a0).length
-roof_quad("awning", [Vector((a0.x, SY - 0.95, a0.z + 0.06)), Vector((a1.x - 0.15, SY - 0.95, a1.z + 0.06 - 0.055)),
-                     Vector((a1.x - 0.15, SY + 0.95, a1.z + 0.06 - 0.055)), Vector((a0.x, SY + 0.95, a0.z + 0.06))],
-          [(0, aw_len + 0.15), (0, 0), (1.9, 0), (1.9, aw_len + 0.15)], M_TILE, 0.02)
+for P, uv in STAIR_AWN:
+    roof_quad("awning", P, uv, M_TILE, 0.02)
 
 # ---------------------------------------------------------------- roof (roof plan p100, elevations p103-106)
 def zl(y): return RIDGE - PITCH * abs(y)                      # long-side planes
@@ -360,8 +390,17 @@ for s in (-1, 1):
             a2 = math.pi * (k_ + 1) / 9
             p1 = Vector((cx, cy + sy * 0.10 * math.sin(a2), cz + 0.10 * (1 - math.cos(a2))))
             if k_ < 9: beam(bmo, p0, p1, 0.05, 0.05)
-    beam(bmo, (xg + s * GO, 0, RIDGE + 0.05), (xg + s * GO, 0, RIDGE + 0.55), 0.05, 0.05)   # apex spike
-    box(bmo, (xg + s * GO, 0, RIDGE + 0.18), (0.06, 0.16, 0.16))
+    if H["SPIRE"]:                                            # កំពូលមេប្រែ, 1 m (detail p134): tiered bulbs on a rod
+        px_ = xg + s * GO; z = RIDGE + 0.08
+        for r, h in ((0.09, 0.06), (0.13, 0.10), (0.10, 0.06), (0.075, 0.12), (0.11, 0.10), (0.06, 0.06), (0.08, 0.09),
+                     (0.045, 0.05), (0.035, 0.08)):
+            cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=12, radius1=r, radius2=r * 0.75, depth=h)
+            bmesh.ops.translate(bmo, vec=(px_, 0, z + h / 2), verts=cc["verts"]); z += h
+        cc = bmesh.ops.create_cone(bmo, cap_ends=True, segments=8, radius1=0.02, radius2=0.002, depth=RIDGE + 1.0 - z)
+        bmesh.ops.translate(bmo, vec=(px_, 0, (z + RIDGE + 1.0) / 2), verts=cc["verts"])
+    else:
+        beam(bmo, (xg + s * GO, 0, RIDGE + 0.05), (xg + s * GO, 0, RIDGE + 0.55), 0.05, 0.05)   # apex spike
+        box(bmo, (xg + s * GO, 0, RIDGE + 0.18), (0.06, 0.16, 0.16))
     # carved panel at the base of the pediment (relief, drawn: a flame motif of curls round a lotus bud)
     zc = ZB + 0.22
     box(bmo, (xg + s * 0.05, 0, ZB + 0.04), (0.04, 2 * BY - 0.2, 0.06))
@@ -392,11 +431,11 @@ for sx in (-1, 1):
     for sy in (-1, 1):
         hook((sx * (EX + 0.02), sy * (EY + 0.02), ZE + 0.06), (sx, sy, 0))
         hook((sx * BX, sy * (BY + 0.02), ZB + 0.10), (0, sy, 0))
-# ridge centrepiece (p105/p106: a fan-shaped ornament at mid-ridge)
-for k_ in range(9):
+# ridge centrepiece (group 3, p105/p106: a fan-shaped ornament at mid-ridge)
+for k_ in (range(9) if H["FAN"] else []):
     a = math.pi * k_ / 8
     beam(bm, (0, 0, RIDGE + 0.12), (0.30 * math.cos(a), 0, RIDGE + 0.12 + 0.26 * math.sin(a)), 0.03, 0.03)
-for k_ in range(16):
+for k_ in (range(16) if H["FAN"] else []):
     a0_ = math.pi * k_ / 16; a1_ = math.pi * (k_ + 1) / 16
     beam(bm, (0.30 * math.cos(a0_), 0, RIDGE + 0.12 + 0.26 * math.sin(a0_)),
          (0.30 * math.cos(a1_), 0, RIDGE + 0.12 + 0.26 * math.sin(a1_)), 0.04, 0.04)
@@ -419,6 +458,7 @@ so = bpy.data.objects.new("sun", sd); sc.collection.objects.link(so)
 so.rotation_euler = (math.radians(52), 0, math.radians(215 - 180))
 
 VIEWS = A.get("views") or ["W", "E", "N", "S", "SW", "NE", "under"]
+CZ, ORT, KC = H["VIEW"]["cz"], H["VIEW"]["ortho"], H["VIEW"]["k"]
 def cam(name, loc, tgt, ortho=None, lens=35):
     cd = bpy.data.cameras.new(name); c = bpy.data.objects.new(name, cd); sc.collection.objects.link(c)
     c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
@@ -427,17 +467,17 @@ def cam(name, loc, tgt, ortho=None, lens=35):
     cd.clip_end = 500
     return c
 CAMS = {
-    "W": lambda: cam("cW", (-40, 0, 3.7), (0, 0, 3.7), 14.5), "E": lambda: cam("cE", (40, 0, 3.7), (0, 0, 3.7), 14.5),
-    "N": lambda: cam("cN", (0, 40, 3.7), (0, 0, 3.7), 14.5), "S": lambda: cam("cS", (0, -40, 3.7), (0, 0, 3.7), 14.5),
-    "SW": lambda: cam("cSW", (-12.5, -14.5, 2.2), (-0.6, 0, 3.4), lens=28),
-    "NE": lambda: cam("cNE", (13.5, 13.0, 6.0), (0, 0, 3.4), lens=28),
-    "under": lambda: cam("cU", (-9.0, -6.0, 1.2), (-2.5, 0, 1.6), lens=24),
+    "W": lambda: cam("cW", (-40, 0, CZ), (0, 0, CZ), ORT), "E": lambda: cam("cE", (40, 0, CZ), (0, 0, CZ), ORT),
+    "N": lambda: cam("cN", (0, 40, CZ), (0, 0, CZ), ORT), "S": lambda: cam("cS", (0, -40, CZ), (0, 0, CZ), ORT),
+    "SW": lambda: cam("cSW", (-12.5 * KC, -14.5 * KC, 2.2 * KC), (-0.6, 0, 3.4 * KC), lens=28),
+    "NE": lambda: cam("cNE", (13.5 * KC, 13.0 * KC, 6.0 * KC), (0, 0, 3.4 * KC), lens=28),
+    "under": lambda: cam("cU", (-9.0 * KC, -6.0 * KC, 1.2 * KC), (-2.5, 0, 1.6 * KC), lens=24),
 }
 if VIEWS == ["orbit"]:                                      # turntable: the camera circles the house once
     NF = int(A.get("frames", 240))
     piv = bpy.data.objects.new("orbit", None); sc.collection.objects.link(piv); piv.location = (0, 0, 0)
     c = cam("cO", (0, 0, 0), (0, 1, 0), lens=28)
-    R_, H_, T_ = 18.0, 4.2, Vector((0, 0, 3.1))
+    R_, H_, T_ = 18.0 * KC, 4.2 * KC, Vector((0, 0, 3.1 * KC))
     c.location = (0, -R_, H_); c.rotation_euler = (T_ - Vector(c.location)).to_track_quat("-Z", "Y").to_euler()
     c.parent = piv; sc.camera = c
     a0 = math.radians(-35)
