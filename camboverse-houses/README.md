@@ -8,6 +8,7 @@ Traditional Khmer houses as open 3D models, built by code in Blender. Draft.
 |---|---|---|---|
 | 1 | ផ្ទះរោងឌឿង | stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge | `models/rong-deung-v3.glb` |
 | 2 | ផ្ទះរោងឌឿង (Koh Dach) | taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ), lower kitchen bay at the back with its own stair | `models/koh-dach-v3.glb` |
+| 3 | ផ្ទះរោងឌឿង (Koh Dach, second house) | smaller, lower house of the same type, open entry porch with a railing, concrete pedestals | `models/koh-dach-2-v1.glb` |
 
 The number in each file name is the model's version. More views are in `previews/`.
 
@@ -18,31 +19,32 @@ The Blender files are not in this repository, because the repository ignores `.b
 
 All sizes come from measured surveys of real houses (1:50 drawings, see Sources). Metres; ground = 0.
 
-| | House 1 | House 2 (Koh Dach) |
-|---|---|---|
-| Posts | 15 posts, 15 × 15 cm | 15 posts, 15 × 15 cm |
-| Post grid, along the house | 2.20, 2.55, 2.55, 2.20 = 9.50 | 2.20, 2.60, 2.60, 2.20 = 9.60 |
-| Post grid, across | 2.75, 2.75 = 5.50 | 2.60, 2.60 = 5.20 |
-| Ground | footings 0.4 m down | raised earth platform, 0.4 m |
-| Floor | +2.10 | +2.65 (above the platform) |
-| Wall boards | 200 × 12 mm, 35 mm battens | 165 × 12 mm, 35 mm battens |
-| Roof overhang, ends / sides | 1.19 / 0.76 | 0.875 / about 0.55 |
-| Eave tips | about +4.3 | +5.15 |
-| Gable base | +6.05 (drawings +6.15) | +7.29 (drawings +7.37) |
-| Ridge | +7.15 | +8.61 |
-| Stair | west end: 9 steps, 1.2 m wide, 2.0 m run | west end: 9 steps, 1.2 m wide, 1.45 m run (steep); back stair at the kitchen (estimated) |
-| Kitchen bay | none | east end, 4.4 m (estimated), floor 0.5 m lower, own gable roof |
-| Doors | one at each end | one at each end |
-| Windows | large 0.8 × 1.1, small 0.5 × 0.6, sill 0.45 | large 0.75 × 1.1 (sill 0.86), small 0.6 × 0.52 (sill 1.14) |
-| Gable top | spike | 1 m spire finial (detail drawing): tiered bulbs on a rod |
-| Ridge ornament | fan at mid-ridge | none |
+| | House 1 | House 2 (Koh Dach) | House 3 (Koh Dach, second) |
+|---|---|---|---|
+| Posts | 15 posts, 15 × 15 cm | 15 posts, 15 × 15 cm | 15 posts, 15 × 15 cm |
+| Post grid, along the house | 2.20, 2.55, 2.55, 2.20 = 9.50 | 2.20, 2.60, 2.60, 2.20 = 9.60 | 2.15, 2.85, 2.85, 2.15 = 9.95 |
+| Post grid, across | 2.75, 2.75 = 5.50 | 2.60, 2.60 = 5.20 | 2.70, 2.70 = 5.40 |
+| Ground | footings 0.4 m down | raised earth platform, 0.4 m | concrete pedestals, 0.33 m high |
+| Floor | +2.10 | +2.65 (above the platform) | +2.30 |
+| Wall boards | 200 × 12 mm, 35 mm battens | 165 × 12 mm, 35 mm battens | 200 mm boards (width not given) |
+| Roof overhang, ends / sides | 1.19 / 0.76 | 0.875 / about 0.55 | 1.096 / 0.745 |
+| Eave tips | about +4.3 | +5.15 | +4.40 |
+| Gable base | +6.05 (drawings +6.15) | +7.29 (drawings +7.37) | +6.23 |
+| Ridge | +7.15 | +8.61 | +7.21 |
+| Stair | west end: 9 steps, 1.2 m wide, 2.0 m run | west end: 9 steps, 1.2 m wide, 1.45 m run (steep); back stair at the kitchen (estimated) | west end, onto the porch: 8 steps, 1.18 m clear, about 2 m run, from a 0.45 m concrete landing |
+| Kitchen bay | none | east end, 4.4 m (estimated), floor 0.5 m lower, own gable roof | none |
+| Porch | none | none | open south-west bay, 0.75 m railing; double door into the hall, single door into the room |
+| Doors | one at each end | one at each end | two double doors (porch, east end), one single |
+| Windows | large 0.8 × 1.1, small 0.5 × 0.6, sill 0.45 | large 0.75 × 1.1 (sill 0.86), small 0.6 × 0.52 (sill 1.14) | 7 louvred, about 0.75 × 1.1 (sill about 0.72) |
+| Gable top | spike | 1 m spire finial (detail drawing): tiered bulbs on a rod | spike |
+| Ridge ornament | fan at mid-ridge | none | none |
 
-Both houses have the same roof form:
+All three houses have the same roof form:
 - a hipped lower roof, with a raised gable (ឌឿង) rising from it to the ridge;
 - clay-tile courses, with half-round caps on the ridge and the hips;
 - curled hooks at the eave corners and the gable-base corners;
 - a carved panel on each gable face;
-- a lean-to roof on struts over the stair.
+- a lean-to roof on struts over the stair (houses 1 and 2; house 3's stair is open).
 
 The carvings and hooks are simplified shapes drawn for these models, not copied from any source.
 
@@ -57,12 +59,16 @@ The carvings and hooks are simplified shapes drawn for these models, not copied 
   - door and window places;
   - the back stair: on the south side, at the kitchen door, 1.9 m run.
 - `models/koh-dach-v2.glb` is house 2 without the kitchen, kept for comparison.
+- House 3: the window sizes and sills are measured off the elevations. Its hand-drawn sections give slightly different
+  post spacing from the measured plans; the plans are used. The plan's last bay reads 2.10 m, but its 9.95 m total
+  gives 2.15 m, which is used. The rear elevation draws a stair under the east door, but the plan and side
+  elevations show none, so the model has none. The stair length follows the stair drawing, not the plan.
 
 ## How it was made
 
 - `build/house.py` builds either house from code.
   - The measured dimensions of each house are in the `HOUSES` table at the top.
-  - Choose the house with `HOUSE=rong-deung` or `HOUSE=koh-dach`, or with `"house"` in the worker's
+  - Choose the house with `HOUSE=rong-deung`, `HOUSE=koh-dach` or `HOUSE=koh-dach-2`, or with `"house"` in the worker's
     `scene_args`.
   - It runs with Blender's Python module (`bpy` 5.3), and also as a scene on the KOMSAN Blender worker on RunPod.
     It builds the scene; the worker renders it.
@@ -85,6 +91,10 @@ HOUSE=koh-dach python -I build/house.py blend/koh-dach-v3.blend
 ```
 
 ```bash
+HOUSE=koh-dach-2 python -I build/house.py models/koh-dach-2-v1.glb
+```
+
+```bash
 HOUSE=koh-dach python -I build/house.py models/koh-dach-v3.glb
 ```
 
@@ -101,6 +111,7 @@ and nothing from them is used as texture.
   Atelier 1, 2023–2024:
   - House 1: the survey of a ផ្ទះរោងឌឿង by group 3 (I2-GAR-A2).
   - House 2: the survey of a ផ្ទះរោងឌឿង on Koh Dach, Phnom Penh, by group 4 (I3-GAR-A2).
+  - House 3: the survey of another ផ្ទះរោងឌឿង on Koh Dach, by group 2.
 
   The materials and member sizes come from the same surveys.
 - **House types.** A student report on Khmer house types (Norton University).

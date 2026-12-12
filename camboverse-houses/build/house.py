@@ -39,6 +39,25 @@ HOUSES = {
                      # steps), a lower tiled gable roof under the main eave: these sizes are estimates.
                      KITCHEN=dict(bays=[2.2, 2.2], drop=0.50, ridge=5.05, eave=4.00, oy=0.50, oend=0.55,
                                   door_x=1.2, win=[("N", 1.1), ("E", 0.0)], stair_run=1.9)),
+    # ITC group 2: ផ្ទះរោងឌឿង, Koh Dach, Phnom Penh (grid p65, plan p66, roof plan p68, sections p69-70, elevations
+    # p71-74, stair p77). Levels from the floor: ground -2.30 (concrete pedestals 330 high), plate +2.27, ridge +4.91.
+    # Grid 2150 / 2850 / 2850 / 2150 x 2700 / 2700 (the plan's last bay reads 2100; its 9950 total gives 2150 for
+    # symmetric ends). Roof plan: overhangs 1096 (ends) / 745 (sides). Raised gable at x = +-3.43 (side elevation),
+    # base half-width 1.2 (end elevation). An open entry porch (រានហាល) fills the south-west bay: a balustrade
+    # outside, a double door east into the hall and a single door north into the room; the stair (8 steps, 1180 clear,
+    # 2435 long, rising 1850) climbs onto it from a concrete landing.
+    "koh-dach-2": dict(GX=[-4.975, -2.825, 0.025, 2.875, 4.975], GY=[-2.7, 0.0, 2.7], FLOOR=2.30, WALL=2.27,
+                       RIDGE=2.30 + 4.91, OX=1.096, OY=0.745, PITCH=(4.91 - 2.10) / (2.7 + 0.745), BX=3.43, BY=1.20,
+                       PLAT=None, BW=0.20, PED=dict(s=0.30, h=0.33, base=0.50),
+                       BIGW=(0.75, 1.10), BIGS=0.72, SMALLW=(0.75, 1.10), SMALLS=0.72, DOOR=(0.90, 2.00),
+                       DDOOR=(1.30, 2.00),
+                       OPEN=[("N", -3.9, "B"), ("N", -1.4, "B"), ("N", 1.45, "B"), ("N", 3.925, "B"),
+                             ("S", -1.4, "B"), ("S", 1.45, "B"), ("S", 3.925, "B"),
+                             ("W", 1.36, "B"), ("E", -1.35, "DD"),
+                             ("PX", -1.36, "DD"), ("PY", -3.92, "D")],
+                       PORCH=dict(x0=-4.975, x1=-2.825, y0=-2.7, y1=0.0, rail=0.75),
+                       STAIRS=[("W", -1.92, 1.18, 1.95, dict(base=0.45, steps=8, pad=(1.07, 1.85)))], AWN=None,
+                       SPIRE=False, FAN=False, VIEW=dict(cz=3.9, ortho=15.5, k=1.0)),
 }
 HN = A.get("house") or os.environ.get("HOUSE") or "rong-deung"
 H = HOUSES[HN]
@@ -156,14 +175,20 @@ if H["PLAT"]:                                                 # raised earth pla
     box(bm, ((x0 + x1) / 2, 0, -H["PLAT"]["h"] / 2), (x1 - x0, 2 * H["PLAT"]["y"], H["PLAT"]["h"]))
 add("ground", bm, M_SOIL, "site")
 bm = bmesh.new()
+PED = H.get("PED")
 for x in GX:
     for y in GY:
-        box(bm, (x, y, 0.04), (0.32, 0.32, 0.08))           # top of the buried footing (ជើងតម្កល់ 450 at -0.4 m)
+        if PED:                                             # concrete pedestal (ជើងតម្កល់) on a wider base
+            box(bm, (x, y, 0.03), (PED["base"], PED["base"], 0.06))
+            box(bm, (x, y, PED["h"] / 2), (PED["s"], PED["s"], PED["h"]))
+        else:
+            box(bm, (x, y, 0.04), (0.32, 0.32, 0.08))       # top of the buried footing (ជើងតម្កល់ 450 at -0.4 m)
 add("footings", bm, M_CONC)
 bm = bmesh.new()
+PZ = PED["h"] if PED else 0.08
 for x in GX:
     for y in GY:
-        box(bm, (x, y, (0.08 + PLATE) / 2), (POST, POST, PLATE - 0.08))
+        box(bm, (x, y, (PZ + PLATE) / 2), (POST, POST, PLATE - PZ))
 add("posts", bm, M_POST)
 
 # ---------------------------------------------------------------- floor structure
@@ -194,7 +219,9 @@ add("skirt", bm, M_TRIM)
 
 # ---------------------------------------------------------------- openings (survey elevations p103-106)
 # (wall, centre along wall, width, height, sill, kind)  wall: N/S long walls (u = x), W/E end walls (u = y)
-KIND = {"B": (*BIGW, H["BIGS"], "win"), "s": (*SMALLW, H["SMALLS"], "win"), "D": (DOOR_W, DOOR_H, 0.0, "door")}
+KIND = {"B": (*BIGW, H["BIGS"], "win"), "s": (*SMALLW, H["SMALLS"], "win"), "D": (DOOR_W, DOOR_H, 0.0, "door"),
+        "DD": (*H.get("DDOOR", (1.3, 2.0)), 0.0, "door")}
+PORCH = H.get("PORCH")
 OPEN = [(w, u, *KIND[k]) for w, u, k in H["OPEN"]]
 WALL_OFF = POST / 2 + 0.012                                   # boards on the outside face of the posts
 
@@ -203,7 +230,21 @@ def wall_frame(w):
     if w == "S": return Vector((0, -HY - WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, -1, 0)), 2 * HX
     if w == "N": return Vector((0, HY + WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, 1, 0)), 2 * HX
     if w == "W": return Vector((-HX - WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), 2 * HY
+    # porch walls (boards on the porch side): PX = the wall on post line x1 (u = y), PY = on post line y1 (u = x)
+    if w == "PX": return Vector((PORCH["x1"] - WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), 0
+    if w == "PY": return Vector((0, PORCH["y1"] - WALL_OFF, 0)), Vector((1, 0, 0)), Vector((0, -1, 0)), 0
     return Vector((HX + WALL_OFF, 0, 0)), Vector((0, 1, 0)), Vector((1, 0, 0)), 2 * HY
+
+def wall_ranges(w):
+    """board runs (u0, u1) along wall w: outer walls minus the open porch, porch walls along the porch"""
+    if w in ("PX", "PY"):
+        return [(PORCH["y0"] - WALL_OFF, PORCH["y1"] - WALL_OFF)] if w == "PX" else \
+               [(PORCH["x0"] - WALL_OFF, PORCH["x1"] - WALL_OFF)]
+    half = wall_frame(w)[3] / 2 + WALL_OFF + 0.012
+    rs = [(-half, half)]
+    if PORCH and w == "W" and PORCH["x0"] <= -HX + 0.01: rs = intervals_minus(-half, half, [(-half - 1, PORCH["y1"] - WALL_OFF)])
+    if PORCH and w == "S" and PORCH["y0"] <= -HY + 0.01: rs = intervals_minus(-half, half, [(-half - 1, PORCH["x1"] - WALL_OFF)])
+    return rs
 
 def intervals_minus(a, b, cuts):
     out = [(a, b)]
@@ -218,14 +259,15 @@ def intervals_minus(a, b, cuts):
 
 bmw = bmesh.new(); bmb = bmesh.new()
 Z0, Z1 = FLOOR - 0.02, PLATE - 0.01
-for w in "SNWE":
+for w, (ra, rb) in [(w, r) for w in ("SNWE" + ("XY" if PORCH else "")) for r in
+                     wall_ranges({"X": "PX", "Y": "PY"}.get(w, w))]:
+    w = {"X": "PX", "Y": "PY"}.get(w, w)
     O, U, Nn, Lw = wall_frame(w)
     ops = [o for o in OPEN if o[0] == w]
-    half = Lw / 2 + WALL_OFF + 0.012
     BW = H["BW"]                                              # ក្តារជញ្ជាំង (200 or 165) x 12
-    k = int(round(2 * half / BW))
+    k = max(1, int(round((rb - ra) / BW)))
     for i in range(k):
-        u0 = -half + 2 * half * i / k; u1 = -half + 2 * half * (i + 1) / k
+        u0 = ra + (rb - ra) * i / k; u1 = ra + (rb - ra) * (i + 1) / k
         # cut the board where it overlaps an opening (split the board's width at the opening edges)
         segs_u = sorted(set([u0, u1] + [v for o in ops for v in (o[1] - o[2] / 2, o[1] + o[2] / 2) if u0 < v < u1]))
         for a, b in zip(segs_u[:-1], segs_u[1:]):
@@ -233,7 +275,9 @@ for w in "SNWE":
             cuts = [(FLOOR + o[4], FLOOR + o[4] + o[3]) for o in ops if abs(m_ - o[1]) < o[2] / 2]
             for z0, z1 in intervals_minus(Z0, Z1, cuts):
                 c = O + U * m_ + Vector((0, 0, (z0 + z1) / 2))
-                s = (b - a - 0.003) * U + Vector((0, 0, z1 - z0)) + 0.012 * Nn
+                g_ = 0.0015 * ((a == u0) + (b == u1))          # joint gaps only at real board edges, not at cuts
+                c = c + U * 0.0015 * ((a == u0) - (b == u1)) / 2
+                s = (b - a - g_) * U + Vector((0, 0, z1 - z0)) + 0.012 * Nn
                 box(bmw, c, (abs(s.x) or 0.012, abs(s.y) or 0.012, s.z))
         # batten (នីវ 35 x 12) over the joint
         if i > 0:
@@ -244,6 +288,21 @@ for w in "SNWE":
                 box(bmb, c, (abs(s.x) or 0.012, abs(s.y) or 0.012, s.z))
 add("walls", bmw, M_BOARD); add("battens", bmb, M_TRIM)
 
+if PORCH:                                                     # porch balustrade (elevations p71, p73): rails + slats
+    bm = bmesh.new(); RH = PORCH["rail"]
+    gaps = [(s[1] - s[2] / 2 - 0.03, s[1] + s[2] / 2 + 0.03) for s in H["STAIRS"] if s[0] == "W"]
+    runs = [((PORCH["x0"], y0_), (PORCH["x0"], y1_)) for y0_, y1_ in intervals_minus(PORCH["y0"], PORCH["y1"], gaps)]
+    runs.append(((PORCH["x0"], PORCH["y0"]), (PORCH["x1"], PORCH["y0"])))
+    for (xa, ya), (xb, yb) in runs:
+        a_ = Vector((xa, ya, FLOOR)); b_ = Vector((xb, yb, FLOOR)); L_ = (b_ - a_).length
+        for z_, hh in ((RH, 0.06), (0.10, 0.05)):
+            beam(bm, a_ + Vector((0, 0, z_)), b_ + Vector((0, 0, z_)), 0.07, hh)
+        n_ = max(1, int(L_ / 0.12))
+        for j in range(1, n_):
+            p = a_.lerp(b_, j / n_); box(bm, (p.x, p.y, FLOOR + (0.125 + RH - 0.03) / 2), (0.035, 0.035, RH - 0.155))
+        for p in (a_, b_): box(bm, (p.x, p.y, FLOOR + (RH + 0.05) / 2), (0.09, 0.09, RH + 0.05))
+    add("porch_rail", bm, M_TRIM)
+
 # wall plate, belt rail at floor level
 bm = bmesh.new()
 for s in (-1, 1):
@@ -252,7 +311,7 @@ for s in (-1, 1):
 add("plate", bm, M_BEAM)
 
 # window / door frames and leaves (closed, as drawn)
-bmf = bmesh.new(); bms = bmesh.new()
+bmf = bmesh.new(); bms = bmesh.new(); bmk = bmesh.new()
 for w, uc, ow, oh, sill, kind in OPEN:
     O, U, Nn, Lw = wall_frame(w)
     zb = FLOOR + sill; zt = zb + oh
@@ -275,19 +334,24 @@ for w, uc, ow, oh, sill, kind in OPEN:
             c = O + U * cu + Vector((0, 0, z)) + Nn * 0.01
             s = (ow / 2 - 0.14) * U + 0.012 * Nn + Vector((0, 0, ph))
             box(bms, c, (abs(s.x) or 0.012, abs(s.y) or 0.012, s.z))
-add("frames", bmf, M_TRIM); add("leaves", bms, M_SHUT)
+    c = O + U * uc + Vector((0, 0, (zb + zt) / 2)) - Nn * 0.04     # backing: no see-through (the model has no rooms)
+    s = (ow + 0.02) * U + 0.01 * Nn + Vector((0, 0, oh + 0.02))
+    box(bmk, c, (abs(s.x) or 0.01, abs(s.y) or 0.01, s.z))
+add("frames", bmf, M_TRIM); add("leaves", bms, M_SHUT); add("backing", bmk, M_UNDER)
 
 # ---------------------------------------------------------------- stairs (9 steps, handrails 950) and the awning
-def stair(end, SY, SW, RUN, awning):
+def stair(end, SY, SW, RUN, awning, opt=None):
+    opt = opt or {}
     sx = -1 if end == "W" else 1
     X0 = sx * (HX + 0.10)                                     # top, at the floor edge
     bm = bmesh.new()
-    top = Vector((X0, 0, FLOOR)); bot = Vector((X0 + sx * RUN, 0, 0.10))
+    zb_ = opt.get("base", 0.0) + 0.10; ns = opt.get("steps", 9)
+    top = Vector((X0, 0, FLOOR)); bot = Vector((X0 + sx * RUN, 0, zb_))
     for s in (-1, 1):
         y = SY + s * (SW / 2 + 0.025)
         beam(bm, bot + Vector((0, y, 0.05)), top + Vector((0, y, -0.05)), 0.05, 0.18, Vector((0, 0, 1)))
-    for i in range(1, 10):
-        p = bot.lerp(top, i / 10.0)
+    for i in range(1, ns + 1):
+        p = bot.lerp(top, i / (ns + 1.0))
         box(bm, (p.x, SY, p.z), (0.26, SW, 0.035))
     for s in (-1, 1):                                         # handrails
         y = SY + s * (SW / 2 + 0.03)
@@ -297,8 +361,14 @@ def stair(end, SY, SW, RUN, awning):
         beam(bm, bot + Vector((0, y, 0.95)), top + Vector((0, y, 0.95)), 0.05, 0.05)
         beam(bm, bot + Vector((0, y, 0.50)), top + Vector((0, y, 0.50)), 0.04, 0.04)
     add("stair_" + end, bm, M_TRIM)
-    bm = bmesh.new(); box(bm, (bot.x + sx * 0.25, SY, 0.05), (0.7, SW + 0.4, 0.10)); add("stair_pad_" + end, bm, M_CONC)
-    if not awning: return
+    bm = bmesh.new()
+    if "pad" in opt:                                          # raised concrete landing at the foot (plan p66)
+        pl, pw = opt["pad"]; hb = opt.get("base", 0.0) + 0.10
+        box(bm, (bot.x + sx * (pl / 2 - 0.15), SY, hb / 2), (pl, pw, hb))
+    else:
+        box(bm, (bot.x + sx * 0.25, SY, 0.05), (0.7, SW + 0.4, 0.10))
+    add("stair_pad_" + end, bm, M_CONC)
+    if not awning or not H.get("AWN"): return
     AW = H["AWN"]                                             # lean-to over the stair, on struts (side elevations)
     bm = bmesh.new()
     a0 = Vector((X0, 0, FLOOR + AW["z0"])); a1 = Vector((sx * (HX + AW["out"]), 0, FLOOR + AW["z1"]))
@@ -314,8 +384,8 @@ def stair(end, SY, SW, RUN, awning):
     if sx > 0: P = P[::-1]; uv = uv[::-1]
     STAIR_AWN.append((P, uv))
 STAIR_AWN = []
-for i_, (end, SY, SW, RUN) in enumerate(H["STAIRS"]):
-    stair(end, SY, SW, RUN, i_ == 0)
+for i_, st_ in enumerate(H["STAIRS"]):
+    stair(*st_[:4], i_ == 0, *st_[4:])
 
 def roof_quad(name, P, uvs, m, thick=0.04):
     bm_ = bmesh.new()
