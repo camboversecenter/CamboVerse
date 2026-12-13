@@ -17,8 +17,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 6 | យ័ន្តមហានិយម | 49 | traced, GLB (lines, tattoo alone); charm: wiping the face, or kept in a shirt pocket (name to be confirmed) |
 | 7 | យ័ន្តមហាសណ្តំ | 53 | traced, GLB (lines, tattoo alone); drawn on paper, on red, white or yellow cloth, or on a shirt (name to be confirmed) |
 | 8 | យន្តទ្វាទសរាសី | 71 | traced, GLB (lines, tattoo alone); called «មហាប្រយុទ្ធ»; put in the centre of a victory flag (name to be confirmed) |
+| 9 | យន្តសិទ្ធិវាសុំ | 84 | traced, GLB (lines, tattoo alone); the chief of all yantras; the 12 centre cells are explained in the book (name to be confirmed) |
 
-The book has 22 yantra drawings; 8 are done.
+The book has 22 yantra drawings; 9 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
