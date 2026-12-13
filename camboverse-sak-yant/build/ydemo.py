@@ -39,6 +39,18 @@ def mat(name, col, rough=0.5, sss=0.0):
     return m, b
 
 AIM = bpy.data.objects.new("aim", None); sc.collection.objects.link(AIM)
+def svg_mesh(path, res, extrude=0.0):
+    """SVG -> one mesh. Each <path> (one shape with its own holes) is filled on its own, then all are joined."""
+    import bmesh as _bm
+    before = set(bpy.data.objects); bpy.ops.import_curve.svg(filepath=path)
+    cs = [o for o in bpy.data.objects if o not in before and o.type == "CURVE"]
+    for c in cs:
+        c.data.dimensions = "2D"; c.data.fill_mode = "BOTH"; c.data.extrude = extrude; c.data.resolution_u = res
+    dg = bpy.context.evaluated_depsgraph_get(); bm = _bm.new()
+    for c in cs:
+        m = bpy.data.meshes.new_from_object(c.evaluated_get(dg)); m.transform(c.matrix_world); bm.from_mesh(m); bpy.data.meshes.remove(m)
+    for c in cs: bpy.data.objects.remove(c)
+    me = bpy.data.meshes.new("yantra_ink"); bm.to_mesh(me); bm.free(); return me
 def light(name, loc, energy, size, col=(1, 1, 1)):
     d = bpy.data.lights.new(name, "AREA"); d.energy = energy; d.color = col; d.size = size
     o = bpy.data.objects.new(name, d); o.location = loc; sc.collection.objects.link(o)
@@ -77,11 +89,7 @@ bpy.context.view_layer.update()
 al = np.array(img.pixels[:]).reshape(ih, iw, 4)[..., 3] > 0.5
 ys_, xs_ = np.where(al)
 u0, u1, v0, v1 = xs_.min() / iw, (xs_.max() + 1) / iw, ys_.min() / ih, (ys_.max() + 1) / ih
-bpy.ops.import_curve.svg(filepath=YD + "/yantra.svg")
-tc_ = [o for o in bpy.data.objects if o.type == "CURVE"][0]
-tc_.data.dimensions = "2D"; tc_.data.fill_mode = "BOTH"; tc_.data.extrude = 0; tc_.data.resolution_u = 4
-dg = bpy.context.evaluated_depsgraph_get()
-tm = bpy.data.meshes.new_from_object(tc_.evaluated_get(dg)); tm.transform(tc_.matrix_world); bpy.data.objects.remove(tc_)
+tm = svg_mesh(YD + "/yantra.svg", 4)
 xs = [v.co.x for v in tm.vertices]; ys = [v.co.y for v in tm.vertices]
 x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
 PW = pj.matrix_world.copy()

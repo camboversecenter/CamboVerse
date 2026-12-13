@@ -38,14 +38,40 @@ def pts(curve, k=10):
                 u = 1 - t; P.append((u**3*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t**3*d[0], u**3*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t**3*d[1]))
         a = T(seg.end_point)
     return P
-# SVG (even-odd fill: holes are inside outlines)
-ds = []
-for c in path:
+# SVG: one <path> per shape (an outline and its own holes), so a fill error can't spread between shapes
+PL = [np.array(pts(c, 4), np.float32) for c in path]
+BB = [(p[:, 0].min(), p[:, 1].min(), p[:, 0].max(), p[:, 1].max()) for p in PL]
+AR = [(b[2] - b[0]) * (b[3] - b[1]) for b in BB]
+par = [-1] * len(path)
+for i, p in enumerate(PL):
+    x, y = float(p[0, 0]), float(p[0, 1]); best = -1
+    for j, b in enumerate(BB):
+        if j == i or AR[j] <= AR[i] or not (b[0] <= x <= b[2] and b[1] <= y <= b[3]): continue
+        if cv2.pointPolygonTest(PL[j], (x, y), False) > 0 and (best < 0 or AR[j] < AR[best]): best = j
+    par[i] = best
+dep = []
+for i in range(len(path)):
+    d, k = 0, par[i]
+    while k >= 0: d += 1; k = par[k]
+    dep.append(d)
+def _unused(c):
     s = "M%.2f,%.2f" % T(c.start_point)
     for seg in c.segments:
         s += ("L%.2f,%.2fL%.2f,%.2f" % (*T(seg.c), *T(seg.end_point))) if seg.is_corner else ("C%.2f,%.2f %.2f,%.2f %.2f,%.2f" % (*T(seg.c1), *T(seg.c2), *T(seg.end_point)))
-    ds.append(s + "Z")
-open(out + "/yantra.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d"><path fill="#000" fill-rule="evenodd" d="%s"/></svg>' % (W, H, " ".join(ds)))
+    return s + "Z"
+grp = {i: [i] for i in range(len(path)) if dep[i] % 2 == 0}
+for i in range(len(path)):
+    if dep[i] % 2 == 1 and par[i] in grp: grp[par[i]].append(i)
+# clean, valid polygons (shapely): no ring crosses another, so a 3D fill can never flood a cell
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+from shapely.validation import make_valid
+PS = [make_valid(Polygon(pts(path[v[0]], 6), [pts(path[h], 6) for h in v[1:]])) for v in grp.values()]
+G = unary_union(PS).simplify(0.35)
+polys = [g for g in getattr(G, "geoms", [G]) if g.geom_type == "Polygon" and g.area > 4]
+def ring(r): c = list(r.coords)[:-1]; return "M" + "L".join("%.2f,%.2f" % p for p in c) + "Z"
+open(out + "/yantra.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d">%s</svg>' % (W, H, "".join('<path fill="#000" fill-rule="evenodd" d="%s"/>' % " ".join([ring(p.exterior)] + [ring(h) for h in p.interiors]) for p in polys)))
+print("polygons", len(polys))
 # 4096 px raster, even-odd
 R = 4096 / max(W, H); m = np.zeros((int(H * R), int(W * R)), bool)
 for c in path:

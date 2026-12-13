@@ -35,15 +35,26 @@ def light(name, kind, loc, rot, energy, size, col=(1, 1, 1)):
     return o
 AIM = None
 
+def svg_mesh(path, res, extrude=0.0):
+    """SVG -> one mesh. Each <path> (one shape with its own holes) is filled on its own, then all are joined."""
+    import bmesh as _bm
+    before = set(bpy.data.objects); bpy.ops.import_curve.svg(filepath=path)
+    cs = [o for o in bpy.data.objects if o not in before and o.type == "CURVE"]
+    for c in cs:
+        c.data.dimensions = "2D"; c.data.fill_mode = "BOTH"; c.data.extrude = extrude; c.data.resolution_u = res
+    dg = bpy.context.evaluated_depsgraph_get(); bm = _bm.new()
+    for c in cs:
+        m = bpy.data.meshes.new_from_object(c.evaluated_get(dg)); m.transform(c.matrix_world); bm.from_mesh(m); bpy.data.meshes.remove(m)
+    for c in cs: bpy.data.objects.remove(c)
+    me = bpy.data.meshes.new("yantra_ink"); bm.to_mesh(me); bm.free(); return me
 def ease(t): return t * t * (3 - 2 * t)
 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
 
 if panel == "left":
     # ---- cloth panel (ក្រណាត់) with raised ink ----
-    bpy.ops.import_curve.svg(filepath=YD + "/yantra.svg")
-    cu = [o for o in bpy.data.objects if o.type == "CURVE"][0]
-    cu.data.dimensions = "2D"; cu.data.fill_mode = "BOTH"; cu.data.extrude = 0.0012; cu.data.resolution_u = 6
+    cu = bpy.data.objects.new("yantra_ink", svg_mesh(YD + "/yantra.svg", 3 if fr == "glb" else 6, 0.0012)); sc.collection.objects.link(cu)
+    bpy.context.view_layer.update()
     dx, dy = cu.dimensions[0], cu.dimensions[1]
     s = 0.40 / max(dx, dy); cu.scale = (s / cu.scale[0] * cu.scale[0],) * 3
     bpy.context.view_layer.update()
@@ -166,7 +177,7 @@ if fr == "glb":                                           # static GLB export in
         bpy.data.objects.remove(o)
     if panel == "left":
         root.rotation_euler = (math.radians(90), 0, 0)
-        cu.data.resolution_u = 3; cu.name = "yantra_ink"; cl.name = "cloth"; bd.name = "border"
+        cu.name = "yantra_ink"; cl.name = "cloth"; bd.name = "border"
         bpy.context.view_layer.objects.active = cu; cu.select_set(True); bpy.ops.object.convert(target="MESH")
         if os.environ.get("LINES_ONLY"):                    # the yantra alone: ink lines, no cloth behind
             bpy.data.objects.remove(cl); bpy.data.objects.remove(bd)
@@ -179,12 +190,7 @@ if fr == "glb":                                           # static GLB export in
         im_ = bpy.data.images["yantra_ink.png"]; iw, ih_ = im_.size; al = al.reshape(ih_, iw) > 0.5
         ys_, xs_ = np.where(al)                                            # ink extent in the image, 0..1 (v up)
         u0, u1, v0, v1 = xs_.min() / iw, (xs_.max() + 1) / iw, ys_.min() / ih_, (ys_.max() + 1) / ih_
-        bpy.ops.import_curve.svg(filepath=YD + "/yantra.svg")
-        tc_ = [o for o in bpy.data.objects if o.type == "CURVE"][0]
-        tc_.data.dimensions = "2D"; tc_.data.fill_mode = "BOTH"; tc_.data.extrude = 0; tc_.data.resolution_u = 3
-        dg = bpy.context.evaluated_depsgraph_get()
-        tm = bpy.data.meshes.new_from_object(tc_.evaluated_get(dg)); tm.transform(tc_.matrix_world)
-        bpy.data.objects.remove(tc_)
+        tm = svg_mesh(YD + "/yantra.svg", 3)
         xs = [v.co.x for v in tm.vertices]; ys = [v.co.y for v in tm.vertices]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
         PW = pj.matrix_world.copy()
