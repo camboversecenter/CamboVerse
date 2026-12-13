@@ -24,8 +24,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 13 | យ័ន្តមហាអំដ្ឋាន | 91 | traced, GLB (lines, tattoo alone); also called «បណ្ដូលករណីយ៍»; wards off weapons (name to be confirmed) |
 | 14 | យ័ន្តទង់ជ័យ | 94 | traced, GLB (lines, tattoo alone); put in the centre of a victory flag carried before the army or the group (name to be confirmed) |
 | 15 | យ័ន្តមហានាម | 96 | traced, GLB (lines, tattoo alone); great power; put on a flag, worn on the head or as a waist cloth; drives off thieves (name to be confirmed) |
+| 16 | យន្តមណីចិន្ដា | 98 | traced, GLB (lines, tattoo alone); named after the Manicinta gem; for affection and goodwill (ស្នេហ៍) (name to be confirmed) |
 
-The book has 22 yantra drawings; 15 are done.
+The book has 22 yantra drawings; 16 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
