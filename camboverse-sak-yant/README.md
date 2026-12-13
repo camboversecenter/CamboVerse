@@ -17,9 +17,8 @@ The book has 22 yantra drawings. The others will follow.
 
 ## 3D models (GLB)
 - `glb/yantra05_cloth.glb` (7.4 MB): the cloth with a red border; the yantra lines are real raised black ink.
-- `glb/yantra05_body.glb` (5.8 MB): the MakeHuman base body (CC0), a dark red សំពត់, and the tattoo as its own thin
-  layer (`yantra_tattoo`), 0.6 mm above the skin, using the full 4096 px ink with transparency. Hide or move it apart
-  from the body.
+- Body GLBs (the yantra on the MakeHuman base body) are heavy, so they are not kept in git; rebuild them with the
+  commands below.
 - `glb/yantra05_tattoo_only.glb` (13 MB): the tattoo yantra alone, body taken off. The ink lines are real shapes
   that keep the curve of the upper back; nothing is see-through.
 
