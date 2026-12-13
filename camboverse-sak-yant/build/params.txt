@@ -13,3 +13,4 @@
 12 90 22,30,645,795
 13 92 28,62,712,712
 14 95 60,38,660,578 IMG=src/p95_nocap.png (caption under the drawing blanked: box 222,530,460,572)
+15 97 0,0,992,1068 IMG=img/p97-001.png (the book's white-on-black copy of this page; auto-inverted)
