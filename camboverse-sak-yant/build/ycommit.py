@@ -24,7 +24,7 @@ rows = [r for r in rows if not r.startswith(f"| {int(N)} |")]
 rows.append(f"| {int(N)} | {NAME} | {PAGE} | traced, GLB (lines, tattoo alone); {USE} (name to be confirmed) |")
 rows.sort(key=lambda r: int(r.split("|")[1]))
 rd = head + "| # | Yantra | Book page | Status |\n|---|---|---|---|\n" + "\n".join(rows) + "\n" + tail
-rd = re.sub(r"The book has 22 yantra drawings\..*\n", f"The book has 22 yantra drawings; {len(rows)} are done.\n", rd)
+rd = re.sub(r"The book has 22 yantra drawings[.;].*\n", f"The book has 22 yantra drawings; {len(rows)} are done.\n", rd)
 open(Q + "/README.md", "w").write(rd)
 run("git", "-C", R, "add", "camboverse-sak-yant")
 an = subprocess.run(["git", "-C", R, "log", "-1", "--format=%an"], capture_output=True, text=True).stdout.strip()

@@ -11,9 +11,10 @@ human body. The demo video puts the yantra on the left and the body on the right
 |---|---|---|---|
 | 1 | យ័ន្តសិទ្ធិពល | 30 | traced, GLB (lines, tattoo alone); for engraving on silver or gold (name to be confirmed) |
 | 2 | យ័ន្តប្រជុំធាតុ | 32 | traced, GLB (lines, tattoo alone); placed at the four corners of a place (name to be confirmed) |
+| 3 | យ័ន្តព្យ៉ាគៅលឿន | 35 | traced, GLB (lines, tattoo alone); 8 sheets buried in the 8 directions, or on white cloth as a headband (name to be confirmed) |
 | 5 | យ័ន្តទិព្វចក្រ | 45 | traced, 3D demo v2, GLB (name to be confirmed) |
 
-The book has 22 yantra drawings; 2 are done.
+The book has 22 yantra drawings; 4 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
