@@ -46,7 +46,7 @@ TGT = V(0.80, 0.0, 1.50)        # the partner's chin (partner stands at x = 0.92
 GUARD = dict(hip=V(-0.02, 0.0, 0.86), hy=40.0, tw=0.0, lean=6.0,
              fL=V(-0.26, 0.15, 0.0), fR=V(0.24, -0.13, 0.0),
              hR=V(0.30, -0.10, 1.40), hL=V(0.16, 0.10, 1.44),
-             eR=V(0.2, -0.6, -1.0), eL=V(0.2, 0.7, -1.0), kL=None, kR=None, look=TGT)
+             eR=V(0.2, -0.6, -1.0), eL=V(0.2, 0.7, -1.0), kL=None, kR=None, dL=None, dR=None, look=TGT)
 def P(**kw):
     p = dict(GUARD); p.update(kw); return p
 
@@ -110,11 +110,19 @@ def mix(a, b, u):
     if a is None or b is None: return b if u > 0.5 else a
     if isinstance(a, Vector): return a.lerp(b, u)
     return a + (b - a) * u
+def deflt(p, k):   # the default knee pole / flat-foot direction of pose p, for blending into a kick
+    sgn = 1 if k[1] == "L" else -1
+    if k[0] == "k": return fwd(p["hy"]) * 1.0 + left(p["hy"]) * 0.18 * sgn
+    return fwd(p["hy"] - sgn * 25) + V(0, 0, -0.25)
 def pose_at(t):
     for i in range(1, len(KEYS)):
         if t <= KEYS[i][0]:
             ta, pa = KEYS[i - 1][0], KEYS[i - 1][1]; tb, pb, e = KEYS[i][0], KEYS[i][1], KEYS[i][2]
             u = ease((t - ta) / max(tb - ta, 1e-6), e)
+            for k in ("kL", "kR", "dL", "dR"):
+                if (pa[k] is None) != (pb[k] is None):
+                    if pa[k] is None: pa = dict(pa); pa[k] = deflt(pa, k)
+                    else: pb = dict(pb); pb[k] = deflt(pb, k)
             return {k: mix(pa[k], pb[k], u) for k in pa}
     return KEYS[-1][1]
 
@@ -128,14 +136,23 @@ def solve(p):
     J["shoL"], J["shoR"] = J["chest"] + left(sy) * SH_W - up * 0.03, J["chest"] - left(sy) * SH_W - up * 0.03
     J["neck"] = J["chest"] + up * 0.02
     look = (p["look"] - J["neck"]).normalized()
+    hl = V(look.x, look.y, 0)
+    if hl.length > 1e-6:   # the neck turns at most 100° from the shoulders (spinning kicks: look over the shoulder)
+        a = math.degrees(math.atan2(hl.y, hl.x)) - sy; a = (a + 180) % 360 - 180
+        if abs(a) > 100:
+            c = rot_z(sy + math.copysign(100, a), V(1, 0, 0)) * hl.length; look = V(c.x, c.y, look.z).normalized()
     J["head"] = J["neck"] + (up * 0.9 + look * 0.25).normalized() * (NECK + HEAD_R * 0.9)
     J["look"] = look
     for s, sgn in (("L", 1), ("R", -1)):
         f = p["f" + s]; ank = V(f.x, f.y, ANK + f.z)
         kp = p["k" + s] or (fwd(hy) * 1.0 + left(hy) * 0.18 * sgn)
         J["knee" + s], J["ank" + s] = ik2(J["hip" + s], ank, L_TH, L_SH, kp)
-        J["toe" + s] = V(ank.x, ank.y, 0.03) + fwd(hy - sgn * 25) * 0.17
-        J["heel" + s] = V(ank.x, ank.y, 0.035) - fwd(hy - sgn * 25) * 0.05
+        fd = p.get("d" + s)
+        if fd is None:   # flat foot (the punches and elbows clips)
+            J["toe" + s] = V(ank.x, ank.y, f.z + 0.03) + fwd(hy - sgn * 25) * 0.17
+            J["heel" + s] = V(ank.x, ank.y, f.z + 0.035) - fwd(hy - sgn * 25) * 0.05
+        else:            # kicks: the foot points along d from the (reached) ankle
+            fd = fd.normalized(); a2 = J["ank" + s]; J["toe" + s] = a2 + fd * 0.16; J["heel" + s] = a2 - fd * 0.06
         hand = p["h" + s]; sh = J["sho" + s]
         d = (hand - sh); wr = hand - d.normalized() * FIST
         J["elb" + s], J["wri" + s] = ik2(sh, wr, L_UA, L_FA, p["e" + s])
@@ -192,11 +209,77 @@ MOVES.update({
                          (close(hip=V(0.24, 0, 0.83), hy=32, tw=-22, lean=8, look=HF), V(0.50, -0.05, 1.50), V(-0.25, 0.97, 0.0))),
 })
 
+# ---------------------------------------------------------------- kicks (មេគុនជើង, book pp 25–30)
+# The standing kicks only (5, 7–12). Round kicks swing the rear (left, blue) leg unless the book's text implies the
+# front leg; the shin or the heel strikes, as the book says.
+PK = (0.88, 0.0, 180.0); HK = phead(*PK)   # partner a long step away: head centre x 0.90, face x ≈ 0.80
+def GH(p):
+    """hands up in the guard, carried along with the chest (the guard's hand offsets in the shoulders' frame)"""
+    J = solve(p); sy = p["hy"] + p["tw"]; up = (J["chest"] - J["hips"]).normalized(); c = J["chest"]
+    p = dict(p); p["hR"] = c + fwd(sy) * 0.134 + left(sy) * -0.282 + up * 0.073
+    p["hL"] = c + fwd(sy) * 0.155 + left(sy) * -0.039 + up * 0.113
+    p["eR"] = rot_z(sy - 40, GUARD["eR"]); p["eL"] = rot_z(sy - 40, GUARD["eL"]); return p
+def KP(s, ankle, d, knee=None, **kw):
+    """a kicking pose: leg s's ankle at `ankle`, the foot pointing along d, knee pole `knee`; hands in the guard"""
+    p = P(**kw); p["f" + s] = ankle - V(0, 0, ANK); p["d" + s] = d; p["k" + s] = knee
+    p["look"] = kw.get("look", HK); return GH(p)
+def shin(p, s, T):   # where the shin meets the target: the point of the knee→ankle line nearest T
+    J = solve(p); a, b = J["knee" + s], J["ank" + s]; d = b - a
+    u = max(0.0, min(1.0, (T - a).dot(d) / d.length_squared)); return a + d * u
+def kmove(kh, en, page, keys, **kw):
+    m = dict(kh=kh, en=en, page=page, keys=keys); m.update(kw); return m
+k7 = KP("L", V(1.00, 0.14, 1.52), V(0.45, -0.85, 0.05), V(0.1, 0.3, 1.0), hip=V(0.30, 0.02, 0.95), fR=V(0.30, -0.11, 0.0), hy=-70, tw=35, lean=-16, look=HK)
+k8 = KP("L", V(1.08, 0.24, 1.08), V(0.5, -0.85, -0.1), V(0.2, 0.2, 1.0), hip=V(0.30, 0.02, 0.88), hy=-60, tw=30, lean=-10,
+        fR=V(0.36, -0.13, 0.0), look=HK)
+k12 = KP("R", V(1.00, -0.14, 1.50), V(0.45, 0.85, 0.05), V(0.1, -0.3, 1.0), hip=V(0.26, -0.02, 0.95), hy=100, tw=-55, lean=-14,
+         fL=V(0.10, 0.12, 0.0), look=HK)
+MOVES.update({
+    # 5 ធាក់ទប់ — lift the foot from below and push-kick (sole) to stop the partner as they rush in, at the solar plexus
+    "thak-tob": kmove("ធាក់ទប់", "Push-kick with the sole to stop the partner coming in", "book p.27 (kick 5)", [
+        (0.3, KP("R", V(0.26, -0.08, 0.52), V(0.6, 0, -0.8), V(1, 0, 0.7), hip=V(-0.04, 0, 0.88), hy=30, lean=-4,
+                 fL=V(-0.14, 0.12, 0.0)), "s"),
+        (0.25, KP("R", V(0.74, -0.05, 1.06), V(0.15, 0, 1), V(1, 0, 0.3), hip=V(0.02, 0, 0.88), hy=30, lean=-14,
+                  fL=V(-0.12, 0.12, 0.0)), "o", V(0.80, -0.04, 1.14))]),
+    # 7 ផ្ទាប់ចាន — the shin (left or right leg) swung round into the neck or the head, above all the temple
+    "phtoab-chan": kmove("ផ្ទាប់ចាន", "Round kick with the shin to the neck or the head (temple)", "book p.28 (kick 7)", [
+        (0.3, KP("L", V(0.12, 0.42, 0.62), V(0.4, -0.2, -0.9), V(0.6, 0.6, 0.6), hip=V(0.12, 0.02, 0.88), hy=-20, tw=20, lean=-4), "s"),
+        (0.3, k7, "o", shin(k7, "L", V(0.88, 0.10, 1.54)))]),
+    # 8 ទាត់កាត់ត្រឡាច — step forward a little, then a bent-knee kick with the shin into the side: the waist, ribs, chest
+    "kat-tralach": kmove("ទាត់កាត់ត្រឡាច", "Step in, then the shin into the side of the body (ribs)", "book p.28 (kick 8)", [
+        (0.3, KP("L", V(0.10, 0.40, 0.46), V(0.4, -0.2, -0.9), V(0.6, 0.6, 0.5), hip=V(0.16, 0.02, 0.86), hy=-15, tw=15, lean=0,
+                 fR=V(0.36, -0.13, 0.0)), "s"),
+        (0.3, k8, "o", shin(k8, "L", V(0.88, 0.20, 1.12)))]),
+    # 9 នាគវ៉ាចកន្ទុយ — step forward a little, spin the body round, the leg raised high into the face with the heel
+    "neak-vach-kantuy": kmove("នាគវ៉ាចកន្ទុយ", "Step, spin round, the heel high into the face", "book p.29 (kick 9)", [
+        (0.32, GH(P(hip=V(0.14, 0.0, 0.86), hy=150, lean=12, fR=V(0.34, -0.13, 0.0), fL=V(-0.02, 0.10, 0.30), dL=V(-0.6, 0, -0.8),
+                    kL=V(-1, 0, 0.3), look=HK)), "s"),
+        (0.28, KP("L", V(0.82, 0.0, 1.50), V(-0.15, 0.1, -1.0), V(0, 0, -1), hip=V(0.18, 0.02, 0.92), hy=215, lean=26,
+                  fR=V(0.34, -0.13, 0.0)), "o", V(0.82, 0.0, 1.50))], spin=360),
+    # 10 ហនុមានលេងកន្ទុយ — the foot kicks flicking up, rising straight from below
+    "hanuman-leng-kantuy": kmove("ហនុមានលេងកន្ទុយ", "A flicking kick, rising straight up from below into the chin", "book p.30 (kick 10)", [
+        (0.28, GH(P(hip=V(0.02, 0, 0.86), hy=20, lean=10, fL=V(-0.36, 0.15, 0.12), dL=V(0.5, 0, -0.85), kL=V(1, 0, -0.2), look=HK)), "s"),
+        (0.25, KP("L", V(0.76, 0.0, 1.36), V(0.2, 0, 1.0), V(1, 0, 1), hip=V(0.12, 0.0, 0.90), hy=-20, lean=-12), "o",
+         V(0.80, 0.0, 1.46))]),
+    # 11 ហនុមានលេង… (last word to confirm) — the heel kicks forward, coming down from above
+    "hanuman-leng-2": kmove("ហនុមានលេង…", "The heel comes down from above onto the face", "book p.30 (kick 11)", [
+        (0.35, KP("L", V(0.42, 0.06, 1.74), V(0.3, 0, 1.0), V(1, 0, 0.5), hip=V(0.10, 0.02, 0.90), hy=-15, lean=-18), "s"),
+        (0.25, KP("L", V(0.80, 0.0, 1.50), V(0.25, 0, 1.0), V(1, 0, 0.5), hip=V(0.20, 0.02, 0.90), hy=-10, lean=-8), "o",
+         V(0.82, 0.0, 1.50))]),
+    # 12 ហនុមានហូតព្រះខ័ន… (ending to confirm) — the shin kicks across, level, into the side of the face
+    "hanuman-hout": kmove("ហនុមានហូតព្រះខ័ន…", "The front leg's shin, level, into the side of the face", "book p.30 (kick 12)", [
+        (0.3, KP("R", V(0.14, -0.40, 0.60), V(0.4, 0.2, -0.9), V(0.6, -0.6, 0.6), hip=V(0.06, -0.02, 0.88), hy=60, tw=-20, lean=-4,
+                 fL=V(-0.04, 0.13, 0.0)), "s"),
+        (0.3, k12, "o", shin(k12, "R", V(0.86, -0.10, 1.54)))]),
+})
+
 CLIPS = {
     "punches": dict(kh="មេគុនដាល់", en="basic punches", partner=(0.92, 0.0, 180.0),
                     order=["guard", "sar-chey", "preah-chan", "domrei", "ruam", "phnhoch", "nheat-saeuy", "nheat-khveng"]),
     "elbows": dict(kh="មេគុនកែងដៃ", en="elbows", partner=(0.58, 0.0, 180.0),
                    order=["guard", "rinh-srab", "bok-chamhieng", "keas", "puh", "sak-slab", "kaeng-saeuy", "kaeng-stang"]),
+    "kicks": dict(kh="មេគុនជើង", en="kicks", partner=PK,
+                  order=["guard", "thak-tob", "phtoab-chan", "kat-tralach", "neak-vach-kantuy", "hanuman-leng-kantuy",
+                         "hanuman-leng-2", "hanuman-hout"]),
 }
 CLIP = CLIPS[A.get("clip", "punches")]
 ORDER = A.get("moves") or CLIP["order"]
@@ -218,8 +301,10 @@ for name in ORDER:
             dt, p, e = key[:3]; t += dt * k; KEYS.append((t, p, e, key[3] if len(key) > 3 else None))
             if len(key) > 3: HITS.append((t, key[3]))
         t += 0.35 * k; KEYS.append((t, KEYS[-1][1], "s", None))   # hold at the end of the strike
-        t += BACK * k; KEYS.append((t, P(), "s", None))            # back to the guard
-        t += REST; KEYS.append((t, P(), "s", None))
+        sp = m.get("spin", 0)   # a spinning kick finishes its turn: back to the guard one full turn on (the same pose)
+        t += BACK * k * (1.6 if sp else 1); KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None))
+        t += REST; KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None))
+        if sp: KEYS.append((t + 1e-4, P(), "s", None))
     SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], reps=reps,
                      partner=m.get("partner", CLIP["partner"])))
 T_END = t + 0.4
