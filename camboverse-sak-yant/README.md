@@ -28,8 +28,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 17 | យ័ន្តទ្វាទសគុណ | 100 | traced, GLB (lines, tattoo alone); hung over doors of temples, huts, halls and houses; wards off black magic, harmful spirits and ghosts (name to be confirmed) |
 | 18 | យន្តអដ្ឋាន | 101 | traced, GLB (lines, tattoo alone); guards against blows and all weapons from every side (front, back, left, right, above, below) (name to be confirmed) |
 | 19 | យ័ន្តព្យ៉ាគៅលឿន ទី១ | 118 | traced, GLB (lines, tattoo alone); first of the four «ព្យ៉ាគៅលឿន» yantras (book heading «យ័ន្តព្យ៉ាគៅលឿនទាំង ៤») (name to be confirmed) |
+| 20 | យ័ន្តព្យ៉ាគៅលឿន ទី២ | 119 | traced, GLB (lines, tattoo alone); second of the four «ព្យ៉ាគៅលឿន» yantras (name to be confirmed) |
 
-The book has 22 yantra drawings; 19 are done.
+The book has 22 yantra drawings; 20 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
