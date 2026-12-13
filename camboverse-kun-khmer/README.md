@@ -7,7 +7,7 @@ and the book page it comes from.
 
 > ⚠️ **Draft.** The poses are our reading of the book's text and photo sequences, built by code in Blender with AI
 > assistance. **No Kun Khmer teacher has reviewed them yet.** The move names were read from the book and checked by
-> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed; the names of kicks 11 and 12, the bracketed word of knee 5 and block 4 still to confirm). The
+> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed; kicks 11–12, knee 5 and block 4 confirmed). The
 > figure is a generic mannequin, not a real person.
 
 | Clip | Moves | Length |
@@ -74,8 +74,8 @@ The partner stands a long step away (0.88 m). The kicking leg's foot is red (rig
 | 4 | ទាត់កាត់ត្រឡាច | step in, then the shin into the side of the body (ribs) | kick 8, p.28 |
 | 5 | នាគវ៉ាចកន្ទុយ | step, spin round, the heel high into the face | kick 9, p.29 |
 | 6 | ហនុមានលេងកន្ទុយ | a flicking kick, rising straight up from below into the chin | kick 10, p.30 |
-| 7 | ហនុមានលេង… | the heel comes down from above onto the face | kick 11, p.30 (last word to confirm) |
-| 8 | ហនុមានហូតព្រះខ័ន… | the front leg's shin, level, into the side of the face | kick 12, p.30 (name to confirm) |
+| 7 | ហនុមានលេងរាង | the heel comes down from above onto the face | kick 11, p.30 |
+| 8 | ហនុមានហូតព្រះខ័ន | the front leg's shin, level, into the side of the face | kick 12, p.30 |
 
 Not in this clip yet: the ground kicks (1–2), the kicks after a fall or jump (3, 4, 6) and the spinning kicks from
 the knee or a jump (13–14).
@@ -88,7 +88,7 @@ The partner stands close again (0.58 m). Each knee is aimed with `KN()`: the thi
 | # | Khmer | What it is | Book |
 |---|---|---|---|
 | 1 | ជំហរបក្សីចាំក្រុង | the guard | stance 10, p.14 |
-| 2 | វាយជង្គង់ខ្លី | both hands hold the partner's neck, the knee into the stomach | knee 5, p.33 (a word in brackets to confirm) |
+| 2 | វាយជង្គង់ខ្លី (ចង្វាយផ្ដៅ) | both hands hold the partner's neck, the knee into the stomach | knee 5, p.33 |
 | 3 | ជង្គង់ស្រួច | step in, the knee straight into the solar plexus or the stomach | knee 7, p.34 |
 | 4 | ហនុមានទល់មេឃ | the front knee drives straight up | knee 8, p.35 |
 | 5 | ហនុមានវែកពពក | the bent knee swings level from the side, outside in | knee 9, p.35 |
@@ -109,7 +109,7 @@ down from above, or kicks, and the fighter blocks. The light marks the contact.
 | 2 | មេផាត់ | punches | slaps the punch aside with the palm | block 1, p.36 |
 | 3 | មេផាត់កែងដៃ | punches | steps out to the side and pushes the elbow away | block 2, p.36 |
 | 4 | មេសម | punches | lifts both arms, elbows bent, to cover the face | block 3, p.37 |
-| 5 | មេលឹប | punches | slips out and ducks under the punching arm | block 4, p.37 (to confirm) |
+| 5 | មេលឹប | punches | slips out and ducks under the punching arm | block 4, p.37 |
 | 6 | មេជ្រោង | strikes down from above | props the striking arm up from below | block 5, p.38 |
 | 7 | មេបិទជង្គង់ស្រប | kicks to the side | lifts the knee and brings the elbow down along it | block 6, p.38 |
 | 8 | ធាក់ទប់ស្រប | starts a kick | stops it with a stamp of the foot on the partner's knee | block 7, p.39 |

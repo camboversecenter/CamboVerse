@@ -1,7 +1,7 @@
 {
  "format": "CamboVerse Kun Khmer moves v2",
  "source": "RCAF manual «ក្បាច់គុនកងយោធពលខេមរភូមិន្ទ», chapter 2 (cited, not copied)",
- "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Still to confirm: block 4 (មេលឹប, as printed), the word in brackets after knee 5 (វាយជង្គង់ខ្លី), the last word of kick 11 (ហនុមានលេង…) and the full name of kick 12 (ហនុមានហូតព្រះខ័ន…).",
+ "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Confirmed by the owner: knee 5 (ចង្វាយផ្ដៅ), kick 11 ហនុមានលេងរាង, kick 12 ហនុមានហូតព្រះខ័ន, block 4 មេលឹប.",
  "poses": "our reading of the book's text and photos; NOT yet reviewed by a Kun Khmer teacher",
  "partner": "[x, y, facing in degrees]; 180 = facing the fighter",
  "clips": [
@@ -451,7 +451,7 @@
     },
     {
      "id": "hanuman-leng-2",
-     "kh": "ហនុមានលេង…",
+     "kh": "ហនុមានលេងរាង",
      "en": "The heel comes down from above onto the face",
      "book": "kick 11, book p.30",
      "clip_s": [
@@ -468,7 +468,7 @@
     },
     {
      "id": "hanuman-hout",
-     "kh": "ហនុមានហូតព្រះខ័ន…",
+     "kh": "ហនុមានហូតព្រះខ័ន",
      "en": "The front leg's shin, level, into the side of the face",
      "book": "kick 12, book p.30",
      "clip_s": [
@@ -522,7 +522,7 @@
     },
     {
      "id": "kneel-khley",
-     "kh": "វាយជង្គង់ខ្លី",
+     "kh": "វាយជង្គង់ខ្លី (ចង្វាយផ្ដៅ)",
      "en": "Hold the neck with both hands, the knee into the stomach",
      "book": "knee 5, book p.33",
      "clip_s": [

@@ -261,13 +261,13 @@ MOVES.update({
         (0.28, GH(P(hip=V(0.02, 0, 0.86), hy=20, lean=10, fL=V(-0.36, 0.15, 0.12), dL=V(0.5, 0, -0.85), kL=V(1, 0, -0.2), look=HK)), "s"),
         (0.25, KP("L", V(0.76, 0.0, 1.36), V(0.2, 0, 1.0), V(1, 0, 1), hip=V(0.12, 0.0, 0.90), hy=-20, lean=-12), "o",
          V(0.80, 0.0, 1.46))]),
-    # 11 ហនុមានលេង… (last word to confirm) — the heel kicks forward, coming down from above
-    "hanuman-leng-2": kmove("ហនុមានលេង…", "The heel comes down from above onto the face", "book p.30 (kick 11)", [
+    # 11 ហនុមានលេងរាង — the heel kicks forward, coming down from above
+    "hanuman-leng-2": kmove("ហនុមានលេងរាង", "The heel comes down from above onto the face", "book p.30 (kick 11)", [
         (0.35, KP("L", V(0.42, 0.06, 1.74), V(0.3, 0, 1.0), V(1, 0, 0.5), hip=V(0.10, 0.02, 0.90), hy=-15, lean=-18), "s"),
         (0.25, KP("L", V(0.80, 0.0, 1.50), V(0.25, 0, 1.0), V(1, 0, 0.5), hip=V(0.20, 0.02, 0.90), hy=-10, lean=-8), "o",
          V(0.82, 0.0, 1.50))]),
-    # 12 ហនុមានហូតព្រះខ័ន… (ending to confirm) — the shin kicks across, level, into the side of the face
-    "hanuman-hout": kmove("ហនុមានហូតព្រះខ័ន…", "The front leg's shin, level, into the side of the face", "book p.30 (kick 12)", [
+    # 12 ហនុមានហូតព្រះខ័ន — the shin kicks across, level, into the side of the face
+    "hanuman-hout": kmove("ហនុមានហូតព្រះខ័ន", "The front leg's shin, level, into the side of the face", "book p.30 (kick 12)", [
         (0.3, KP("R", V(0.14, -0.40, 0.60), V(0.4, 0.2, -0.9), V(0.6, -0.6, 0.6), hip=V(0.06, -0.02, 0.88), hy=60, tw=-20, lean=-4,
                  fL=V(-0.04, 0.13, 0.0)), "s"),
         (0.3, k12, "o", shin(k12, "R", V(0.86, -0.10, 1.54)))]),
@@ -288,9 +288,9 @@ def nmove(kh, en, page, wind, strike, wt=0.3, st=0.28):
     return dict(kh=kh, en=en, page=page, keys=[(wt, pw, "s"), (st, ps, "o", hit)])
 CLINCH = dict(hR=V(0.62, -0.07, 1.44), hL=V(0.62, 0.07, 1.44), eR=V(0, -0.4, -1), eL=V(0, 0.4, -1))
 MOVES.update({
-    # 5 វាយជង្គង់ខ្លី — hold the partner's neck, pull them off their guard with both hands, then drive the knee into the
+    # 5 វាយជង្គង់ខ្លី (ចង្វាយផ្ដៅ) — hold the partner's neck, pull them off their guard with both hands, then drive the knee into the
     # solar plexus or the stomach
-    "kneel-khley": nmove("វាយជង្គង់ខ្លី", "Hold the neck with both hands, the knee into the stomach", "book p.33 (knee 5)",
+    "kneel-khley": nmove("វាយជង្គង់ខ្លី (ចង្វាយផ្ដៅ)", "Hold the neck with both hands, the knee into the stomach", "book p.33 (knee 5)",
         KN("L", V(-0.15, 0.15, 0.55), V(-0.4, 0.1, -1), hands=False, hip=V(0.08, 0.02, 0.86), hy=10, lean=8, **CLINCH),
         KN("L", V(0.44, 0.05, 1.08), V(-0.5, 0, -1), hands=False, hip=V(0.05, 0.02, 0.88), hy=-25, lean=12, **CLINCH)),
     # 7 ជង្គង់ស្រួច — step forward (or out to the side), then the knee straight into the solar plexus or the stomach
