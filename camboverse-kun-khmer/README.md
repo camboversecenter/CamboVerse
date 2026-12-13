@@ -7,13 +7,14 @@ and the book page it comes from.
 
 > ⚠️ **Draft.** The poses are our reading of the book's text and photo sequences, built by code in Blender with AI
 > assistance. **No Kun Khmer teacher has reviewed them yet.** The move names were read from the book and checked by
-> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed). The
+> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed; the names of kicks 11 and 12 still to confirm). The
 > figure is a generic mannequin, not a real person.
 
 | Clip | Moves | Length |
 |---|---|---|
 | 1 · មេគុនដាល់ basic punches | the guard and 7 punches | 48 s |
 | 2 · មេគុនកែងដៃ elbows | the guard and 7 standing elbows | 49 s |
+| 3 · មេគុនជើង kicks | the guard and 7 standing kicks | 50 s |
 
 ![The 8 parts of the punches clip](previews/kun-punches-v1_sheet.jpg)
 
@@ -56,10 +57,30 @@ at the fighter's right side, as the book describes; that move reads best in the 
 | 7 | កែងសើយ | from low down, the elbow rises into the face | elbow 11, p.24 |
 | 8 | កែងស្ទាំងឆាប | step close, hook the bent elbow across into the face | elbow 12, p.24 |
 
-Not in this clip yet: the jumping and kneeling elbows named after ហនុមាន Hanuman (5–8, 10). Next sets in the book: kicks
-(មេគុនជើង), knees (មេគុនជង្គង់), blocks (មេគុនការពារ).
+Not in this clip yet: the jumping and kneeling elbows named after ហនុមាន Hanuman (5–8, 10).
 
-**Our choices (not in the book):** every strike uses the front (right) hand or elbow; the speeds; how far
+## Clip 3: មេគុនជើង, kicks (v1, 50 s)
+The partner stands a long step away (0.88 m). The kicking leg's foot is red (right) or blue (left).
+
+![The parts of the kicks clip](previews/kun-kicks-v1_sheet.jpg)
+
+| # | Khmer | What it is | Book |
+|---|---|---|---|
+| 1 | ជំហរបក្សីចាំក្រុង | the guard | stance 10, p.14 |
+| 2 | ធាក់ទប់ | lift the foot and push-kick with the sole, to stop the partner coming in | kick 5, p.27 |
+| 3 | ផ្ទាប់ចាន | round kick with the shin to the neck or the head (temple) | kick 7, p.28 |
+| 4 | ទាត់កាត់ត្រឡាច | step in, then the shin into the side of the body (ribs) | kick 8, p.28 |
+| 5 | នាគវ៉ាចកន្ទុយ | step, spin round, the heel high into the face | kick 9, p.29 |
+| 6 | ហនុមានលេងកន្ទុយ | a flicking kick, rising straight up from below into the chin | kick 10, p.30 |
+| 7 | ហនុមានលេង… | the heel comes down from above onto the face | kick 11, p.30 (last word to confirm) |
+| 8 | ហនុមានហូតព្រះខ័ន… | the front leg's shin, level, into the side of the face | kick 12, p.30 (name to confirm) |
+
+Not in this clip yet: the ground kicks (1–2), the kicks after a fall or jump (3, 4, 6) and the spinning kicks from
+the knee or a jump (13–14). Next sets in the book: knees (មេគុនជង្គង់), blocks (មេគុនការពារ).
+
+**Our choices (not in the book):** every punch and elbow uses the front (right) hand or elbow; the round kicks 7 and 8
+use the rear (left) leg (the book: left or right), kicks 5 and 12 the front leg; kick 9 finishes its turn back into
+the guard; kick 11 leaves out the body's turn back after the heel lands; the speeds; how far
 the step in goes; where the partner stands; the elbow angles. These are the first things a teacher should check.
 
 ## Source
@@ -73,11 +94,12 @@ the step in goes; where the partner stands; the elbow angles. These are the firs
 - `build/kun.py` builds the scene for Blender (bpy 5.3) and for the KOMSAN Blender worker on RunPod. No armature: its
   own IK places every body part on every frame. Each move is a short list of key poses (`MOVES`), each pose given as
   pelvis, turn, lean, foot and fist positions and elbow and knee directions.
-  `SCENE_ARGS`: `{"cam": "side" | "front", "clip": "punches" | "elbows", "moves": [...], "pick": [times]}` (`pick`
+  `SCENE_ARGS`: `{"cam": "side" | "front", "clip": "punches" | "elbows" | "kicks", "moves": [...], "pick": [times]}` (`pick`
   renders single moments for checks). Elbows are aimed by `EL()`: the elbow is pointed at the landing spot and the
-  forearm folded back along a given direction.
+  forearm folded back along a given direction. Kicks are set by `KP()`: the kicking ankle's place, the foot's direction
+  and the knee's; the hands stay in the guard, carried with the chest (`GH()`).
 - `build/kun_cut.py` puts the two views side by side and adds the labels (Noto Sans Khmer + Inter).
-- Render: each view 960 × 1080, 30 fps, 64 samples (punches frames 1–1452, elbows 1–1474). `kun.py` prints the
+- Render: each view 960 × 1080, 30 fps, 64 samples (punches frames 1–1452, elbows 1–1474, kicks 1–1490). `kun.py` prints the
   timeline (`KUNINFO` line), saved as `build/kun-<clip>-v1.info.json`, which `kun_cut.py` uses for the labels.
 
 ```bash
@@ -90,4 +112,4 @@ credit `"CamboVerse Kun Khmer — CamboVerse Center (CC BY 4.0)"`. Scripts: **Ap
 
 ## Help wanted
 A Kun Khmer teacher's corrections are the most useful contribution: which hand, how deep the step, the angle of the
-elbow, what the book means where it is short. Open an issue against a move in `moves.json`.
+elbow, the kicking leg, what the book means where it is short. Open an issue against a move in `moves.json`.
