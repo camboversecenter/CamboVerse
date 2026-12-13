@@ -7,7 +7,7 @@ and the book page it comes from.
 
 > ⚠️ **Draft.** The poses are our reading of the book's text and photo sequences, built by code in Blender with AI
 > assistance. **No Kun Khmer teacher has reviewed them yet.** The move names were read from the book and checked by
-> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed; the names of kicks 11 and 12 and the bracketed word of knee 5 still to confirm). The
+> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed; the names of kicks 11 and 12, the bracketed word of knee 5 and block 4 still to confirm). The
 > figure is a generic mannequin, not a real person.
 
 | Clip | Moves | Length |
@@ -16,6 +16,7 @@ and the book page it comes from.
 | 2 · មេគុនកែងដៃ elbows | the guard and 7 standing elbows | 49 s |
 | 3 · មេគុនជើង kicks | the guard and 7 standing kicks | 50 s |
 | 4 · មេគុនជង្គង់ knees | the guard and 5 standing knees | 35 s |
+| 5 · មេគុនការពារ blocks | the guard and 7 blocks, against a partner who attacks | 51 s |
 
 ![The 8 parts of the punches clip](previews/kun-punches-v1_sheet.jpg)
 
@@ -94,8 +95,27 @@ The partner stands close again (0.58 m). Each knee is aimed with `KN()`: the thi
 | 6 | ហនុមានច្រានភ្នំ | the knee level: pulled in close, then pushed out | knee 10, p.35 |
 
 Not in this clip yet: the knees dropped onto a partner who is bent over (1–2), the jumping knees (3, 4, 11) and the
-knee on the ground (6). In knee 5 the partner does not move, so the book's pull on the neck is not shown. Next set in
-the book: blocks (មេគុនការពារ).
+knee on the ground (6). In knee 5 the partner does not move, so the book's pull on the neck is not shown.
+
+## Clip 5: មេគុនការពារ, blocks (v1, 51 s)
+A block answers an attack, so here the see-through partner is a second mannequin that moves: it punches, strikes
+down from above, or kicks, and the fighter blocks. The light marks the contact.
+
+![The parts of the blocks clip](previews/kun-blocks-v1_sheet.jpg)
+
+| # | Khmer | The partner… | The fighter… | Book |
+|---|---|---|---|---|
+| 1 | ជំហរបក្សីចាំក្រុង | | the guard | stance 10, p.14 |
+| 2 | មេផាត់ | punches | slaps the punch aside with the palm | block 1, p.36 |
+| 3 | មេផាត់កែងដៃ | punches | steps out to the side and pushes the elbow away | block 2, p.36 |
+| 4 | មេសម | punches | lifts both arms, elbows bent, to cover the face | block 3, p.37 |
+| 5 | មេលឹប | punches | slips out and ducks under the punching arm | block 4, p.37 (to confirm) |
+| 6 | មេជ្រោង | strikes down from above | props the striking arm up from below | block 5, p.38 |
+| 7 | មេបិទជង្គង់ស្រប | kicks to the side | lifts the knee and brings the elbow down along it | block 6, p.38 |
+| 8 | ធាក់ទប់ស្រប | starts a kick | stops it with a stamp of the foot on the partner's knee | block 7, p.39 |
+
+Not in this clip yet: blocks 8–14 (all named ចលនាការពារ), short arm positions against punches, strikes and kicks.
+The partner's attacks are our choice; the book names only the kind of attack.
 
 **Our choices (not in the book):** every punch and elbow uses the front (right) hand or elbow; the round kicks 7 and 8
 use the rear (left) leg (the book: left or right), kicks 5 and 12 the front leg; kick 9 finishes its turn back into
@@ -113,12 +133,13 @@ the step in goes; where the partner stands; the elbow angles. These are the firs
 - `build/kun.py` builds the scene for Blender (bpy 5.3) and for the KOMSAN Blender worker on RunPod. No armature: its
   own IK places every body part on every frame. Each move is a short list of key poses (`MOVES`), each pose given as
   pelvis, turn, lean, foot and fist positions and elbow and knee directions.
-  `SCENE_ARGS`: `{"cam": "side" | "front", "clip": "punches" | "elbows" | "kicks" | "knees", "moves": [...], "pick": [times]}` (`pick`
+  `SCENE_ARGS`: `{"cam": "side" | "front", "clip": "punches" | "elbows" | "kicks" | "knees" | "blocks", "moves": [...], "pick": [times]}` (`pick`
   renders single moments for checks). Elbows are aimed by `EL()`: the elbow is pointed at the landing spot and the
   forearm folded back along a given direction. Kicks are set by `KP()`: the kicking ankle's place, the foot's direction
-  and the knee's; the hands stay in the guard, carried with the chest (`GH()`).
+  and the knee's; the hands stay in the guard, carried with the chest (`GH()`). In the blocks clip the partner is a
+  second mannequin (`make_body()`) with its own key poses, written in its own frame and turned to face the fighter.
 - `build/kun_cut.py` puts the two views side by side and adds the labels (Noto Sans Khmer + Inter).
-- Render: each view 960 × 1080, 30 fps, 64 samples (punches frames 1–1452, elbows 1–1474, kicks 1–1490, knees 1–1059). `kun.py` prints the
+- Render: each view 960 × 1080, 30 fps, 64 samples (punches frames 1–1452, elbows 1–1474, kicks 1–1490, knees 1–1059, blocks 1–1524). `kun.py` prints the
   timeline (`KUNINFO` line), saved as `build/kun-<clip>-v1.info.json`, which `kun_cut.py` uses for the labels.
 
 ```bash

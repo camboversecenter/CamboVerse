@@ -114,17 +114,18 @@ def deflt(p, k):   # the default knee pole / flat-foot direction of pose p, for 
     sgn = 1 if k[1] == "L" else -1
     if k[0] == "k": return fwd(p["hy"]) * 1.0 + left(p["hy"]) * 0.18 * sgn
     return fwd(p["hy"] - sgn * 25) + V(0, 0, -0.25)
-def pose_at(t):
-    for i in range(1, len(KEYS)):
-        if t <= KEYS[i][0]:
-            ta, pa = KEYS[i - 1][0], KEYS[i - 1][1]; tb, pb, e = KEYS[i][0], KEYS[i][1], KEYS[i][2]
+def pose_at(t, keys=None):
+    KEYS_ = keys or KEYS
+    for i in range(1, len(KEYS_)):
+        if t <= KEYS_[i][0]:
+            ta, pa = KEYS_[i - 1][0], KEYS_[i - 1][1]; tb, pb, e = KEYS_[i][0], KEYS_[i][1], KEYS_[i][2]
             u = ease((t - ta) / max(tb - ta, 1e-6), e)
             for k in ("kL", "kR", "dL", "dR"):
                 if (pa[k] is None) != (pb[k] is None):
                     if pa[k] is None: pa = dict(pa); pa[k] = deflt(pa, k)
                     else: pb = dict(pb); pb[k] = deflt(pb, k)
             return {k: mix(pa[k], pb[k], u) for k in pa}
-    return KEYS[-1][1]
+    return KEYS_[-1][1]
 
 def solve(p):
     """pose → joint positions"""
@@ -310,6 +311,70 @@ MOVES.update({
         KN("R", V(0.46, -0.06, 1.12), V(-0.5, 0, -0.9), hip=V(0.04, 0.0, 0.90), hy=30, lean=-16, fL=V(-0.10, 0.13, 0.0))),
 })
 
+# ---------------------------------------------------------------- blocks (មេគុនការពារ, book pp 36–41)
+# Each block answers an attack, so in this clip the partner is a moving see-through mannequin (LIVE) that punches,
+# strikes or kicks. Its poses are written in its own frame (it faces +x there, like the fighter), then turned round.
+PB = (0.92, 0.0, 180.0)
+def pw(v): return V(PB[0], PB[1], 0) + rot_z(PB[2], v)                  # partner frame → world
+def pl_(w): return rot_z(-PB[2], w - V(PB[0], PB[1], 0))                # world → partner frame
+PG = P()                                                                # the partner's guard
+def punch(x, y=-0.03, z=1.50, **kw):   # the partner's front (right) straight punch, fist at (x, y, z) in its frame
+    q = dict(hy=46, tw=6, lean=8, eR=V(0, -0.3, -1), hL=V(0.14, 0.08, 1.44)); q.update(kw)
+    return P(hR=V(x, y, z), **q)
+def bmove(kh, en, page, keys): return dict(kh=kh, en=en, page=page, keys=keys)
+# the partner's rear-leg round kick to the fighter's right side, and its chamber (knee lifting)
+PK_CH = KP("L", V(0.10, 0.40, 0.46), V(0.4, -0.2, -0.9), V(0.6, 0.6, 0.5), hip=V(0.16, 0.02, 0.86), hy=-15, tw=15,
+           fR=V(0.36, -0.13, 0.0), look=TGT)
+PK_HIT = KP("L", V(0.80, 0.36, 1.02), V(0.5, -0.85, -0.1), V(0.2, 0.2, 1.0), hip=V(0.24, 0.02, 0.88), hy=-60, tw=30,
+            lean=-10, fR=V(0.36, -0.13, 0.0), look=TGT)
+PK_CH2 = KP("L", V(0.02, 0.24, 0.48), V(0.3, -0.1, -0.9), V(1, 0.3, 0.5), hip=V(0.12, 0.02, 0.86), hy=-15, tw=15,
+            fR=V(0.34, -0.13, 0.0), look=TGT)                             # block 7: the knee comes forward, not out
+_kn = pw(solve(PK_CH2)["kneeL"])                                         # the partner's knee, chambered (world)
+MOVES.update({
+    # 1 មេផាត់ — slap (parry) with the palm: the front hand meets the punch and pushes it aside
+    "me-phat": bmove("មេផាត់", "Palm parry: slap the punch aside", "book p.36 (block 1)", [
+        (0.3, P(), "s", None, punch(0.30, z=1.47)),
+        (0.22, P(hy=44, hR=V(0.36, 0.00, 1.50), eR=V(0, -0.6, -1)), "o", V(0.34, 0.0, 1.50), punch(0.60, -0.02)),
+        (0.22, P(hy=44, hR=V(0.28, 0.13, 1.47), eR=V(0, -0.6, -1)), "s", None, punch(0.72, -0.24, 1.47))]),
+    # 2 មេផាត់កែងដៃ — as the punch comes in, step out to the side; the palm pushes the elbow away hard
+    "me-phat-kaengdai": bmove("មេផាត់កែងដៃ", "Step out to the side, push the punching elbow away", "book p.36 (block 2)", [
+        (0.3, P(), "s", None, punch(0.35, z=1.47)),
+        (0.25, P(hip=V(-0.02, -0.16, 0.84), fR=V(0.24, -0.30, 0.0), fL=V(-0.26, 0.00, 0.0), hy=44, lean=8,
+                 hL=V(0.40, 0.15, 1.44), eL=V(0, 0.8, -1), look=V(0.8, 0, 1.5)), "o", V(0.42, 0.14, 1.44), punch(0.80)),
+        (0.22, P(hip=V(-0.02, -0.16, 0.84), fR=V(0.24, -0.30, 0.0), fL=V(-0.26, 0.00, 0.0), hy=44, lean=8,
+                 hL=V(0.38, 0.26, 1.44), eL=V(0, 0.8, -1)), "s", None, punch(0.74, -0.26, 1.45))]),
+    # 3 មេសម — as the punch comes in, step a little and lift both arms, elbows bent, to cover the face
+    "me-som": bmove("មេសម", "Lift both arms, elbows bent, to cover the face", "book p.37 (block 3)", [
+        (0.25, P(), "s", None, punch(0.35, z=1.50)),
+        (0.25, P(hy=30, lean=2, hR=V(0.25, -0.06, 1.64), hL=V(0.25, 0.08, 1.65), eR=V(0.3, -0.3, -1),
+                 eL=V(0.3, 0.3, -1)), "o", V(0.31, 0.03, 1.56), punch(0.60, z=1.56))]),
+    # 4 មេលឹប — slip out a little and duck the head under the punching arm, the other hand guarding, ready to hit back
+    "me-lib": bmove("មេលឹប", "Slip out and duck under the punching arm", "book p.37 (block 4)", [
+        (0.25, P(), "s", None, punch(0.35, z=1.50)),
+        (0.28, GH(P(hip=V(0.02, 0.14, 0.70), hy=30, lean=28, fL=V(-0.26, 0.30, 0.0), fR=V(0.24, 0.02, 0.0),
+                    kL=V(1, 0.3, 0), kR=V(1, -0.1, 0))), "o", None, punch(0.80)),
+        (0.25, GH(P(hip=V(0.04, 0.14, 0.84), hy=40, fL=V(-0.26, 0.30, 0.0), fR=V(0.24, 0.02, 0.0))), "s", None, P())]),
+    # 5 មេជ្រោង — as the partner strikes, step, slip a little, and one arm props the striking arm up; the other hand
+    # stays in the guard, ready to hit back
+    "me-chroang": bmove("មេជ្រោង", "One arm props the strike up from below", "book p.38 (block 5)", [
+        (0.3, P(), "s", None, P(hip=V(-0.06, 0, 0.87), lean=-4, hy=50, hR=V(-0.02, -0.30, 1.86), eR=V(-0.4, -0.7, 0.5))),
+        (0.25, stepped(hy=40, lean=4, hR=V(0.28, 0.06, 1.80), eR=V(0.3, -1, 0.2), hL=V(0.22, 0.10, 1.42)), "o",
+         V(0.28, 0.0, 1.76), P(hip=V(-0.02, 0, 0.84), lean=12, hy=34, tw=-6, hR=V(0.62, -0.04, 1.80), eR=V(0, -0.5, 0.6)))]),
+    # 6 មេបិទជង្គង់ស្រប — as the partner kicks, lift the leg, bend the knee, and bring the elbow down along the knee
+    "me-bet-chungkung": bmove("មេបិទជង្គង់ស្រប", "Against a kick: knee up, the elbow down along it", "book p.38 (block 6)", [
+        (0.3, P(), "s", None, PK_CH),
+        (0.28, EL(KN("R", V(0.22, -0.18, 1.00), V(-0.15, 0, -1), hands=False, hip=V(-0.04, -0.02, 0.86), hy=40,
+                     fL=V(-0.20, 0.15, 0.0), hL=V(0.16, 0.10, 1.46), look=TGT)[0], "R", V(0.30, -0.22, 1.16), V(-0.15, 0.2, 1))[0],
+         "o", V(0.20, -0.27, 1.08), PK_HIT)]),
+    # 7 ធាក់ទប់ស្រប — as the partner starts a kick, lift the foot and stop it with a stamp on the partner's knee
+    "thak-tob-srab": bmove("ធាក់ទប់ស្រប", "Stop the kick: stamp the foot onto the partner's knee", "book p.39 (block 7)", [
+        (0.3, P(), "s", None, PK_CH2),
+        (0.22, KP("R", _kn + V(-0.07, 0, -0.03), V(0.15, 0, 1), V(1, 0, 0.3), hip=V(0.00, -0.02, 0.88), hy=30, lean=-10,
+                  fL=V(-0.12, 0.12, 0.0), look=TGT), "o", _kn + V(-0.03, 0, 0.0), PK_CH2),
+        (0.22, KP("R", _kn + V(-0.02, 0, -0.03), V(0.15, 0, 1), V(1, 0, 0.3), hip=V(0.02, -0.02, 0.88), hy=30, lean=-12,
+                  fL=V(-0.12, 0.12, 0.0), look=TGT), "s", None, P(hip=V(-0.10, 0, 0.86)))]),
+})
+
 CLIPS = {
     "punches": dict(kh="មេគុនដាល់", en="basic punches", partner=(0.92, 0.0, 180.0),
                     order=["guard", "sar-chey", "preah-chan", "domrei", "ruam", "phnhoch", "nheat-saeuy", "nheat-khveng"]),
@@ -319,7 +384,9 @@ CLIPS = {
                   order=["guard", "thak-tob", "phtoab-chan", "kat-tralach", "neak-vach-kantuy", "hanuman-leng-kantuy",
                          "hanuman-leng-2", "hanuman-hout"]),
     "knees": dict(kh="មេគុនជង្គង់", en="knees", partner=PN,
-                  order=["guard", "kneel-khley", "sruoch", "hanuman-tol-mek", "hanuman-vaek-popok", "hanuman-chran-phnum"]),
+                  order=["guard", "kneel-khley", "sruoch", "hanuman-tol-mek", "hanuman-vaek-popok", "hanuman-chran-phnum"]),    "blocks": dict(kh="មេគុនការពារ", en="blocks", partner=PB,
+                   order=["guard", "me-phat", "me-phat-kaengdai", "me-som", "me-lib", "me-chroang", "me-bet-chungkung",
+                          "thak-tob-srab"]),
 }
 CLIP = CLIPS[A.get("clip", "punches")]
 ORDER = A.get("moves") or CLIP["order"]
@@ -327,23 +394,25 @@ SLOW, BACK, REST, TITLE = 2.6, 0.45, 0.45, 0.8
 
 # ---------------------------------------------------------------- the timeline: (t, pose, ease, hit, move)
 KEYS, SEGS, HITS = [(0.0, P(), "s", None)], [], []
+PKEYS = [(0.0, P(), "s")]   # the partner's own poses (blocks clip: the partner attacks), in the partner's frame
 t = 0.0
 for name in ORDER:
     m = MOVES[name]; t0 = t
     if m.get("once"):
-        for dt, p, e in m["keys"]: t += dt; KEYS.append((t, p, e, None))
+        for dt, p, e in m["keys"]: t += dt; KEYS.append((t, p, e, None)); PKEYS.append((t, P(), "s"))
         SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], partner=m.get("partner", CLIP["partner"]))); continue
-    t += TITLE; KEYS.append((t, P(), "s", None))               # hold the guard while the name comes up
+    t += TITLE; KEYS.append((t, P(), "s", None)); PKEYS.append((t, P(), "s"))   # hold the guard while the name comes up
     reps = {}
     for rep, k in (("slow", SLOW), ("speed", 1.0)):
         reps[rep] = t
         for key in m["keys"]:
             dt, p, e = key[:3]; t += dt * k; KEYS.append((t, p, e, key[3] if len(key) > 3 else None))
-            if len(key) > 3: HITS.append((t, key[3]))
-        t += 0.35 * k; KEYS.append((t, KEYS[-1][1], "s", None))   # hold at the end of the strike
+            if len(key) > 3 and key[3] is not None: HITS.append((t, key[3]))
+            PKEYS.append((t, key[4] if len(key) > 4 else P(), e))
+        t += 0.35 * k; KEYS.append((t, KEYS[-1][1], "s", None)); PKEYS.append((t, PKEYS[-1][1], "s"))   # hold at the end
         sp = m.get("spin", 0)   # a spinning kick finishes its turn: back to the guard one full turn on (the same pose)
-        t += BACK * k * (1.6 if sp else 1); KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None))
-        t += REST; KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None))
+        t += BACK * k * (1.6 if sp else 1); KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None)); PKEYS.append((t, P(), "s"))
+        t += REST; KEYS.append((t, P(hy=GUARD["hy"] + sp), "s", None)); PKEYS.append((t, P(), "s"))
         if sp: KEYS.append((t + 1e-4, P(), "s", None))
     SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], reps=reps,
                      partner=m.get("partner", CLIP["partner"])))
@@ -387,34 +456,46 @@ SEGS_B = [("uaL", "shoL", "elbL", 0.045, M_BODY), ("faL", "elbL", "wriL", 0.038,
           ("thR", "hipR", "kneeR", 0.068, M_SH), ("shR", "kneeR", "ankR", 0.050, M_BODY),
           ("footL", "heelL", "toeL", 0.038, M_L), ("footR", "heelR", "toeR", 0.038, M_R),
           ("neckS", "chest", "head", 0.045, M_BODY), ("spine", "hips", "chest", 0.11, M_BODY)]
-OB = {n: cyl(n, m) for n, *_ , m in SEGS_B}
-BALLS = {k: sphere(k, r, m) for k, r, m in (("shoLb", 0.055, M_JOINT), ("shoRb", 0.055, M_JOINT),
+M_EYE = mat("eye", (0.05, 0.05, 0.06), 0.3)
+def make_body(pre, mb, mj, mr, ml, msh, meye):
+    """one mannequin's parts. SEGS_B's materials are the fighter's; a partner body maps them onto its own."""
+    mm = {M_BODY: mb, M_SH: msh, M_L: ml, M_R: mr}
+    B = dict(OB={n: cyl(pre + n, mm[m]) for n, *_ , m in SEGS_B})
+    B["BALLS"] = {k: sphere(pre + k, r, mm.get(m, mj)) for k, r, m in (("shoLb", 0.055, M_JOINT), ("shoRb", 0.055, M_JOINT),
          ("elbLb", 0.042, M_JOINT), ("elbRb", 0.042, M_JOINT), ("kneeLb", 0.058, M_JOINT), ("kneeRb", 0.058, M_JOINT),
          ("ankLb", 0.045, M_JOINT), ("ankRb", 0.045, M_JOINT), ("hipLb", 0.075, M_SH), ("hipRb", 0.075, M_SH))}
-FISTL = sphere("fistL", 1, M_L); FISTR = sphere("fistR", 1, M_R)
-HEAD = sphere("head", 1, M_BODY, 32); NOSE = sphere("nose", 0.022, M_BODY)
-M_EYE = mat("eye", (0.05, 0.05, 0.06), 0.3); EYES = [sphere("eye%d" % i, 0.014, M_EYE) for i in (0, 1)]
-CHEST = sphere("chestE", 1, M_BODY, 32); PELV = sphere("pelvis", 1, M_SH, 32)
+    B["FISTL"] = sphere(pre + "fistL", 1, ml); B["FISTR"] = sphere(pre + "fistR", 1, mr)
+    B["HEAD"] = sphere(pre + "head", 1, mb, 32); B["NOSE"] = sphere(pre + "nose", 0.022, mb)
+    B["EYES"] = [sphere(pre + "eye%d" % i, 0.014, meye) for i in (0, 1)]
+    B["CHEST"] = sphere(pre + "chestE", 1, mb, 32); B["PELV"] = sphere(pre + "pelvis", 1, msh, 32)
+    B["ALL"] = list(B["OB"].values()) + list(B["BALLS"].values()) + [B[k] for k in ("FISTL", "FISTR", "HEAD", "NOSE", "CHEST", "PELV")] + B["EYES"]
+    return B
 
-def place(J, p):
-    for n, a, b, r, m in SEGS_B: put_seg(OB[n], J[a], J[b], r)
-    for k, o in BALLS.items(): o.location = J[k[:-1]]
-    for s, o in (("L", FISTL), ("R", FISTR)):
+def place(B, J, p, yo=0.0):   # yo: the body's yaw in the world (the partner faces the fighter: 180)
+    for n, a, b, r, m in SEGS_B: put_seg(B["OB"][n], J[a], J[b], r)
+    for k, o in B["BALLS"].items(): o.location = J[k[:-1]]
+    for s, o in (("L", B["FISTL"]), ("R", B["FISTR"])):
         d = (J["fist" + s] - J["wri" + s]).normalized(); side = d.cross(V(0, 0, 1))
         if side.length < 1e-3: side = V(0, 1, 0)
         side.normalize(); upv = side.cross(d)
         put_ell(o, J["fist" + s], d, side, upv, 0.060, 0.045, 0.050)
-    sy = p["hy"] + p["tw"]; up = (J["chest"] - J["hips"]).normalized(); lf = left(sy); fw = lf.cross(up).normalized() * -1
+    sy = p["hy"] + p["tw"] + yo; up = (J["chest"] - J["hips"]).normalized(); lf = left(sy)
     fw = lf.cross(up).normalized()
-    put_ell(CHEST, J["chest"] - up * 0.12, fw, lf, up, 0.115, 0.20, 0.17)
-    hl = left(p["hy"]); hf = fwd(p["hy"])
-    put_ell(PELV, J["hips"] + V(0, 0, 0.0), hf, hl, V(0, 0, 1), 0.12, 0.17, 0.11)
+    put_ell(B["CHEST"], J["chest"] - up * 0.12, fw, lf, up, 0.115, 0.20, 0.17)
+    hl = left(p["hy"] + yo); hf = fwd(p["hy"] + yo)
+    put_ell(B["PELV"], J["hips"] + V(0, 0, 0.0), hf, hl, V(0, 0, 1), 0.12, 0.17, 0.11)
     lk = J["look"]; hz = (J["head"] - J["neck"]).normalized(); hx = (lk - hz * lk.dot(hz)).normalized(); hyv = hz.cross(hx)
-    put_ell(HEAD, J["head"], hx, hyv, hz, HEAD_R * 0.95, HEAD_R * 0.9, HEAD_R * 1.12)
-    NOSE.location = J["head"] + hx * HEAD_R * 0.95 - hz * 0.01
-    for e, sg in zip(EYES, (1, -1)): e.location = J["head"] + hx * HEAD_R * 0.80 + hyv * sg * 0.038 + hz * 0.025
+    put_ell(B["HEAD"], J["head"], hx, hyv, hz, HEAD_R * 0.95, HEAD_R * 0.9, HEAD_R * 1.12)
+    B["NOSE"].location = J["head"] + hx * HEAD_R * 0.95 - hz * 0.01
+    for e, sg in zip(B["EYES"], (1, -1)): e.location = J["head"] + hx * HEAD_R * 0.80 + hyv * sg * 0.038 + hz * 0.025
 
-ALL = list(OB.values()) + list(BALLS.values()) + [FISTL, FISTR, HEAD, NOSE, CHEST, PELV] + EYES
+BF = make_body("", M_BODY, M_JOINT, M_R, M_L, M_SH, M_EYE); ALL = BF["ALL"]
+LIVE = A.get("clip") == "blocks"   # the partner is a moving see-through mannequin that attacks
+if LIVE:
+    M_PG = mat("pghost", (0.82, 0.86, 0.92), 0.4, alpha=0.34)
+    BP = make_body("p_", M_PG, M_PG, M_PG, M_PG, M_PG, M_PG); ALL = ALL + BP["ALL"]
+def to_world(J, pl):   # partner joints from its own frame to the world
+    T = V(pl[0], pl[1], 0); return {k: (rot_z(pl[2], v) if k == "look" else T + rot_z(pl[2], v)) for k, v in J.items()}
 
 # partner (see-through, standing still, facing the fighter) and the hit marker
 PARTNER = bpy.data.objects.new("partner", None); S.collection.objects.link(PARTNER)
@@ -428,7 +509,7 @@ def ghost():
         o = cyl("partnerLeg", M_GHOST); put_seg(o, V(px + 0.05, y, 0.90), V(px + 0.08, y * 1.4, 0.05), 0.06); o.parent = PARTNER
     for y in (0.21, -0.21):
         o = cyl("partnerArm", M_GHOST); put_seg(o, V(px + 0.05, y, 1.38), V(px + 0.02, y * 1.15, 0.95), 0.042); o.parent = PARTNER
-ghost()
+if not LIVE: ghost()
 HIT = sphere("hit", 1, M_HIT); HIT.scale = (0, 0, 0)
 
 bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object; fl.name = "floor"; fl.data.materials.append(M_FLOOR)
@@ -447,7 +528,9 @@ TIMES = PICK or [(f - 1) / FPS for f in range(1, NF + 1)]
 S.frame_start, S.frame_end = 1, len(TIMES)
 S.render.fps = FPS
 for f, tt in enumerate(TIMES, 1):
-    p = pose_at(tt); J = solve(p); place(J, p)
+    p = pose_at(tt); J = solve(p); place(BF, J, p)
+    if LIVE:
+        pp = pose_at(tt, PKEYS); pl = CLIP["partner"]; place(BP, to_world(solve(pp), pl), pp, yo=pl[2])
     for o in ALL:
         o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
         o.keyframe_insert("scale", frame=f)

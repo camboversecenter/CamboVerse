@@ -1,7 +1,7 @@
 {
  "format": "CamboVerse Kun Khmer moves v2",
  "source": "RCAF manual «ក្បាច់គុនកងយោធពលខេមរភូមិន្ទ», chapter 2 (cited, not copied)",
- "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Still to confirm: the word in brackets after knee 5 (វាយជង្គង់ខ្លី), the last word of kick 11 (ហនុមានលេង…) and the full name of kick 12 (ហនុមានហូតព្រះខ័ន…).",
+ "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Still to confirm: block 4 (មេលឹប, as printed), the word in brackets after knee 5 (វាយជង្គង់ខ្លី), the last word of kick 11 (ហនុមានលេង…) and the full name of kick 12 (ហនុមានហូតព្រះខ័ន…).",
  "poses": "our reading of the book's text and photos; NOT yet reviewed by a Kun Khmer teacher",
  "partner": "[x, y, facing in degrees]; 180 = facing the fighter",
  "clips": [
@@ -601,6 +601,165 @@
      "speed_s": 33.01,
      "partner": [
       0.58,
+      0.0,
+      180.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kun-blocks-v1",
+   "title": "មេគុនការពារ blocks",
+   "fps": 30,
+   "frames": 1524,
+   "hits_s": [
+    3.65,
+    7.27,
+    10.97,
+    14.63,
+    18.2,
+    21.23,
+    32.09,
+    35.17,
+    38.73,
+    41.84,
+    45.24,
+    48.87
+   ],
+   "partner_moves": true,
+   "moves": [
+    {
+     "id": "guard",
+     "kh": "ជំហរបក្សីចាំក្រុង",
+     "en": "Guard stance · right foot and right hand forward",
+     "book": "stance 10, book p.14",
+     "clip_s": [
+      0.0,
+      1.5
+     ],
+     "slow_s": null,
+     "speed_s": null,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-phat",
+     "kh": "មេផាត់",
+     "en": "Palm parry: slap the punch aside",
+     "book": "block 1, book p.36",
+     "clip_s": [
+      1.5,
+      8.74
+     ],
+     "slow_s": 2.3,
+     "speed_s": 6.75,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-phat-kaengdai",
+     "kh": "មេផាត់កែងដៃ",
+     "en": "Step out to the side, push the punching elbow away",
+     "book": "block 2, book p.36",
+     "clip_s": [
+      8.74,
+      16.1
+     ],
+     "slow_s": 9.54,
+     "speed_s": 14.08,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-som",
+     "kh": "មេសម",
+     "en": "Lift both arms, elbows bent, to cover the face",
+     "book": "block 3, book p.37",
+     "clip_s": [
+      16.1,
+      22.48
+     ],
+     "slow_s": 16.9,
+     "speed_s": 20.73,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-lib",
+     "kh": "មេលឹប",
+     "en": "Slip out and duck under the punching arm",
+     "book": "block 4, book p.37",
+     "clip_s": [
+      22.48,
+      29.86
+     ],
+     "slow_s": 23.28,
+     "speed_s": 27.83,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-chroang",
+     "kh": "មេជ្រោង",
+     "en": "One arm props the strike up from below",
+     "book": "block 5, book p.38",
+     "clip_s": [
+      29.86,
+      36.42
+     ],
+     "slow_s": 30.66,
+     "speed_s": 34.62,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "me-bet-chungkung",
+     "kh": "មេបិទជង្គង់ស្រប",
+     "en": "Against a kick: knee up, the elbow down along it",
+     "book": "block 6, book p.38",
+     "clip_s": [
+      36.42,
+      43.09
+     ],
+     "slow_s": 37.22,
+     "speed_s": 41.26,
+     "partner": [
+      0.92,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "thak-tob-srab",
+     "kh": "ធាក់ទប់ស្រប",
+     "en": "Stop the kick: stamp the foot onto the partner's knee",
+     "book": "block 7, book p.39",
+     "clip_s": [
+      43.09,
+      50.34
+     ],
+     "slow_s": 43.89,
+     "speed_s": 48.35,
+     "partner": [
+      0.92,
       0.0,
       180.0
      ]
