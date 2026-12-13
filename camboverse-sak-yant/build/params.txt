@@ -17,3 +17,4 @@
 16 99 38,55,690,678
 17 101 25,35,1065,1048 (faint scan: broken thin lines kept as printed)
 18 102 55,75,672,632
+19 119 40,85,682,650 IMG=src/p119_nonum.png (the small number 'ទី១' beside the drawing blanked: box 232,612,280,645)
