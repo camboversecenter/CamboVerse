@@ -272,6 +272,44 @@ MOVES.update({
         (0.3, k12, "o", shin(k12, "R", V(0.86, -0.10, 1.54)))]),
 })
 
+# ---------------------------------------------------------------- knees (មេគុនជង្គង់, book pp 31–35)
+# The standing knees only (5, 7–10). The partner stands close, as for the elbows.
+PN = (0.58, 0.0, 180.0); HN = phead(*PN)   # partner's chest front x ≈ 0.51, side y ±0.20
+def KN(s, K, d, hands=True, **kw):
+    """a knee strike: leg s's knee aimed at K (the thigh points at it), the shin along d; returns (pose, kneecap)"""
+    p = P(**kw); p["look"] = kw.get("look", HN); J = solve(p); hip = J["hip" + s]; u = (K - hip).normalized()
+    Ka = hip + u * L_TH; A_ = Ka + d.normalized() * L_SH
+    p["f" + s] = A_ - V(0, 0, ANK); p["k" + s] = u; p["d" + s] = d
+    if hands: p = GH(p)
+    return p, Ka + u * 0.06
+def nmove(kh, en, page, wind, strike, wt=0.3, st=0.28):
+    (pw, _), (ps, hit) = wind, strike
+    return dict(kh=kh, en=en, page=page, keys=[(wt, pw, "s"), (st, ps, "o", hit)])
+CLINCH = dict(hR=V(0.62, -0.07, 1.44), hL=V(0.62, 0.07, 1.44), eR=V(0, -0.4, -1), eL=V(0, 0.4, -1))
+MOVES.update({
+    # 5 វាយជង្គង់ខ្លី — hold the partner's neck, pull them off their guard with both hands, then drive the knee into the
+    # solar plexus or the stomach
+    "kneel-khley": nmove("វាយជង្គង់ខ្លី", "Hold the neck with both hands, the knee into the stomach", "book p.33 (knee 5)",
+        KN("L", V(-0.15, 0.15, 0.55), V(-0.4, 0.1, -1), hands=False, hip=V(0.08, 0.02, 0.86), hy=10, lean=8, **CLINCH),
+        KN("L", V(0.44, 0.05, 1.08), V(-0.5, 0, -1), hands=False, hip=V(0.05, 0.02, 0.88), hy=-25, lean=12, **CLINCH)),
+    # 7 ជង្គង់ស្រួច — step forward (or out to the side), then the knee straight into the solar plexus or the stomach
+    "sruoch": nmove("ជង្គង់ស្រួច", "Step in, then the knee straight into the stomach", "book p.34 (knee 7)",
+        KN("L", V(-0.10, 0.20, 0.50), V(-0.3, 0, -1), hip=V(0.06, 0.0, 0.86), hy=30, lean=6, fR=V(0.36, -0.13, 0.0)),
+        KN("L", V(0.46, 0.03, 1.08), V(-0.35, 0, -1), hip=V(0.03, 0.02, 0.90), hy=-30, lean=-10, fR=V(0.36, -0.13, 0.0))),
+    # 8 ហនុមានទល់មេឃ — the front leg's knee drives straight up
+    "hanuman-tol-mek": nmove("ហនុមានទល់មេឃ", "The front knee drives straight up", "book p.35 (knee 8)",
+        KN("R", V(0.30, -0.10, 0.40), V(-0.2, 0, -1), hip=V(-0.04, 0.0, 0.80), hy=40, lean=14, fL=V(-0.20, 0.15, 0.0)),
+        KN("R", V(0.50, -0.05, 1.24), V(-0.3, 0, -1), hip=V(0.08, 0.0, 0.92), hy=30, lean=-8, fL=V(-0.12, 0.13, 0.0))),
+    # 9 ហនុមានវែកពពក — the knee bent, it strikes from the side, from outside in, level
+    "hanuman-vaek-popok": nmove("ហនុមានវែកពពក", "The bent knee swings level from the side, outside in", "book p.35 (knee 9)",
+        KN("L", V(0.10, 0.55, 1.02), V(-0.6, 0.3, -0.5), hip=V(0.06, 0.04, 0.88), hy=0, lean=-4),
+        KN("L", V(0.55, 0.22, 1.10), V(-0.6, 0.5, -0.6), hip=V(0.10, 0.02, 0.92), hy=-60, tw=30, lean=-10)),
+    # 10 ហនុមានច្រានភ្នំ — the knee level, pulled in, then pushed out
+    "hanuman-chran-phnum": nmove("ហនុមានច្រានភ្នំ", "The knee level: pulled in close, then pushed out", "book p.35 (knee 10)",
+        KN("R", V(0.12, -0.08, 1.20), V(-0.2, 0, -1), hip=V(-0.06, 0.0, 0.88), hy=30, lean=4, fL=V(-0.16, 0.14, 0.0)),
+        KN("R", V(0.46, -0.06, 1.12), V(-0.5, 0, -0.9), hip=V(0.04, 0.0, 0.90), hy=30, lean=-16, fL=V(-0.10, 0.13, 0.0))),
+})
+
 CLIPS = {
     "punches": dict(kh="មេគុនដាល់", en="basic punches", partner=(0.92, 0.0, 180.0),
                     order=["guard", "sar-chey", "preah-chan", "domrei", "ruam", "phnhoch", "nheat-saeuy", "nheat-khveng"]),
@@ -280,6 +318,8 @@ CLIPS = {
     "kicks": dict(kh="មេគុនជើង", en="kicks", partner=PK,
                   order=["guard", "thak-tob", "phtoab-chan", "kat-tralach", "neak-vach-kantuy", "hanuman-leng-kantuy",
                          "hanuman-leng-2", "hanuman-hout"]),
+    "knees": dict(kh="មេគុនជង្គង់", en="knees", partner=PN,
+                  order=["guard", "kneel-khley", "sruoch", "hanuman-tol-mek", "hanuman-vaek-popok", "hanuman-chran-phnum"]),
 }
 CLIP = CLIPS[A.get("clip", "punches")]
 ORDER = A.get("moves") or CLIP["order"]
@@ -438,7 +478,7 @@ ar.rotation_euler = (V(0.2, 0, 1.1) - ar.location).to_track_quat("-Z", "Y").to_e
 VIEWS = {"side": (V(0.40, 4.2, 1.05), V(0.40, 0.0, 0.72), 38),
          "front": (V(4.2, 2.05, 1.38), V(0.30, 0.0, 0.70), 38),
          "three": (V(-2.6, -3.4, 1.6), V(0.35, 0.0, 1.00), 40)}
-if A.get("clip") == "elbows":   # the partner stands close: look at the fighter's chest, past the partner's shoulder
+if A.get("clip") in ("elbows", "knees"):   # the partner stands close: look at the fighter's chest, past the partner's shoulder
     VIEWS["front"] = (V(3.4, 2.9, 1.38), V(0.30, 0.0, 0.70), 38)
 loc, aim, lens = VIEWS[CAM]
 bpy.ops.object.camera_add(location=loc); cam = bpy.context.object; S.camera = cam

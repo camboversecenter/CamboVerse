@@ -1,7 +1,7 @@
 {
  "format": "CamboVerse Kun Khmer moves v2",
  "source": "RCAF manual «ក្បាច់គុនកងយោធពលខេមរភូមិន្ទ», chapter 2 (cited, not copied)",
- "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Still to confirm: the last word of kick 11 (ហនុមានលេង…) and the full name of kick 12 (ហនុមានហូតព្រះខ័ន…).",
+ "names": "read from the book scan and checked by the CamboVerse Center owner (2026-12-13); corrected by the owner: punch 10 (រង្វង់), punch 2 (ដាល់ភ្ញច់). Confirmed by the owner: elbow 12 ends in ឆាប; elbows 5–8 and 10 begin with ហនុមាន. Still to confirm: the word in brackets after knee 5 (វាយជង្គង់ខ្លី), the last word of kick 11 (ហនុមានលេង…) and the full name of kick 12 (ហនុមានហូតព្រះខ័ន…).",
  "poses": "our reading of the book's text and photos; NOT yet reviewed by a Kun Khmer teacher",
  "partner": "[x, y, facing in degrees]; 180 = facing the fighter",
  "clips": [
@@ -479,6 +479,128 @@
      "speed_s": 47.37,
      "partner": [
       0.88,
+      0.0,
+      180.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kun-knees-v1",
+   "title": "មេគុនជង្គង់ knees",
+   "fps": 30,
+   "frames": 1059,
+   "hits_s": [
+    3.81,
+    6.92,
+    10.48,
+    13.59,
+    17.14,
+    20.25,
+    23.81,
+    26.92,
+    30.48,
+    33.59
+   ],
+   "moves": [
+    {
+     "id": "guard",
+     "kh": "ជំហរបក្សីចាំក្រុង",
+     "en": "Guard stance · right foot and right hand forward",
+     "book": "stance 10, book p.14",
+     "clip_s": [
+      0.0,
+      1.5
+     ],
+     "slow_s": null,
+     "speed_s": null,
+     "partner": [
+      0.58,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "kneel-khley",
+     "kh": "វាយជង្គង់ខ្លី",
+     "en": "Hold the neck with both hands, the knee into the stomach",
+     "book": "knee 5, book p.33",
+     "clip_s": [
+      1.5,
+      8.17
+     ],
+     "slow_s": 2.3,
+     "speed_s": 6.34,
+     "partner": [
+      0.58,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "sruoch",
+     "kh": "ជង្គង់ស្រួច",
+     "en": "Step in, then the knee straight into the stomach",
+     "book": "knee 7, book p.34",
+     "clip_s": [
+      8.17,
+      14.84
+     ],
+     "slow_s": 8.97,
+     "speed_s": 13.01,
+     "partner": [
+      0.58,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "hanuman-tol-mek",
+     "kh": "ហនុមានទល់មេឃ",
+     "en": "The front knee drives straight up",
+     "book": "knee 8, book p.35",
+     "clip_s": [
+      14.84,
+      21.5
+     ],
+     "slow_s": 15.64,
+     "speed_s": 19.67,
+     "partner": [
+      0.58,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "hanuman-vaek-popok",
+     "kh": "ហនុមានវែកពពក",
+     "en": "The bent knee swings level from the side, outside in",
+     "book": "knee 9, book p.35",
+     "clip_s": [
+      21.5,
+      28.17
+     ],
+     "slow_s": 22.3,
+     "speed_s": 26.34,
+     "partner": [
+      0.58,
+      0.0,
+      180.0
+     ]
+    },
+    {
+     "id": "hanuman-chran-phnum",
+     "kh": "ហនុមានច្រានភ្នំ",
+     "en": "The knee level: pulled in close, then pushed out",
+     "book": "knee 10, book p.35",
+     "clip_s": [
+      28.17,
+      34.84
+     ],
+     "slow_s": 28.97,
+     "speed_s": 33.01,
+     "partner": [
+      0.58,
       0.0,
       180.0
      ]
