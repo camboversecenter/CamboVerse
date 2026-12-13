@@ -39,7 +39,8 @@ def label(t):
     """the RGBA overlay for time t"""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = D(im)
     d.rectangle((0, 0, W, 64), fill=(250, 248, 244, 235))
-    d.text((28, 10), "គុនខ្មែរ · មេគុនដាល់  Kun Khmer · basic punches", font=f_mid, fill=INK)
+    T = I.get("title") or dict(kh="មេគុនដាល់", en="basic punches")
+    d.text((28, 10), "គុនខ្មែរ · %s  Kun Khmer · %s" % (T["kh"], T["en"]), font=f_mid, fill=INK)
     d.text((W - 28, 18), "Learning draft · CamboVerse", font=f_small, fill=MUTED, anchor="ra")
     d.line((W // 2, 64, W // 2, H - 190), fill=(200, 196, 190, 255), width=2)
     d.text((W // 4, 80), "ពីចំហៀង  side", font=f_small, fill=MUTED, anchor="ma")

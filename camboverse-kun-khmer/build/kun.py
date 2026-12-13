@@ -101,30 +101,6 @@ MOVES = {
                                (0.35, stepped(hy=18, lean=10, hR=V(0.72, 0.04, 1.44), hL=V(0.73, -0.03, 1.47),
                                               eR=V(0, -0.6, -1), eL=V(0, 0.6, -1)), "o", V(0.78, 0.0, 1.44))]),
 }
-ORDER = A.get("moves") or ["guard", "sar-chey", "preah-chan", "domrei", "ruam", "phnhoch", "nheat-saeuy", "nheat-khveng"]
-SLOW, BACK, REST, TITLE = 2.6, 0.45, 0.45, 0.8
-
-# ---------------------------------------------------------------- the timeline: (t, pose, ease, hit, move)
-KEYS, SEGS, HITS = [(0.0, P(), "s", None)], [], []
-t = 0.0
-for name in ORDER:
-    m = MOVES[name]; t0 = t
-    if m.get("once"):
-        for dt, p, e in m["keys"]: t += dt; KEYS.append((t, p, e, None))
-        SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"])); continue
-    t += TITLE; KEYS.append((t, P(), "s", None))               # hold the guard while the name comes up
-    reps = {}
-    for rep, k in (("slow", SLOW), ("speed", 1.0)):
-        reps[rep] = t
-        for key in m["keys"]:
-            dt, p, e = key[:3]; t += dt * k; KEYS.append((t, p, e, key[3] if len(key) > 3 else None))
-            if len(key) > 3: HITS.append((t, key[3]))
-        t += 0.35 * k; KEYS.append((t, KEYS[-1][1], "s", None))   # hold at the end of the strike
-        t += BACK * k; KEYS.append((t, P(), "s", None))            # back to the guard
-        t += REST; KEYS.append((t, P(), "s", None))
-    SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], reps=reps))
-T_END = t + 0.4
-NF = int(math.ceil(T_END * FPS)) + 1
 
 def ease(u, kind):
     u = max(0.0, min(1.0, u))
@@ -165,6 +141,89 @@ def solve(p):
         J["elb" + s], J["wri" + s] = ik2(sh, wr, L_UA, L_FA, p["e" + s])
         J["fist" + s] = J["wri" + s] + (J["wri" + s] - J["elb" + s]).normalized() * FIST
     return J
+
+
+# ---------------------------------------------------------------- elbows (មេគុនកែងដៃ, book pp 19–24)
+def EL(p, s, E, d):
+    """aim arm s's elbow at the point E, the forearm pointing along d (elbow → wrist). Returns (pose, where the elbow
+    really ends up: short of E when E is out of reach)."""
+    J = solve(p); S_ = J["sho" + s]; u = (E - S_).normalized(); Ea = S_ + u * L_UA
+    W = Ea + d.normalized() * L_FA; p = dict(p); p["h" + s] = W + (W - S_).normalized() * FIST; p["e" + s] = u
+    return p, Ea
+def phead(x, y, yaw):   # the partner's head centre (the partner faces `yaw`; 180 = facing the fighter)
+    return V(x, y, 1.56) + rot_z(yaw - 180, V(0.02, 0, 0))
+HF = phead(0.58, 0, 180)          # partner in front, close: face at x ≈ 0.495
+def emove(kh, en, page, wind, strike, partner=None, wt=0.3, st=0.3):
+    (pw, Ew, dw), (ps, Es, ds) = wind, strike
+    a, _ = EL(pw, "R", Ew, dw); b, hit = EL(ps, "R", Es, ds)
+    m = dict(kh=kh, en=en, page=page, keys=[(wt, a, "s"), (st, b, "o", hit)])
+    if partner: m["partner"] = partner
+    return m
+SIDE = (0.06, -0.60, 90.0); HS = phead(*SIDE)   # elbow 2: the partner is at the fighter's right side, facing them
+MOVES.update({
+    # 1 កែងរុញស្រប — step forward and push the elbow straight in at the partner (forearm across the face)
+    "rinh-srab": emove("កែងរុញស្រប", "Step in and push the elbow straight forward", "book p.19 (elbow 1)",
+                       (P(look=HF), V(0.28, -0.20, 1.40), V(-0.2, 0.9, 0.2)),
+                       (stepped(hy=70, lean=8, look=HF), V(0.50, -0.02, 1.50), V(-0.5, 0.85, 0.05))),
+    # 2 កែងបុកចំហៀង — for a partner at your side: bring the elbow from above straight to the side
+    "bok-chamhieng": emove("កែងបុកចំហៀង", "Partner at your side: elbow from above, out to the side", "book p.20 (elbow 2)",
+                           (P(hip=V(-0.02, -0.06, 0.86), fR=V(0.22, -0.24, 0), look=HS), V(0.08, -0.32, 1.86), V(0.2, 0.5, -0.85)),
+                           (P(hip=V(-0.02, -0.12, 0.84), fR=V(0.22, -0.30, 0), hy=10, tw=-10, lean=6, look=HS),
+                            V(0.06, -0.50, 1.50), V(0.8, 0.45, 0.2)), partner=SIDE),
+    # 3 កែងគាស់ទៅក្រោយ — turn the body back, then bring the elbow up from waist height into the chin
+    "keas": emove("កែងគាស់ទៅក្រោយ", "Turn back, then lift the elbow from the waist into the chin", "book p.20 (elbow 3)",
+                  (P(hip=V(-0.04, 0, 0.79), lean=16, tw=-40, look=HF), V(-0.12, -0.28, 1.10), V(0.5, 0.3, 0.8)),
+                  (stepped(hip=V(0.08, 0, 0.88), hy=55, tw=10, lean=3, look=HF), V(0.50, -0.02, 1.45), V(-0.85, -0.05, 0.5))),
+    # 4 កែងពុះ — raise the elbow high beside the head, then chop it down from above
+    "puh": emove("កែងពុះ", "Raise the elbow high, chop it down from above", "book p.21 (elbow 4)",
+                 (P(hip=V(-0.04, 0, 0.88), lean=-3, hy=50, look=HF), V(0.22, -0.18, 1.90), V(-0.2, 0.3, -0.93)),
+                 (close(hip=V(0.16, 0, 0.82), lean=16, hy=50, look=HF), V(0.50, -0.02, 1.56), V(-0.8, 0.05, 0.55))),
+    # 9 កែងសកស្លាប — swing the elbow back out (backhand) with its tip onto the face
+    "sak-slab": emove("កែងសកស្លាប", "Swing the elbow back out, its tip onto the face", "book p.23 (elbow 9)",
+                      (P(hy=20, tw=25, look=HF), V(0.30, 0.12, 1.42), V(-0.4, 0.7, 0.2)),
+                      (stepped(hip=V(0.10, 0, 0.84), hy=62, tw=15, lean=6, look=HF), V(0.50, -0.08, 1.52), V(-0.45, 0.88, 0.0))),
+    # 11 កែងសើយ — body low, the elbow rises from below into the face
+    "kaeng-saeuy": emove("កែងសើយ", "From low down, the elbow rises into the face", "book p.24 (elbow 11)",
+                         (P(hip=V(-0.02, 0, 0.78), lean=18, look=HF), V(0.28, -0.10, 1.08), V(0.15, 0.15, 0.97)),
+                         (stepped(hip=V(0.13, 0, 0.88), lean=2, hy=45, look=HF), V(0.50, -0.02, 1.52), V(-0.85, -0.05, 0.5))),
+    # 12 — step close, bend the elbow and hook it hard across into the target
+    "kaeng-stang": emove("កែងស្ទាំងឆាប", "Step close, hook the bent elbow across into the face", "book p.24 (elbow 12)",
+                         (P(hy=55, tw=-5, look=HF), V(0.10, -0.44, 1.44), V(0.5, 0.85, 0.1)),
+                         (close(hip=V(0.24, 0, 0.83), hy=32, tw=-22, lean=8, look=HF), V(0.50, -0.05, 1.50), V(-0.25, 0.97, 0.0))),
+})
+
+CLIPS = {
+    "punches": dict(kh="មេគុនដាល់", en="basic punches", partner=(0.92, 0.0, 180.0),
+                    order=["guard", "sar-chey", "preah-chan", "domrei", "ruam", "phnhoch", "nheat-saeuy", "nheat-khveng"]),
+    "elbows": dict(kh="មេគុនកែងដៃ", en="elbows", partner=(0.58, 0.0, 180.0),
+                   order=["guard", "rinh-srab", "bok-chamhieng", "keas", "puh", "sak-slab", "kaeng-saeuy", "kaeng-stang"]),
+}
+CLIP = CLIPS[A.get("clip", "punches")]
+ORDER = A.get("moves") or CLIP["order"]
+SLOW, BACK, REST, TITLE = 2.6, 0.45, 0.45, 0.8
+
+# ---------------------------------------------------------------- the timeline: (t, pose, ease, hit, move)
+KEYS, SEGS, HITS = [(0.0, P(), "s", None)], [], []
+t = 0.0
+for name in ORDER:
+    m = MOVES[name]; t0 = t
+    if m.get("once"):
+        for dt, p, e in m["keys"]: t += dt; KEYS.append((t, p, e, None))
+        SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], partner=m.get("partner", CLIP["partner"]))); continue
+    t += TITLE; KEYS.append((t, P(), "s", None))               # hold the guard while the name comes up
+    reps = {}
+    for rep, k in (("slow", SLOW), ("speed", 1.0)):
+        reps[rep] = t
+        for key in m["keys"]:
+            dt, p, e = key[:3]; t += dt * k; KEYS.append((t, p, e, key[3] if len(key) > 3 else None))
+            if len(key) > 3: HITS.append((t, key[3]))
+        t += 0.35 * k; KEYS.append((t, KEYS[-1][1], "s", None))   # hold at the end of the strike
+        t += BACK * k; KEYS.append((t, P(), "s", None))            # back to the guard
+        t += REST; KEYS.append((t, P(), "s", None))
+    SEGS.append(dict(move=name, t0=t0, t1=t, kh=m["kh"], en=m["en"], page=m["page"], reps=reps,
+                     partner=m.get("partner", CLIP["partner"])))
+T_END = t + 0.4
+NF = int(math.ceil(T_END * FPS)) + 1
 
 # ---------------------------------------------------------------- scene
 S = bpy.context.scene
@@ -233,22 +292,28 @@ def place(J, p):
 ALL = list(OB.values()) + list(BALLS.values()) + [FISTL, FISTR, HEAD, NOSE, CHEST, PELV] + EYES
 
 # partner (see-through, standing still, facing the fighter) and the hit marker
+PARTNER = bpy.data.objects.new("partner", None); S.collection.objects.link(PARTNER)
 def ghost():
-    px = 0.92
+    px = 0.0
     parts = [(V(px + 0.02, 0, 1.56), (0.105, 0.10, 0.125)), (V(px + 0.05, 0, 1.22), (0.12, 0.20, 0.22)),
              (V(px + 0.05, 0, 0.92), (0.11, 0.16, 0.10))]
     for i, (c, s) in enumerate(parts):
-        o = sphere("partner%d" % i, 1, M_GHOST, 32); o.location = c; o.scale = s
+        o = sphere("partner%d" % i, 1, M_GHOST, 32); o.location = c; o.scale = s; o.parent = PARTNER
     for y in (0.09, -0.09):
-        o = cyl("partnerLeg", M_GHOST); put_seg(o, V(px + 0.05, y, 0.90), V(px + 0.08, y * 1.4, 0.05), 0.06)
+        o = cyl("partnerLeg", M_GHOST); put_seg(o, V(px + 0.05, y, 0.90), V(px + 0.08, y * 1.4, 0.05), 0.06); o.parent = PARTNER
     for y in (0.21, -0.21):
-        o = cyl("partnerArm", M_GHOST); put_seg(o, V(px + 0.05, y, 1.38), V(px + 0.02, y * 1.15, 0.95), 0.042)
+        o = cyl("partnerArm", M_GHOST); put_seg(o, V(px + 0.05, y, 1.38), V(px + 0.02, y * 1.15, 0.95), 0.042); o.parent = PARTNER
 ghost()
 HIT = sphere("hit", 1, M_HIT); HIT.scale = (0, 0, 0)
 
 bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object; fl.name = "floor"; fl.data.materials.append(M_FLOOR)
 for x0, y0, x1, y1 in ((-1.2, 0, 1.4, 0),):   # a centre line on the mat, along the line of attack
     o = cyl("line", M_LINE); put_seg(o, V(x0, y0, 0.002), V(x1, y1, 0.002), 0.006); o.scale.x = 0.006; o.scale.y = 0.006
+
+def partner_at(t):   # where the partner stands: each move's place, sliding there in the first 0.5 s of the move
+    k = max([i for i, g in enumerate(SEGS) if g["t0"] <= t] or [0]); a = SEGS[max(k - 1, 0)]["partner"]; b = SEGS[k]["partner"]
+    u = ease((t - SEGS[k]["t0"]) / 0.5, "s")
+    return tuple(x + (y - x) * u for x, y in zip(a, b))
 
 # ---------------------------------------------------------------- keyframes
 F0 = int(A.get("frame_start", 1)); F1 = int(A.get("frame_end", NF))
@@ -267,8 +332,10 @@ for f, tt in enumerate(TIMES, 1):
         u = (tt - th) * FPS
         if -0.5 <= u <= 7: r = 0.05 * (1 - abs(u - 1.5) / 6.0) if u > 0 else 0.0; pos = pt
     HIT.location = pos; HIT.scale = (max(r, 0),) * 3
+    px, py, pyaw = partner_at(tt); PARTNER.location = (px, py, 0); PARTNER.rotation_euler = (0, 0, math.radians(pyaw - 180))
+    PARTNER.keyframe_insert("location", frame=f); PARTNER.keyframe_insert("rotation_euler", frame=f)
     HIT.keyframe_insert("location", frame=f); HIT.keyframe_insert("scale", frame=f)
-for o in ALL + [HIT]:
+for o in ALL + [HIT, PARTNER]:
     if o.animation_data and o.animation_data.action:
         for fc in getattr(o.animation_data.action, "fcurves", []):
             for k in fc.keyframe_points: k.interpolation = "LINEAR"
@@ -286,6 +353,8 @@ ar.rotation_euler = (V(0.2, 0, 1.1) - ar.location).to_track_quat("-Z", "Y").to_e
 VIEWS = {"side": (V(0.40, 4.2, 1.05), V(0.40, 0.0, 0.72), 38),
          "front": (V(4.2, 2.05, 1.38), V(0.30, 0.0, 0.70), 38),
          "three": (V(-2.6, -3.4, 1.6), V(0.35, 0.0, 1.00), 40)}
+if A.get("clip") == "elbows":   # the partner stands close: look at the fighter's chest, past the partner's shoulder
+    VIEWS["front"] = (V(3.4, 2.9, 1.38), V(0.30, 0.0, 0.70), 38)
 loc, aim, lens = VIEWS[CAM]
 bpy.ops.object.camera_add(location=loc); cam = bpy.context.object; S.camera = cam
 cam.rotation_euler = (aim - loc).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = lens
@@ -295,5 +364,5 @@ try: S.cycles.device = "GPU"
 except Exception: pass
 S.view_settings.view_transform = "AgX"
 
-INFO = dict(fps=FPS, frames=NF, segs=SEGS, hits=[h[0] for h in HITS])
+INFO = dict(fps=FPS, frames=NF, segs=SEGS, hits=[h[0] for h in HITS], title=dict(kh=CLIP["kh"], en=CLIP["en"]))
 print("KUNINFO " + json.dumps(INFO, ensure_ascii=False))
