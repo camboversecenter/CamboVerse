@@ -17,7 +17,8 @@ the older battlefield art, with animal stances, throws and weapons. The Royal Ca
 both for soldiers. All three share the same basic moves, so the clips start from the manual's chapter 2.
 
 ## Clip 1: មេគុនដាល់, the basic punches (v1, 48 s)
-`previews/kun-punches-v1.mp4` · move list with times: [`moves.json`](./moves.json)
+Move list with times: [`moves.json`](./moves.json). The video itself is not in the repository (the repository ignores
+`.mp4` files); rebuild it with the scripts below.
 
 | # | Khmer | What it is | Book |
 |---|---|---|---|
@@ -50,7 +51,7 @@ the step in goes; where the partner stands; the elbow angles. These are the firs
   saved as `build/kun-punches-v1.info.json`, which `kun_cut.py` uses for the labels.
 
 ```bash
-python3 build/kun_cut.py previews/kun-punches-v1.mp4 <fonts dir> build/kun-punches-v1.info.json side.mp4 front.mp4
+python3 build/kun_cut.py kun-punches-v1.mp4 <fonts dir> build/kun-punches-v1.info.json side.mp4 front.mp4
 ```
 
 ## Licences
