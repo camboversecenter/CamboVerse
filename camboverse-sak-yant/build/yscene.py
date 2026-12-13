@@ -168,40 +168,50 @@ if fr == "glb":                                           # static GLB export in
         root.rotation_euler = (math.radians(90), 0, 0)
         cu.data.resolution_u = 3; cu.name = "yantra_ink"; cl.name = "cloth"; bd.name = "border"
         bpy.context.view_layer.objects.active = cu; cu.select_set(True); bpy.ops.object.convert(target="MESH")
+        if os.environ.get("LINES_ONLY"):                    # the yantra alone: ink lines, no cloth behind
+            bpy.data.objects.remove(cl); bpy.data.objects.remove(bd)
     else:
         b.rotation_euler = (math.radians(90), 0, 0); bpy.context.view_layer.update(); sp.name = "sampot"
-        # tattoo as a thin decal layer over the skin (its own UVs, so the full 4096 px ink stays sharp)
-        sub.levels = sub.render_levels = 1
+        # tattoo made of the real ink-line shapes, wrapped onto the skin 0.6 mm above it (no transparency needed)
+        sub.levels = sub.render_levels = 1; bpy.context.view_layer.update()
+        import numpy as np
+        al = np.array(bpy.data.images.load(YD + "/yantra_ink.png").pixels[:]).reshape(-1, 4)[:, 3]
+        im_ = bpy.data.images["yantra_ink.png"]; iw, ih_ = im_.size; al = al.reshape(ih_, iw) > 0.5
+        ys_, xs_ = np.where(al)                                            # ink extent in the image, 0..1 (v up)
+        u0, u1, v0, v1 = xs_.min() / iw, (xs_.max() + 1) / iw, ys_.min() / ih_, (ys_.max() + 1) / ih_
+        bpy.ops.import_curve.svg(filepath=YD + "/yantra.svg")
+        tc_ = [o for o in bpy.data.objects if o.type == "CURVE"][0]
+        tc_.data.dimensions = "2D"; tc_.data.fill_mode = "BOTH"; tc_.data.extrude = 0; tc_.data.resolution_u = 3
         dg = bpy.context.evaluated_depsgraph_get()
-        me = bpy.data.meshes.new_from_object(b.evaluated_get(dg))           # body with the subdivision applied
-        bmo = bmesh.new(); bmo.from_mesh(me); bmo.transform(b.matrix_world)
-        pinv = pj.matrix_world.inverted(); pr = pj.matrix_world.to_3x3().normalized()
-        back = pr @ mathutils.Vector((0, 0, 1))                             # projector +Z looks out of the back
-        def inside(v):
-            q = pinv @ v.co
-            return abs(q.x) < 0.52 and abs(q.y) < 0.52
-        bmo.normal_update()
-        kill = [f for f in bmo.faces if not all(inside(v) for v in f.verts) or f.normal.dot(back) < 0.15]
-        bmesh.ops.delete(bmo, geom=kill, context="FACES")
-        for v in bmo.verts: v.co += v.normal * 0.0006                        # 0.6 mm above the skin
-        for l_ in list(bmo.loops.layers.uv.values()): bmo.loops.layers.uv.remove(l_)   # drop the body UVs
-        uv = bmo.loops.layers.uv.new("tattoo")
-        for f in bmo.faces:
-            for lp in f.loops:
-                q = pinv @ lp.vert.co; lp[uv].uv = (q.x + 0.5, q.y + 0.5)
-        dm = bpy.data.meshes.new("tattoo"); bmo.to_mesh(dm); bmo.free()
-        for p_ in dm.polygons: p_.use_smooth = True
-        dec = bpy.data.objects.new("yantra_tattoo", dm); sc.collection.objects.link(dec)
-        mt = bpy.data.materials.new("tattoo_ink"); mt.use_nodes = True; mt.surface_render_method = "BLENDED"
-        pt = mt.node_tree.nodes["Principled BSDF"]; pt.inputs["Base Color"].default_value = (0.03, 0.04, 0.07, 1)
-        pt.inputs["Roughness"].default_value = 0.5
-        it = mt.node_tree.nodes.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(YD + "/yantra_ink.png")
-        mt.node_tree.links.new(it.outputs["Alpha"], pt.inputs["Alpha"]); dm.materials.append(mt)
+        tm = bpy.data.meshes.new_from_object(tc_.evaluated_get(dg)); tm.transform(tc_.matrix_world)
+        bpy.data.objects.remove(tc_)
+        xs = [v.co.x for v in tm.vertices]; ys = [v.co.y for v in tm.vertices]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        PW = pj.matrix_world.copy()
+        for v in tm.vertices:                                             # curve bbox -> ink extent -> projector square
+            uu = u0 + (v.co.x - x0) / (x1 - x0) * (u1 - u0); vv = v0 + (v.co.y - y0) / (y1 - y0) * (v1 - v0)
+            v.co = PW @ mathutils.Vector((uu - 0.5, vv - 0.5, 0.02))
+        bmt = bmesh.new(); bmt.from_mesh(tm)                              # short edges so the lines follow the skin
+        for _ in range(8):
+            long_ = [e for e in bmt.edges if e.calc_length() > 0.004]
+            if not long_: break
+            bmesh.ops.subdivide_edges(bmt, edges=long_, cuts=1, use_grid_fill=False)
+            bmesh.ops.triangulate(bmt, faces=[f for f in bmt.faces if len(f.verts) > 3])
+        bmt.to_mesh(tm); bmt.free()
+        tm.materials.clear()
+        dec = bpy.data.objects.new("yantra_tattoo", tm); sc.collection.objects.link(dec)
+        sw = dec.modifiers.new("wrap", "SHRINKWRAP"); sw.target = b; sw.wrap_method = "PROJECT"
+        sw.use_project_y = True; sw.use_negative_direction = True; sw.use_positive_direction = True; sw.offset = 0.0006
+        mt, _ = mat("tattoo_ink", (0.03, 0.04, 0.07), 0.5); tm.materials.append(mt)
         m = bpy.data.materials.new("skin"); m.use_nodes = True
         pb = m.node_tree.nodes["Principled BSDF"]; pb.inputs["Base Color"].default_value = (0.27, 0.145, 0.085, 1)
         pb.inputs["Roughness"].default_value = 0.5
         b.data.materials.clear(); b.data.materials.append(m)
         bpy.data.objects.remove(pj)
+        if os.environ.get("TATTOO_ONLY"):                   # the curved tattoo yantra alone, body taken off
+            dg = bpy.context.evaluated_depsgraph_get()
+            fm = bpy.data.meshes.new_from_object(dec.evaluated_get(dg)); dec.modifiers.clear(); dec.data = fm
+            bpy.data.objects.remove(b); bpy.data.objects.remove(sp)
     bpy.ops.export_scene.gltf(filepath=outp, export_format="GLB", export_apply=True, export_image_format="JPEG",
                               export_animations=False)
     print("done glb"); sys.exit(0)

@@ -20,6 +20,8 @@ The book has 22 yantra drawings. The others will follow.
 - `glb/yantra05_body.glb` (5.8 MB): the MakeHuman base body (CC0), a dark red សំពត់, and the tattoo as its own thin
   layer (`yantra_tattoo`), 0.6 mm above the skin, using the full 4096 px ink with transparency. Hide or move it apart
   from the body.
+- `glb/yantra05_tattoo_only.glb` (13 MB): the tattoo yantra alone, body taken off. The ink lines are real shapes
+  that keep the curve of the upper back; nothing is see-through.
 
 ![The two GLBs opened in a viewer](previews/yantra05-glb-views.jpg)
 
@@ -44,4 +46,5 @@ python yscene.py -- right 1-300 out/R/f 960 1080 32 ../yantras/05 /path/to/mpfb
 python ycut.py out/L out/R yantra05_demo.mp4
 python yscene.py -- left glb ../glb/yantra05_cloth.glb 10 10 1 ../yantras/05 /path/to/mpfb
 python yscene.py -- right glb ../glb/yantra05_body.glb 10 10 1 ../yantras/05 /path/to/mpfb
+TATTOO_ONLY=1 python yscene.py -- right glb ../glb/yantra05_tattoo_only.glb 10 10 1 ../yantras/05 /path/to/mpfb
 ```
