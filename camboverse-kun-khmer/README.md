@@ -7,7 +7,7 @@ and the book page it comes from.
 
 > ⚠️ **Draft.** The poses are our reading of the book's text and photo sequences, built by code in Blender with AI
 > assistance. **No Kun Khmer teacher has reviewed them yet.** The move names were read from the book and checked by
-> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; the last word of elbow 12 is still to confirm). The
+> the CamboVerse Center (two corrected: រង្វង់ and ដាល់ភ្ញច់; elbow 12 ឆាប confirmed). The
 > figure is a generic mannequin, not a real person.
 
 | Clip | Moves | Length |
@@ -54,9 +54,9 @@ at the fighter's right side, as the book describes; that move reads best in the 
 | 5 | កែងពុះ | raise the elbow high, chop it down from above | elbow 4, p.21 |
 | 6 | កែងសកស្លាប | swing the elbow back out, its tip onto the face | elbow 9, p.23 |
 | 7 | កែងសើយ | from low down, the elbow rises into the face | elbow 11, p.24 |
-| 8 | កែងស្ទាំងឆាប | step close, hook the bent elbow across into the face | elbow 12, p.24 (last word to confirm) |
+| 8 | កែងស្ទាំងឆាប | step close, hook the bent elbow across into the face | elbow 12, p.24 |
 
-Not in this clip yet: the jumping and kneeling elbows named after Hanuman (5–8, 10). Next sets in the book: kicks
+Not in this clip yet: the jumping and kneeling elbows named after ហនុមាន Hanuman (5–8, 10). Next sets in the book: kicks
 (មេគុនជើង), knees (មេគុនជង្គង់), blocks (មេគុនការពារ).
 
 **Our choices (not in the book):** every strike uses the front (right) hand or elbow; the speeds; how far
