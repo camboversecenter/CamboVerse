@@ -21,8 +21,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 10 | យន្តមហានពវេស្ស | 86 | traced, GLB (lines, tattoo alone); also called «ឈ្នះសត្រូវច្រើន»; guards against weapons and enemies (no caption under the drawing; name from the text) (name to be confirmed) |
 | 11 | យន្តចក្កវត្តិសារា | 87 | traced, GLB (lines, tattoo alone); strong protection; put on war flags; guards from the four directions (name from the text on p.88) (name to be confirmed) |
 | 12 | យន្តបណ្ដូលបិដក | 89 | traced, GLB (lines, tattoo alone); great power; its mantra roots are taken from the three Pitakas (name to be confirmed) |
+| 13 | យ័ន្តមហាអំដ្ឋាន | 91 | traced, GLB (lines, tattoo alone); also called «បណ្ដូលករណីយ៍»; wards off weapons (name to be confirmed) |
 
-The book has 22 yantra drawings; 12 are done.
+The book has 22 yantra drawings; 13 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
