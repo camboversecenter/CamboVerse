@@ -9,9 +9,10 @@ human body. The demo video puts the yantra on the left and the body on the right
 
 | # | Yantra | Book page | Status |
 |---|---|---|---|
+| 1 | យ័ន្តសិទ្ធិពល | 30 | traced, GLB (lines, tattoo alone); for engraving on silver or gold (name to be confirmed) |
 | 5 | យ័ន្តទិព្វចក្រ | 45 | traced, 3D demo v2, GLB (name to be confirmed) |
 
-The book has 22 yantra drawings. The others will follow.
+The book has 22 yantra drawings; 2 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
