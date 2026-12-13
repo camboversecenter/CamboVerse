@@ -26,8 +26,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 15 | យ័ន្តមហានាម | 96 | traced, GLB (lines, tattoo alone); great power; put on a flag, worn on the head or as a waist cloth; drives off thieves (name to be confirmed) |
 | 16 | យន្តមណីចិន្ដា | 98 | traced, GLB (lines, tattoo alone); named after the Manicinta gem; for affection and goodwill (ស្នេហ៍) (name to be confirmed) |
 | 17 | យ័ន្តទ្វាទសគុណ | 100 | traced, GLB (lines, tattoo alone); hung over doors of temples, huts, halls and houses; wards off black magic, harmful spirits and ghosts (name to be confirmed) |
+| 18 | យន្តអដ្ឋាន | 101 | traced, GLB (lines, tattoo alone); guards against blows and all weapons from every side (front, back, left, right, above, below) (name to be confirmed) |
 
-The book has 22 yantra drawings; 17 are done.
+The book has 22 yantra drawings; 18 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 
