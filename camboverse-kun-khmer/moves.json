@@ -1,0 +1,124 @@
+{
+ "format": "CamboVerse Kun Khmer moves v1",
+ "set": "មេគុនដាល់ basic punches",
+ "clip": "kun-punches-v1 (rebuilt by build/kun.py)",
+ "source": "RCAF manual «ក្បាច់គុនកងយោធពលខេមរភូមិន្ទ», chapter 2 (cited, not copied)",
+ "names": "read from the book scan and checked by the CamboVerse Center owner on 2026-12-13; punch 10 (រង្វង់) and punch 2 (ដាល់ភ្ញច់) corrected by the owner",
+ "poses": "our reading of the book's text and photos; NOT yet reviewed by a Kun Khmer teacher",
+ "fps": 30,
+ "frames": 1452,
+ "hits_s": [
+  3.21,
+  6.09,
+  9.57,
+  12.65,
+  16.26,
+  19.39,
+  23.0,
+  26.13,
+  30.0,
+  33.23,
+  36.84,
+  39.97,
+  43.58,
+  46.71
+ ],
+ "moves": [
+  {
+   "id": "guard",
+   "kh": "ជំហរបក្សីចាំក្រុង",
+   "en": "Guard stance · right foot and right hand forward",
+   "book": "stance 10, book p.14",
+   "clip_s": [
+    0.0,
+    1.5
+   ],
+   "slow_s": null,
+   "speed_s": null
+  },
+  {
+   "id": "sar-chey",
+   "kh": "កណ្ដាប់ដៃសរជ័យ",
+   "en": "Straight punch, front hand, to the chin",
+   "book": "punch 9, book p.18",
+   "clip_s": [
+    1.5,
+    7.34
+   ],
+   "slow_s": 2.3,
+   "speed_s": 5.74
+  },
+  {
+   "id": "preah-chan",
+   "kh": "កណ្ដាប់ដៃវាយរង្វង់ព្រះច័ន្ទ",
+   "en": "Circling punch (hook): step in, hit the side of the face",
+   "book": "punch 10, book p.18",
+   "clip_s": [
+    7.34,
+    13.9
+   ],
+   "slow_s": 8.14,
+   "speed_s": 12.1
+  },
+  {
+   "id": "domrei",
+   "kh": "កណ្ដាប់ដៃដំរីថ្វាយផ្កា",
+   "en": "“Elephant offers a flower”: rising punch to the chin",
+   "book": "punch 11, book p.19",
+   "clip_s": [
+    13.9,
+    20.64
+   ],
+   "slow_s": 14.7,
+   "speed_s": 18.79
+  },
+  {
+   "id": "ruam",
+   "kh": "កណ្ដាប់ដៃរួម",
+   "en": "Both fists together, straight to the face",
+   "book": "punch 1, book p.15",
+   "clip_s": [
+    20.64,
+    27.38
+   ],
+   "slow_s": 21.44,
+   "speed_s": 25.53
+  },
+  {
+   "id": "phnhoch",
+   "kh": "ដាល់ភ្ញច់",
+   "en": "Swing the fist from above down onto the face",
+   "book": "punch 2, book p.15",
+   "clip_s": [
+    27.38,
+    34.48
+   ],
+   "slow_s": 28.18,
+   "speed_s": 32.53
+  },
+  {
+   "id": "nheat-saeuy",
+   "kh": "ញាត់សើយ",
+   "en": "Both fists together, rising into the chin",
+   "book": "punch 3, book p.16",
+   "clip_s": [
+    34.48,
+    41.22
+   ],
+   "slow_s": 35.28,
+   "speed_s": 39.37
+  },
+  {
+   "id": "nheat-khveng",
+   "kh": "ញាត់ខ្វែង",
+   "en": "Crossed fists, straight at the chin and throat",
+   "book": "punch 4, book p.16",
+   "clip_s": [
+    41.22,
+    47.96
+   ],
+   "slow_s": 42.02,
+   "speed_s": 46.11
+  }
+ ]
+}
