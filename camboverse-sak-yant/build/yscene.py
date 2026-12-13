@@ -53,7 +53,7 @@ if panel == "left":
     cx = (min(v.x for v in bb) + max(v.x for v in bb)) / 2; cy = (min(v.y for v in bb) + max(v.y for v in bb)) / 2
     cu.location.x -= cx; cu.location.y -= cy; cu.location.z = 0.0013
     w, h = max(v.x for v in bb) - min(v.x for v in bb), max(v.y for v in bb) - min(v.y for v in bb)
-    mi, bi = mat("ink", (0.012, 0.010, 0.012), 0.35); cu.data.materials.append(mi)
+    mi, bi = mat("ink", (0.012, 0.010, 0.012), 0.35); cu.data.materials.clear(); cu.data.materials.append(mi)
     bpy.ops.mesh.primitive_plane_add(size=1); cl = bpy.context.object
     cl.scale = (w + 0.06, h + 0.06, 1)
     mc, bc = mat("cloth", (0.72, 0.62, 0.45), 0.85); cl.data.materials.append(mc)
@@ -86,9 +86,11 @@ else:
     b = bpy.data.objects["body"]
     from mathutils import Vector
     ARM = math.radians(float(os.environ.get("ARMDOWN", "34")))
+    ARMV = set()
     for v in b.data.vertices:
         x, y, z = v.co; ax = abs(x)
-        if y < 1.0 or ax < 1.25: continue
+        if ax < 1.25 or (ax < 2.3 and y < 4.0): continue          # arms only, never the hips
+        ARMV.add(v.index)
         w = min(1, (ax - 1.25) / 0.55); w = w * w * (3 - 2 * w)
         sx = 1.55 if x > 0 else -1.55; py = 5.05
         a = -ARM * w * (1 if x > 0 else -1)
@@ -129,7 +131,8 @@ else:
     sp = b.copy(); sp.data = b.data.copy(); sc.collection.objects.link(sp); sp.modifiers.clear()
     import bmesh
     bmo = bmesh.new(); bmo.from_mesh(sp.data)
-    bmesh.ops.delete(bmo, geom=[v for v in bmo.verts if v.co.y > 1.55 or abs(v.co.x) > 1.75 or v.co.y < -3.5], context="VERTS")
+    bmo.verts.ensure_lookup_table()
+    bmesh.ops.delete(bmo, geom=[v for v in bmo.verts if v.index in ARMV or v.co.y > 1.55 or abs(v.co.x) > 1.95 or v.co.y < -3.5], context="VERTS")
     bmo.to_mesh(sp.data); bmo.free()
     sp.modifiers.new("sub", "SUBSURF").levels = 1
     dp = sp.modifiers.new("d", "DISPLACE"); dp.strength = 0.08; dp.mid_level = 0
@@ -156,6 +159,52 @@ for o in bpy.data.objects:
     if o.animation_data and o.animation_data.action:
         for fc in getattr(o.animation_data.action, "fcurves", []):
             for k in fc.keyframe_points: k.interpolation = "BEZIER"
+import bmesh, mathutils
+if fr == "glb":                                           # static GLB export instead of a render
+    for o in bpy.data.objects: o.animation_data_clear()
+    for o in [o for o in bpy.data.objects if o.type in ("LIGHT", "CAMERA", "EMPTY") and o.name not in ("proj", "root")]:
+        bpy.data.objects.remove(o)
+    if panel == "left":
+        root.rotation_euler = (math.radians(90), 0, 0)
+        cu.data.resolution_u = 3; cu.name = "yantra_ink"; cl.name = "cloth"; bd.name = "border"
+        bpy.context.view_layer.objects.active = cu; cu.select_set(True); bpy.ops.object.convert(target="MESH")
+    else:
+        b.rotation_euler = (math.radians(90), 0, 0); bpy.context.view_layer.update(); sp.name = "sampot"
+        # tattoo as a thin decal layer over the skin (its own UVs, so the full 4096 px ink stays sharp)
+        sub.levels = sub.render_levels = 1
+        dg = bpy.context.evaluated_depsgraph_get()
+        me = bpy.data.meshes.new_from_object(b.evaluated_get(dg))           # body with the subdivision applied
+        bmo = bmesh.new(); bmo.from_mesh(me); bmo.transform(b.matrix_world)
+        pinv = pj.matrix_world.inverted(); pr = pj.matrix_world.to_3x3().normalized()
+        back = pr @ mathutils.Vector((0, 0, 1))                             # projector +Z looks out of the back
+        def inside(v):
+            q = pinv @ v.co
+            return abs(q.x) < 0.52 and abs(q.y) < 0.52
+        bmo.normal_update()
+        kill = [f for f in bmo.faces if not all(inside(v) for v in f.verts) or f.normal.dot(back) < 0.15]
+        bmesh.ops.delete(bmo, geom=kill, context="FACES")
+        for v in bmo.verts: v.co += v.normal * 0.0006                        # 0.6 mm above the skin
+        for l_ in list(bmo.loops.layers.uv.values()): bmo.loops.layers.uv.remove(l_)   # drop the body UVs
+        uv = bmo.loops.layers.uv.new("tattoo")
+        for f in bmo.faces:
+            for lp in f.loops:
+                q = pinv @ lp.vert.co; lp[uv].uv = (q.x + 0.5, q.y + 0.5)
+        dm = bpy.data.meshes.new("tattoo"); bmo.to_mesh(dm); bmo.free()
+        for p_ in dm.polygons: p_.use_smooth = True
+        dec = bpy.data.objects.new("yantra_tattoo", dm); sc.collection.objects.link(dec)
+        mt = bpy.data.materials.new("tattoo_ink"); mt.use_nodes = True; mt.surface_render_method = "BLENDED"
+        pt = mt.node_tree.nodes["Principled BSDF"]; pt.inputs["Base Color"].default_value = (0.03, 0.04, 0.07, 1)
+        pt.inputs["Roughness"].default_value = 0.5
+        it = mt.node_tree.nodes.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(YD + "/yantra_ink.png")
+        mt.node_tree.links.new(it.outputs["Alpha"], pt.inputs["Alpha"]); dm.materials.append(mt)
+        m = bpy.data.materials.new("skin"); m.use_nodes = True
+        pb = m.node_tree.nodes["Principled BSDF"]; pb.inputs["Base Color"].default_value = (0.27, 0.145, 0.085, 1)
+        pb.inputs["Roughness"].default_value = 0.5
+        b.data.materials.clear(); b.data.materials.append(m)
+        bpy.data.objects.remove(pj)
+    bpy.ops.export_scene.gltf(filepath=outp, export_format="GLB", export_apply=True, export_image_format="JPEG",
+                              export_animations=False)
+    print("done glb"); sys.exit(0)
 if "-" in fr:
     a, z = map(int, fr.split("-")); frames = range(a, z + 1)
 else: frames = [int(f) for f in fr.split(",")]

@@ -9,11 +9,19 @@ human body. The demo video puts the yantra on the left and the body on the right
 
 | # | Yantra | Book page | Status |
 |---|---|---|---|
-| 5 | យ័ន្តទិព្វចក្រ | 45 | traced, 3D demo v2 (name to be confirmed) |
+| 5 | យ័ន្តទិព្វចក្រ | 45 | traced, 3D demo v2, GLB (name to be confirmed) |
 
 The book has 22 yantra drawings. The others will follow.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
+
+## 3D models (GLB)
+- `glb/yantra05_cloth.glb` (7.4 MB): the cloth with a red border; the yantra lines are real raised black ink.
+- `glb/yantra05_body.glb` (5.8 MB): the MakeHuman base body (CC0), a dark red សំពត់, and the tattoo as its own thin
+  layer (`yantra_tattoo`), 0.6 mm above the skin, using the full 4096 px ink with transparency. Hide or move it apart
+  from the body.
+
+![The two GLBs opened in a viewer](previews/yantra05-glb-views.jpg)
 
 ## Files
 - `yantras/05/yantra.svg`: the traced vector lines.
@@ -23,6 +31,7 @@ The book has 22 yantra drawings. The others will follow.
 - `build/yscene.py`: Blender scene. `left` is the yantra as raised ink on cloth with a red border; `right` is the
   MakeHuman base body (CC0, from the MPFB 2 add-on) with the yantra on the upper back, 23 cm wide, and a dark red
   សំពត់. The tattoo is projected from behind onto the back. Both sway slowly; the back always faces the camera.
+- `build/glbview.py`: opens a GLB in a clean scene and renders a check picture.
 - `build/ycut.py`: joins the two panels side by side and adds the Khmer and English labels and the source line.
 
 ## Rebuild
@@ -33,4 +42,6 @@ python trace.py page46.png 45,28,665,612 ../yantras/05
 python yscene.py -- left 1-300 out/L/f 960 1080 32 ../yantras/05 /path/to/mpfb
 python yscene.py -- right 1-300 out/R/f 960 1080 32 ../yantras/05 /path/to/mpfb
 python ycut.py out/L out/R yantra05_demo.mp4
+python yscene.py -- left glb ../glb/yantra05_cloth.glb 10 10 1 ../yantras/05 /path/to/mpfb
+python yscene.py -- right glb ../glb/yantra05_body.glb 10 10 1 ../yantras/05 /path/to/mpfb
 ```
