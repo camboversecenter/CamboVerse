@@ -10,7 +10,7 @@ files = {f"yantras/{N}/{f}": f"{D}/{f}" for f in ("yantra.svg", "yantra_ink.png"
 files.update({f"glb/yantra{N}_lines.glb": f"{D}/glb/yantra{N}_lines.glb",
               f"glb/yantra{N}_tattoo_only.glb": f"{D}/glb/yantra{N}_tattoo_only.glb",
               f"previews/yantra{N}-glb-views.jpg": f"{D}/glb/views.jpg"})
-for f in ("trace.py", "ydemo.py", "yscene.py", "glbview.py", "ymake.sh", "ycommit.py"):
+for f in ("trace.py", "ydemo.py", "yscene.py", "glbview.py", "ymake.sh", "ycommit.py", "params.txt"):
     files[f"build/{f}"] = f"{Y}/{f}"
 for dst, src in files.items():
     os.makedirs(os.path.dirname(f"{Q}/{dst}"), exist_ok=True); shutil.copy(src, f"{Q}/{dst}")

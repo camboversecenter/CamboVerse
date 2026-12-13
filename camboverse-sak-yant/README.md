@@ -15,8 +15,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 4 | ចក្រាវុធិទ្ធ | 38 | traced, GLB (lines, tattoo alone); protection against weapons; the PDF page shows the drawing upside down, the upright version is used (name to be confirmed) |
 | 5 | យ័ន្តទិព្វចក្រ | 45 | traced, GLB (lines, tattoo alone); worn on the body; 3D demo made (cloth GLB too) (name to be confirmed) |
 | 6 | យ័ន្តមហានិយម | 49 | traced, GLB (lines, tattoo alone); charm: wiping the face, or kept in a shirt pocket (name to be confirmed) |
+| 7 | យ័ន្តមហាសណ្តំ | 53 | traced, GLB (lines, tattoo alone); drawn on paper, on red, white or yellow cloth, or on a shirt (name to be confirmed) |
 
-The book has 22 yantra drawings; 6 are done.
+The book has 22 yantra drawings; 7 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 

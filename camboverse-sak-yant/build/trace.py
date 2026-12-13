@@ -7,7 +7,16 @@ src, box, out = sys.argv[1], [int(v) for v in sys.argv[2].split(",")], sys.argv[
 g = cv2.imread(src, cv2.IMREAD_GRAYSCALE)[box[1]:box[3], box[0]:box[2]]
 UP = 4
 g = cv2.resize(g, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC); g = cv2.GaussianBlur(g, (5, 5), 0)
-_, bw = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)          # ink = 255
+import os
+if os.environ.get("THR"):                                  # soft grey scans: a fixed, stricter ink threshold
+    _, bw = cv2.threshold(g, int(os.environ["THR"]), 255, cv2.THRESH_BINARY_INV)
+    if os.environ.get("GRID"):                             # + straight grid lines: long strokes in the Otsu mask, thinned
+        _, ot = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        ln = cv2.morphologyEx(ot, cv2.MORPH_OPEN, np.ones((1, 81), np.uint8)) | cv2.morphologyEx(ot, cv2.MORPH_OPEN, np.ones((81, 1), np.uint8))
+        ln = cv2.erode(ln, np.ones((5, 5), np.uint8))
+        bw = bw | ln
+else:
+    _, bw = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)          # ink = 255
 if (bw > 0).mean() > 0.5: bw = 255 - bw                                          # scan stored negative
 n, lab, st, _ = cv2.connectedComponentsWithStats(bw, 8)                             # drop specks of dust
 keep = np.zeros(n, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 40
