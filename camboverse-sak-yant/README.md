@@ -30,8 +30,9 @@ human body. The demo video puts the yantra on the left and the body on the right
 | 19 | យ័ន្តព្យ៉ាគៅលឿន ទី១ | 118 | traced, GLB (lines, tattoo alone); first of the four «ព្យ៉ាគៅលឿន» yantras (book heading «យ័ន្តព្យ៉ាគៅលឿនទាំង ៤») (name to be confirmed) |
 | 20 | យ័ន្តព្យ៉ាគៅលឿន ទី២ | 119 | traced, GLB (lines, tattoo alone); second of the four «ព្យ៉ាគៅលឿន» yantras (name to be confirmed) |
 | 21 | យ័ន្តព្យ៉ាគៅលឿន ទី៣ | 120 | traced, GLB (lines, tattoo alone); third of the four «ព្យ៉ាគៅលឿន» yantras (name to be confirmed) |
+| 22 | យ័ន្តព្យ៉ាគៅលឿន ទី៤ | 121 | traced, GLB (lines, tattoo alone); fourth of the four «ព្យ៉ាគៅលឿន» yantras; the book says it has great power (name to be confirmed) |
 
-The book has 22 yantra drawings; 21 are done.
+The book has 22 yantra drawings; 22 are done.
 
 ![Yantra 5: on cloth (left), as a tattoo on the upper back (right)](previews/yantra05-demo-v2.jpg)
 

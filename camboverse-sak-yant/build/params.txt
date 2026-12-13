@@ -20,3 +20,4 @@
 19 119 40,85,682,650 IMG=src/p119_nonum.png (the small number 'ទី១' beside the drawing blanked: box 232,612,280,645)
 20 120 15,85,690,725
 21 121 72,105,642,692 (handwritten caption below excluded; the small '៣' at the lower left kept, to confirm)
+22 122 35,42,660,762
