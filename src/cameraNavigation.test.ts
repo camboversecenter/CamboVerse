@@ -113,7 +113,8 @@ describe('shared 3D exploration controls', () => {
     }
     // Detail lessons now delegate to SpecimenView instead of owning a second
     // camera. Wrapper-only views are covered through their shared viewer.
-    expect(count).toBe(20);
+    // 19 since the 3D Gallery was removed (its instruments live in Khmer Life).
+    expect(count).toBe(19);
     expect(readFileSync('src/components/InRoomDetail.tsx','utf8')).toContain('<SpecimenView');
     expect(readFileSync('src/splat-preview.tsx','utf8')).toContain('ExploreControls as OrbitControls');
     const shared=readFileSync('src/components/ExploreControls.tsx','utf8');

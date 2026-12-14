@@ -47,7 +47,7 @@ function Part({ at, color, scale, rotation, shadow, children }: {
 }
 
 /** Pale village cattle with a shoulder hump; faces +x. */
-function Cow({ at, turn, coat, grazing, detailed }: { at: Vec; turn: number; coat: string; grazing?: boolean; detailed: boolean }) {
+export function Cow({ at, turn, coat, grazing, detailed }: { at: Vec; turn: number; coat: string; grazing?: boolean; detailed: boolean }) {
   const s = detailed ? 14 : 7;
   const p = { shadow: detailed };
   return <group position={at} rotation={[0, turn, 0]}>

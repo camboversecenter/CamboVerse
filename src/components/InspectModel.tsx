@@ -15,6 +15,8 @@ export interface Inspect {
   parts: { id: string; has: (name: string) => boolean }[];
   partId: string | null;
   onPick: (id: string) => void;
+  /** Fill the frame on a plain stage instead of standing at real size in its setting. */
+  closeUp?: boolean;
 }
 
 /** Split a merged builder mesh into one mesh per piece, named by its index. */
@@ -43,7 +45,10 @@ const meshName = (o: Object3D) => (o.name.startsWith('KI3D_') || /^\d+$/.test(o.
 /** One object standing in its setting, lighting up the chosen part. */
 export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }) {
   const { scene } = useGLTF(url, false, true);
-  const { artifactId, lift, size: display, parts, partId, onPick } = inspect;
+  const { artifactId, parts, partId, onPick, closeUp } = inspect;
+  // Close-up: every object is scaled to the same 2 m frame, resting on the stage floor.
+  const display = closeUp ? 2 : inspect.size;
+  const lift = closeUp ? 0 : inspect.lift;
   const { object, scale, position } = useMemo(() => {
     let merged: Mesh | undefined;
     scene.traverse(o => { const m = o as Mesh; if (m.isMesh && !m.name.startsWith('KI3D_') && m.geometry.attributes.color && !m.geometry.index) merged = m; });

@@ -83,8 +83,11 @@ const shot = (o: THREE.Object3D) => new Promise<Blob>((done, fail) => {
   renderer.domElement.toBlob(b => (b ? done(b) : fail(new Error('toBlob produced nothing'))), 'image/jpeg', 0.82);
 });
 
+// `?only=house-` shoots just the entries whose id starts with that, so adding
+// a few models does not rewrite every committed card.
+const only = new URLSearchParams(location.search).get('only') ?? '';
 let ok = 0, failed = 0;
-for (const a of KHMER_LIFE) {
+for (const a of KHMER_LIFE.filter(e => e.id.startsWith(only))) {
   try {
     if (!a.model) throw new Error('no Normal model url — check the manifest and the glob');
     const gltf = await loader.loadAsync(a.model);

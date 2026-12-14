@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Viewer } from "./Viewer";
 import { METHOD_LABEL, DEFAULT_PROVENANCE } from "../artifacts";
 import { settingOf, displaySize, type LifeEntry } from "../khmerLife";
-import { HOME_PLATFORM } from "./KhmerIndoor";
+import { SCENE_LIFT } from "./LifeScenes";
 import "./PartLabels.css";
 
 /**
@@ -13,20 +13,23 @@ import "./PartLabels.css";
 export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack: () => void }) {
   const [poiId, setPoiId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [closeUp, setCloseUp] = useState(false);
   const pois = artifact.pois;
   const activePoi = pois.find((p) => p.id === poiId) ?? null;
   const pick = (id: string) => { setPoiId(id); playInstrumentSound(artifact.id); };
   const setting = settingOf(artifact.id);
-  const lift = setting === "home" ? HOME_PLATFORM : 0;
+  const lift = SCENE_LIFT[setting];
   // Step back on narrow screens so the whole object stays in the frame.
   const overview = useMemo(() => {
+    // Close-up: same framing as the plain artifact stage, with its own id so the camera resets on toggle.
+    if (closeUp) return { id: "closeup", title: "Close-up", info: "", target: [0, 1.0, 0] as [number, number, number], camera: [1.5, 1.45, 2.45] as [number, number, number] };
     const d = Math.max(1, 1.2 / (window.innerWidth / (window.innerHeight * 0.6)));
     // Same distance for everything, so sizes compare; only the aim height moves.
     // Indoors, look down a little more so flat things on mats can be seen.
     const y = Math.min(2.6, Math.max(1.1, displaySize(artifact.id) * 0.4)) + lift;
     const rise = setting === "yard" ? 1.1 : 2.3;
     return { id: "overview", title: "Overview", info: "", target: [0, y, 0] as [number, number, number], camera: [3.4 * d, y + rise * d, 9.4 * d] as [number, number, number] };
-  }, [artifact]);
+  }, [artifact, closeUp]);
   const partList = (
     <div className="part-list">
       {pois.map((p) => (
@@ -44,12 +47,19 @@ export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack
         ultraModelUrl={artifact.ultraModel ?? artifact.model}
         blurb={artifact.blurb}
         overview={overview}
-        inspect={{ artifactId: artifact.id, size: displaySize(artifact.id), setting, lift, parts: artifact.parts, partId: poiId, onPick: pick }}
+        inspect={{ artifactId: artifact.id, size: displaySize(artifact.id), setting, lift, parts: artifact.parts, partId: poiId, onPick: pick, closeUp }}
         mode="orbit"
       />
 
       <button className="backbtn" onClick={onBack}>
         ← Tools
+      </button>
+      <button
+        aria-pressed={closeUp}
+        onClick={() => setCloseUp((v) => !v)}
+        style={{ position: "fixed", top: 64, left: 14, zIndex: 11, padding: "8px 12px", borderRadius: 18, border: "1px solid #738175", background: closeUp ? "#e6b95c" : "#18221c", color: closeUp ? "#18221c" : "white", cursor: "pointer" }}
+      >
+        🔍 Close-up
       </button>
 
       {activePoi ? (

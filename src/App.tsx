@@ -29,7 +29,6 @@ import { specimenById } from "./lab";
 import { templateById } from "./ceremony";
 import { SPOTS } from "./spots";
 
-const GalleryView = lazy(() => import('./components/GalleryView'));
 const RobamView = lazy(() => import('./components/RobamView'));
 const ProvinceSongs = lazy(() => import('./components/ProvinceSongs'));
 const PanoramaTour = import.meta.env.DEV ? lazy(() => import('./components/PanoramaTour')) : null;
@@ -73,7 +72,6 @@ export function App() {
   // 🎊 Ceremonies: the directory, then one ceremony staged in its setting.
   const [ceremoniesOpen, setCeremoniesOpen] = useState(false);
   const [ceremonyId, setCeremonyId] = useState<string | null>(null);
-  const [galleryOpen, setGalleryOpen] = useState(false);
   const [warping, setWarping] = useState(false);
   const busy = useRef(false);
 
@@ -121,8 +119,6 @@ export function App() {
     <>
       {panoramaOpen && PanoramaTour ? (
         <Suspense fallback={<p role="status">Loading 360° test tour…</p>}><PanoramaTour onBack={() => setPanoramaOpen(false)} /></Suspense>
-      ) : galleryOpen ? (
-        <Suspense fallback={<p role="status" style={{ padding: 24 }}>Loading 3D gallery…</p>}><GalleryView onBack={() => setGalleryOpen(false)} /></Suspense>
       ) : provinceSongsOpen ? (
         <Suspense fallback={<p role="status" style={{ padding: 24 }}>Loading province collection…</p>}>
           <ProvinceSongs initialId={new URLSearchParams(window.location.search).get('province') ?? undefined} onBack={() => setProvinceSongsOpen(false)} />
@@ -235,7 +231,6 @@ export function App() {
           onOpenLab={() => setLabOpen(true)}
           onOpenCeremonies={() => setCeremoniesOpen(true)}
           onOpenBuildings={() => setBuildingsOpen(true)}
-          onOpenGallery={() => setGalleryOpen(true)}
           onOpenProvinceSongs={() => setProvinceSongsOpen(true)}
           onOpenPanorama={import.meta.env.DEV ? () => setPanoramaOpen(true) : undefined}
         />
