@@ -1,0 +1,115 @@
+{
+  "note": "Built by scripts/build-attire-tiers.mjs. Do not hand-edit.",
+  "pieces": {
+    "bride": {
+      "normal": {
+        "file": "01-bride-sbai-phuoy-samloy/models/bride-sbai-phuoy-samloy-v2-normal.glb",
+        "bytes": 3448300
+      },
+      "ultra": {
+        "file": "01-bride-sbai-phuoy-samloy/models/bride-sbai-phuoy-samloy-v2-ultra.glb",
+        "bytes": 10449200
+      }
+    },
+    "groom-kben": {
+      "normal": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-kben-v2-normal.glb",
+        "bytes": 905208
+      },
+      "ultra": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-kben-v2.glb",
+        "bytes": 6488680
+      }
+    },
+    "groom-phay": {
+      "normal": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-phay-v2-normal.glb",
+        "bytes": 1019052
+      },
+      "ultra": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-phay-v2.glb",
+        "bytes": 6486144
+      }
+    },
+    "groom-samloy": {
+      "normal": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-samloy-v2-normal.glb",
+        "bytes": 1014000
+      },
+      "ultra": {
+        "file": "02-groom-av-phay-av-kot-kar/models/groom-samloy-v2.glb",
+        "bytes": 6409924
+      }
+    },
+    "sbai-phuoy": {
+      "normal": {
+        "file": "01-bride-sbai-phuoy-samloy/sbai/models/sbai-phuoy-v1-normal.glb",
+        "bytes": 2324128
+      },
+      "ultra": {
+        "file": "01-bride-sbai-phuoy-samloy/sbai/models/sbai-phuoy-v1.glb",
+        "bytes": 11456752
+      }
+    },
+    "sbai-chhiang": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-chhiang-v1-normal.glb",
+        "bytes": 1644380
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-chhiang-v1.glb",
+        "bytes": 5544560
+      }
+    },
+    "sbai-chib-phli": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-chib-phli-v2-normal.glb",
+        "bytes": 405772
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-chib-phli-v2.glb",
+        "bytes": 8950896
+      }
+    },
+    "sbai-khviel": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-khviel-v2-normal.glb",
+        "bytes": 1822656
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-khviel-v2.glb",
+        "bytes": 9141368
+      }
+    },
+    "sbai-leat": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-leat-v1-normal.glb",
+        "bytes": 120084
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-leat-v1.glb",
+        "bytes": 1865048
+      }
+    },
+    "sbai-tat": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-tat-v2-normal.glb",
+        "bytes": 123904
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-tat-v2.glb",
+        "bytes": 1865492
+      }
+    },
+    "sbai-thom": {
+      "normal": {
+        "file": "03-sbai-seven-types/models/sbai-thom-v9-normal.glb",
+        "bytes": 831336
+      },
+      "ultra": {
+        "file": "03-sbai-seven-types/models/sbai-thom-v9.glb",
+        "bytes": 1357080
+      }
+    }
+  }
+}

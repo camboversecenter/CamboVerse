@@ -10,8 +10,7 @@ import { ModelErrorBoundary } from "./ModelErrorBoundary";
 import { Loader } from "./Loader";
 import { Scenery } from "./Scenery";
 import { SplatModel } from "./SplatModel";
-import { KhmerIndoor } from "./KhmerIndoor";
-import { KhmerYard } from "./KhmerYard";
+import { LifeScene } from "./LifeScenes";
 import { InspectModel, type Inspect } from "./InspectModel";
 import { PoiMarker } from "./PoiMarker";
 import { VRRig } from "./VRRig";
@@ -194,7 +193,7 @@ export function Viewer({
         <XR store={store}>
         <SessionDetail onChange={setImmersive} />
         {capture ? <color attach="background" args={['#182322']} />
-          : inspect ? (inspect.setting === "yard" ? <KhmerYard detailed={detailed} /> : <KhmerIndoor variant={inspect.setting} detailed={detailed} />) : ultraModelUrl ? <ArtifactStudio detailed={detailed} /> : <ConditionalScenery water={water} landscape={landscape} detailed={detailed} authoredSite={!!heritageUltraUrl} groundY={sceneryGroundY} shadowNormalBias={sceneryShadowNormalBias} regional={overviewOnly} />}
+          : inspect && !inspect.closeUp ? <LifeScene setting={inspect.setting} detailed={detailed} /> : ultraModelUrl ? <ArtifactStudio detailed={detailed} plain={!!inspect?.closeUp} /> : <ConditionalScenery water={water} landscape={landscape} detailed={detailed} authoredSite={!!heritageUltraUrl} groundY={sceneryGroundY} shadowNormalBias={sceneryShadowNormalBias} regional={overviewOnly} />}
 
         {/* Authored models rise into place on arrival; captures keep their
             calibrated transform fixed around the walking camera. */}
@@ -268,7 +267,7 @@ function SessionDetail({ onChange }: { onChange: (active: boolean) => void }) {
 }
 
 /** Only the new authored artifact opts into this inexpensive inspection stage. */
-function ArtifactStudio({ detailed }: { detailed: boolean }) {
+function ArtifactStudio({ detailed, plain = false }: { detailed: boolean; plain?: boolean }) {
   const inAR = useXR((s) => s.session != null && s.mode === "immersive-ar");
   return <>
     <hemisphereLight args={["#fff4e7", "#7d857f", 1.5]} />
@@ -276,7 +275,7 @@ function ArtifactStudio({ detailed }: { detailed: boolean }) {
     <directionalLight position={[-4, 3, -2]} intensity={0.8} />
     {!inAR && <>
       <color attach="background" args={["#b7c1bd"]} />
-      <KhmerLifeBackdrop detailed={detailed} />
+      {!plain && <KhmerLifeBackdrop detailed={detailed} />}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.015, 0]} receiveShadow={detailed}>
         <planeGeometry args={[200, 200]} /><meshStandardMaterial color="#a0aaa5" roughness={1} />
       </mesh>

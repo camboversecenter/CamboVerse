@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { KHMER_LIFE, LIFE_GROUPS, groupEntries, previewOf, type LifeEntry } from "../khmerLife";
 import { ArtifactView } from "./ArtifactView";
 
@@ -16,11 +16,20 @@ import { ArtifactView } from "./ArtifactView";
 export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const open = KHMER_LIFE.find((a) => a.id === openId) ?? null;
+  // The list unmounts while an object is open, so its scroll position is kept
+  // here and put back on return: the visitor lands on the card they tapped,
+  // not at the top of a 50-card page.
+  const list = useRef<HTMLDivElement>(null);
+  const scrolled = useRef(0);
+  const show = (id: string) => { scrolled.current = list.current?.scrollTop ?? 0; setOpenId(id); };
+  useLayoutEffect(() => {
+    if (!open && list.current) list.current.scrollTop = scrolled.current;
+  }, [open]);
 
   if (open) return <ArtifactView artifact={open} onBack={() => setOpenId(null)} />;
 
   const card = (a: LifeEntry) => (
-    <button key={a.id} className="tool-card" onClick={() => setOpenId(a.id)}>
+    <button key={a.id} className="tool-card" onClick={() => show(a.id)}>
       <span className="tool-card-shot">
         {/* A missing picture must not leave a broken-image glyph in an alt=""
             element; hide it and let the pale panel stand in. */}
@@ -44,7 +53,7 @@ export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
   );
 
   return (
-    <div className="tools">
+    <div className="tools" ref={list}>
       <div className="tools-top">
         <button className="backbtn" onClick={onBackToMap}>
           ← Map
