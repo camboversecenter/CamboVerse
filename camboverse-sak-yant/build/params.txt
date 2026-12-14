@@ -1,0 +1,23 @@
+# yantra  pdf_page  crop x0,y0,x1,y1 (in the extracted page image)  env for trace.py
+01 31 25,40,600,500
+02 33 70,40,680,628
+03 36 30,40,682,614
+04 39 58,50,670,672
+05 46 45,28,665,612
+06 50 34,38,690,662
+07 54 28,15,552,428 THR=115 GRID=1
+08 72 30,22,692,655
+09 85 38,36,670,670
+10 87 30,28,692,648
+11 88 25,35,712,692
+12 90 22,30,645,795
+13 92 28,62,712,712
+14 95 60,38,660,578 IMG=src/p95_nocap.png (caption under the drawing blanked: box 222,530,460,572)
+15 97 0,0,992,1068 IMG=img/p97-001.png (the book's white-on-black copy of this page; auto-inverted)
+16 99 38,55,690,678
+17 101 25,35,1065,1048 (faint scan: broken thin lines kept as printed)
+18 102 55,75,672,632
+19 119 40,85,682,650 IMG=src/p119_nonum.png (the small number 'ទី១' beside the drawing blanked: box 232,612,280,645)
+20 120 15,85,690,725
+21 121 72,105,642,692 (handwritten caption below excluded; the small '៣' at the lower left kept, to confirm)
+22 122 35,42,660,762
