@@ -64,10 +64,30 @@ bpy.ops.wm.obj_import(filepath=OBJ, use_split_groups=True)
 for o in list(bpy.data.objects):
     if o.type == "MESH" and o.name != "body": bpy.data.objects.remove(o)
 b = bpy.data.objects["body"]
+# Optional MakeHuman targets (MH_TARGETS="file.target.gz:weight,..."), e.g. the male shape: the raw base mesh is
+# between male and female. Target indices are base.obj's own vertex order; the split import reorders, so match by
+# position.
+CO0 = [tuple(v.co) for v in b.data.vertices]                # before any target: the arm and sampot cuts use these
+if os.environ.get("MH_TARGETS"):
+    import gzip
+    src = [tuple(round(float(c), 4) for c in l.split()[1:4]) for l in open(OBJ) if l.startswith("v ")]
+    where = {c: i for i, c in enumerate(src)}
+    idx = [where.get(tuple(round(c, 4) for c in v.co)) for v in b.data.vertices]
+    hits = sum(i is not None for i in idx); print("MH_TARGETS matched", hits, "of", len(idx))
+    assert hits == len(idx), "base mesh vertices did not match base.obj"
+    back = {i: k for k, i in enumerate(idx)}
+    for spec in os.environ["MH_TARGETS"].split(","):
+        path, w = spec.rsplit(":", 1); w = float(w)
+        for line in gzip.open(path, "rt"):
+            if not line.strip() or line.startswith("#"): continue
+            f = line.split(); k = back.get(int(f[0]))
+            if k is not None: v = b.data.vertices[k].co; v.x += w * float(f[1]); v.y += w * float(f[2]); v.z += w * float(f[3])
 ARM = math.radians(34); ARMV = set()
 for v in b.data.vertices:
-    x, y, z = v.co; ax = abs(x)
-    if ax < 1.25 or (ax < 2.3 and y < 4.0): continue        # arms only, never the hips
+    x, y, z = v.co; ax = abs(CO0[v.index][0]); y0 = CO0[v.index][1]
+    # arms only, never the hips, and never the legs: the feet stand apart, so the outer toes are also |x| > 2.3
+    # (lowering them with the arms dragged the foot skin into a wide flap). The arms never reach below y +1.2.
+    if y0 < 0 or ax < 1.25 or (ax < 2.3 and y0 < 4.0): continue
     ARMV.add(v.index)
     w = min(1, (ax - 1.25) / 0.55); w = w * w * (3 - 2 * w)
     sx = 1.55 if x > 0 else -1.55; py = 5.05; a = -ARM * w * (1 if x > 0 else -1)
@@ -149,7 +169,8 @@ else:
     mt, _ = mat("tattoo_ink", (0.03, 0.04, 0.07), 0.5); dec.data.materials.clear(); dec.data.materials.append(mt)
     sp = b.copy(); sp.data = b.data.copy(); sc.collection.objects.link(sp); sp.modifiers.clear()
     bmo = bmesh.new(); bmo.from_mesh(sp.data); bmo.verts.ensure_lookup_table()
-    bmesh.ops.delete(bmo, geom=[v for v in bmo.verts if v.index in ARMV or v.co.y > 1.55 or abs(v.co.x) > 1.95 or v.co.y < -3.5], context="VERTS")
+    # arms by their own set: a width cut (|x| > 1.95) also took the outer thighs, a hole seen from the side
+    bmesh.ops.delete(bmo, geom=[v for v in bmo.verts if v.index in ARMV or CO0[v.index][1] > 1.55 or CO0[v.index][1] < -3.5], context="VERTS")
     bmo.to_mesh(sp.data); bmo.free()
     sp.modifiers.new("sub", "SUBSURF").levels = 1
     dp = sp.modifiers.new("d", "DISPLACE"); dp.strength = 0.08; dp.mid_level = 0
