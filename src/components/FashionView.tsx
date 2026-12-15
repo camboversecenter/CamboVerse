@@ -7,7 +7,7 @@ import {
   DAY_COLORS, VARIETIES, FASHION_ERAS, FASHION_CREDENTIAL, type Outfit,
 } from "../fashion";
 import { claimCredential, getIdentity, earnedAchievements } from "../lib/identity";
-import { FashionFigure } from "./FashionFigure";
+import { FashionKitFigure } from './FashionKitFigure';
 import { FashionTryOn } from "./FashionTryOn";
 import { FashionDayFigure, type FashionQuality, type FashionLoadState } from './FashionDayFigure';
 import { FashionAttireFigure } from './FashionAttireFigure';
@@ -39,6 +39,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
   const [view, setView] = useState<View>('Front');
   const [viewRevision, setViewRevision] = useState(0);
   const [rotating, setRotating] = useState(false);
+  const [sex, setSex] = useState<'female' | 'male'>('female');
   const [loadState, setLoadState] = useState<FashionLoadState>('loading');
   const [retry, setRetry] = useState(0);
 
@@ -72,7 +73,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
 
   const attire = WEDDING_ATTIRE[attireI];
   /** The two modes that put a downloaded model on the pedestal. */
-  const modelled = mode === 'day' || mode === 'wedding';
+  const modelled = true;
 
   const day = DAY_COLORS[dayI];
   const variety = VARIETIES[varI];
@@ -112,7 +113,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
               ? <Suspense fallback={null}>
                   <FashionAttireFigure key={`${attire.id}-${detail}-${retry}`} piece={attire} quality={detail} onStatus={setLoadState} />
                 </Suspense>
-              : <FashionFigure outfit={outfit} />}
+              : <FashionKitFigure key={retry} kit={mode === 'variety' ? variety.kit : era.kit} outfit={outfit} quality={detail} sex={sex} onStatus={setLoadState} />}
           <XROrigin position={[0, 0, 2.6]} />
           <Nav view={view} revision={viewRevision} rotating={rotating} onInteract={() => setRotating(false)} mode={mode} />
         </XR>
@@ -121,11 +122,15 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
         <div className="fash-stage-caption">
           {mode === 'day'
             ? <><span>THE COLOUR COLLECTION</span><b>Sampot &amp; sbai</b></>
-            : <><span>THE GRAND ATTIRE</span><b>{attire.name}</b></>}
+            : mode === 'wedding'
+              ? <><span>THE GRAND ATTIRE</span><b>{attire.name}</b></>
+              : mode === 'variety'
+                ? <><span>THE GARMENTS</span><b>{variety.name}</b></>
+                : <><span>THROUGH THE AGES · {era.years}</span><b>{era.name}</b></>}
         </div>
         {loadState !== 'ready' && <div className="fash-load" role="status">
           {loadState === 'loading'
-            ? (mode === 'day' ? 'Preparing the mannequin…' : `Loading ${attire.name} · ${attire.mb[detail].toFixed(1)} MB…`)
+            ? (mode === 'wedding' ? `Loading ${attire.name} · ${attire.mb[detail].toFixed(1)} MB…` : 'Preparing the mannequin…')
             : <>The {mode === 'day' ? 'mannequin' : 'garment'} could not load. <button onClick={() => setRetry(v => v + 1)}>Try again</button></>}
         </div>}
         <div className="fash-view-controls" aria-label="Mannequin view">
@@ -142,6 +147,9 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
       </div>
 
       <button className="fash-try" onClick={() => setTryOn(true)}>🤳 Try it on</button>
+      {(mode === 'variety' || mode === 'ages') && <div className="fash-quality fash-sex" aria-label="Mannequin">
+        {(['female', 'male'] as const).map(x => <button key={x} aria-pressed={sex === x} onClick={() => setSex(x)}>{x === 'female' ? 'Women' : 'Men'}</button>)}
+      </div>}
       <div className="fash-quality" aria-label="Model detail">
         {(['normal', 'ultra'] as const).map(q => <button key={q} aria-pressed={detail === q} disabled={inVR} onClick={() => setQuality(q)}>{q === 'normal' ? 'Normal' : 'Ultra'}</button>)}
       </div>
@@ -253,42 +261,49 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
       )}
 
       {mode === "variety" && (
-        <div className="fash-panel" style={{ borderColor: "#c8912e" }}>
-          <div className="fash-chips">
-            {VARIETIES.map((v, i) => (
-              <button key={v.id} className={i === varI ? "fash-chip on" : "fash-chip"} onClick={() => setVarI(i)}>
-                <span className="khmer">{v.khmer}</span>
-              </button>
-            ))}
+        <div className="fash-panel fash-day-panel">
+          <div className="fash-eyebrow">KHMER DRESS · VARIETIES</div>
+          <h1>The garments</h1>
+          <p className="fash-intro">Choose a garment to dress the mannequin. Drag to turn it and see how the cloth is worn.</p>
+          <div className="fash-attire-group">
+            <div className="fash-swatches">
+              {VARIETIES.map((v, i) => (
+                <button key={v.id} className={`fash-swatch fash-attire-swatch${i === varI ? " on" : ""}`} aria-pressed={i === varI} onClick={() => setVarI(i)}>
+                  <span className="fash-colour-dot" style={{ background: v.outfit.top === "bare" || v.outfit.top === "sbai" ? v.outfit.skirt : v.outfit.topColor }} />
+                  <span className="khmer">{v.khmer}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="fash-info-head">
-            <span className="khmer">{variety.khmer}</span> <b>{variety.name}</b>
-          </div>
-          <div className="fash-en">{variety.english}</div>
+          <div className="fash-info-head"><span className="khmer">{variety.khmer}</span><b>{variety.name}</b></div>
+          <div className="fash-daycolor">{variety.english}</div>
           <p className="fash-desc">{variety.desc}</p>
-          <p className="fash-note">A starting set many more garments to add (see TODO.md).</p>
+          <p className="fash-note">Original interpretive models on a neutral mannequin, awaiting specialist review · colours and ways of dressing vary by community and occasion · CamboVerse Center, CC BY 4.0.</p>
         </div>
       )}
 
       {mode === "ages" && (
-        <div className="fash-panel" style={{ borderColor: "#8a5a3a" }}>
-          <div className="fash-eras">
+        <div className="fash-panel fash-day-panel">
+          <div className="fash-eyebrow">KHMER DRESS · THROUGH THE AGES</div>
+          <h1>{era.name}</h1>
+          <p className="fash-intro">Step through six eras. Each dresses the mannequin in how Cambodians of the time are understood to have dressed.</p>
+          <ol className="fash-timeline">
             {FASHION_ERAS.map((e, i) => (
-              <button key={e.id} className={i === eraI ? "fash-era on" : "fash-era"} onClick={() => pickEra(i)}>
-                {e.years.split("–")[0]}
-              </button>
+              <li key={e.id}>
+                <button className={i === eraI ? "on" : ""} aria-pressed={i === eraI} onClick={() => pickEra(i)}>
+                  <b>{e.years.split("–")[0]}</b><span>{e.name}</span>
+                </button>
+              </li>
             ))}
-          </div>
-          <div className="fash-info-head">
-            <span className="khmer">{era.khmer}</span> <b>{era.name}</b>
-            <span className="fash-years">{era.years}</span>
-          </div>
+          </ol>
+          <div className="fash-info-head"><span className="khmer">{era.khmer}</span><span className="fash-years">{era.years}</span></div>
           <p className="fash-desc">{era.desc}</p>
           <p className="fash-note">
             {earned
-              ? "You've toured Khmer fashion through the ages a stamp is in your Heritage Passport."
+              ? "You've toured Khmer fashion through the ages. A stamp is in your Heritage Passport."
               : `Visit every era to earn a Heritage Passport stamp · ${seenEras.size}/${FASHION_ERAS.length}`}
           </p>
+          <p className="fash-note">Interpretive models, not reconstructions of a named garment · awaiting specialist review.</p>
         </div>
       )}
     </div>
