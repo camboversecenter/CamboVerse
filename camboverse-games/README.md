@@ -27,3 +27,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [ល្បែងបោះប្រមាត់ Baoh Bramat](./baoh-bramat/) | game 17, pp.66–68 | done: boat, paddles, the call, the chase, the boat tipped over |
 | [ល្បែងបាយខុំ Bay Khom](./bay-khom/) | game 18, pp.69–72 | done: 10-hole board, 42 seeds, sowing, capture, blowing forfeit |
 | [ល្បែងលាក់កូនកាស Leak Kon Kas](./leak-kon-kas/) | game 19, pp.73–74 | done: floating stick, ring in the water, sink, spot, «ញៀច» chase, ducking |
+| [ល្បែងលាក់ធ្យូង Leak Tyoung](./leak-tyoung/) | game 20, pp.76–78 | done: charcoal, two sitters, hider, guesser, hide and guess |
