@@ -19,3 +19,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [ល្បែងប្រដល់មាន់ Bradal Moan](./bradal-moan/) | game 7, pp.24–25 | done: rooster, hen, handlers; start, match, spar, drink (people only, no animals) |
 | [ល្បែងគ្របមាន់ Grob Moan](./grob-moan/) | game 8, pp.26–28 | done: covered chicken, setup, knock, reveal (people only) |
 | [ល្បែងបិទពួន Bit Puon](./bit-puon/) | game 9, pp.29–31 (pp.32–33 missing) | done: base, trees, hide, seek, chase |
+| [ល្បែងគោះពញ្ញាក់ ឬ ទះពញ្ញាក់ Koh / Teah Panhak](./panhak/) | game 11, pp.44–46 | done: salute, five knocks, clapping duel |
