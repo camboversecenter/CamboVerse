@@ -1,0 +1,88 @@
+{
+ "collection": "CamboVerse Boats",
+ "version": "v2",
+ "units": "metres; Blender +Z up (glTF +Y up); the bow toward +X, the starboard side toward -Y (glTF +Z); the waterline at z = -0.28 (glTF y = -0.28)",
+ "naming": "KI3D_<id>_<part>, the same scheme as camboverse-instruments",
+ "licence": "Models, renders and data: CC BY 4.0. Build scripts: Apache-2.0.",
+ "certainty_key": {
+  "high": "simple form, well known",
+  "medium": "general form right, details estimated",
+  "low": "form uncertain"
+ },
+ "boats": [
+  {
+   "n": 1,
+   "id": "tuk_ngo",
+   "khmer": "ទូកង",
+   "romanised": "tuk ngo",
+   "english": "racing boat of the Water Festival (Bon Om Touk): a long canoe hollowed from one tree, seen as a living naga",
+   "family": "festival boat",
+   "design": "classic: black lacquer with gold decoration, as described in 1884; the hull rises at both ends into plain pointed tips with no carved head, in the Khmer style; the painted pattern is designed for this model and copies no boat",
+   "typical_size_estimate": "25 m long, 1.24 m wide, 30 rows of two paddlers (60); sources give 20 m (1901) to more than 30 m (2023) and 30 to 80 paddlers; the record boat is 87.3 m",
+   "certainty": "medium",
+   "questions": [
+    "How is the hull made today: still one log, or planks? Which woods are used?",
+    "What are the parts of the prow and the stern called in Khmer, and what is tied or painted on them?",
+    "How do paddlers sit: on thwarts, on the floor, or kneeling? How long are the paddles and what shape are the blades?",
+    "Which colours and patterns do boat teams paint, and how is the boat's name shown?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/tuk-ngo-v2-normal.glb",
+     "bytes": 471204,
+     "triangles": 11204
+    },
+    "ultra": {
+     "file": "models/tuk-ngo-v2-ultra.glb",
+     "bytes": 1497944,
+     "triangles": 40884
+    }
+   },
+   "parts": [
+    "bow_cloths",
+    "bow_prow",
+    "gunwales",
+    "hull",
+    "paddles",
+    "seats",
+    "stern_tail"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "tuk_ngo_painted",
+   "khmer": "ទូកង",
+   "romanised": "tuk ngo (painted)",
+   "english": "racing boat of the Water Festival (Bon Om Touk), in bright festival colours",
+   "family": "festival boat",
+   "design": "painted: green, red and blue bands with gold flame leaves, a running gold scroll, lotus medallions, the eye at the bow and a blank name panel; drawn by code in the spirit of the painted boats in photographs and of Khmer ornament; it copies no boat",
+   "typical_size_estimate": "the same boat as tuk_ngo: 25 m long, 1.24 m wide, 60 paddlers",
+   "certainty": "medium",
+   "questions": [
+    "Which colours does each team choose, and do the colours have meanings?",
+    "Is the boat's name painted on a panel near the bow, or along the side?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/tuk-ngo-painted-v2-normal.glb",
+     "bytes": 453796,
+     "triangles": 11204
+    },
+    "ultra": {
+     "file": "models/tuk-ngo-painted-v2-ultra.glb",
+     "bytes": 1429084,
+     "triangles": 40884
+    }
+   },
+   "parts": [
+    "bow_cloths",
+    "bow_prow",
+    "gunwales",
+    "hull",
+    "paddles",
+    "seats",
+    "stern_tail"
+   ]
+  }
+ ]
+}

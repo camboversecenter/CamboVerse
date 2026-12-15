@@ -5,7 +5,7 @@
 import instrumentData from '../camboverse-instruments/instruments.json';
 import objectData from '../camboverse-objects/objects.json';
 import { ARTIFACTS, DEFAULT_PROVENANCE, type Artifact } from './artifacts';
-import { PIECES, pieceSet } from './artifactParts';
+import { MESH_PARTS, PIECES, pieceSet } from './artifactParts';
 import { INSTRUMENT_PARTS, partPattern } from './instrumentParts';
 import type { Poi } from './spots';
 
@@ -90,13 +90,21 @@ const instruments: LifeEntry[] = instrumentData.instruments.map(i => {
  */
 const RETIRED = ['angrut', 'phteah'];
 
-const objects: LifeEntry[] = ARTIFACTS.filter(a => !Object.values(OLD_PAGE).includes(a.id) && !RETIRED.includes(a.id)).map(a => ({
-  ...a,
-  parts: Object.entries(PIECES[a.id] ?? {}).map(([id, list]) => {
-    const pieces = pieceSet(list);
-    return { id, has: (name: string) => pieces.has(Number(name)) };
-  }),
-}));
+const objects: LifeEntry[] = ARTIFACTS.filter(a => !Object.values(OLD_PAGE).includes(a.id) && !RETIRED.includes(a.id)).map(a => {
+  const rebuilt = MESH_PARTS[a.id];
+  return {
+    ...a,
+    parts: rebuilt
+      ? Object.entries(rebuilt.parts).map(([id, meshes]) => {
+        const pattern = partPattern(rebuilt.model, meshes);
+        return { id, has: (name: string) => pattern.test(name) };
+      })
+      : Object.entries(PIECES[a.id] ?? {}).map(([id, list]) => {
+        const pieces = pieceSet(list);
+        return { id, has: (name: string) => pieces.has(Number(name)) };
+      }),
+  };
+});
 
 /**
  * `camboverse-objects/`: fifteen household objects and fishing tools built by

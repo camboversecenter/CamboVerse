@@ -1,0 +1,116 @@
+{
+ "collection": "CamboVerse Kites",
+ "version": "v2",
+ "units": "metres; Blender +Z up (glTF +Y up); the kite's face toward -Y (glTF +Z), the frame behind it",
+ "naming": "KI3D_<id>_<part>, the same scheme as camboverse-instruments (the ek makes the kite a musical instrument too)",
+ "licence": "Models, renders and data: CC BY 4.0. Build scripts: Apache-2.0.",
+ "certainty_key": {
+  "high": "simple form, well known",
+  "medium": "general form right, details estimated",
+  "low": "form uncertain"
+ },
+ "kites": [
+  {
+   "n": 1,
+   "id": "khleng_ek",
+   "khmer": "ខ្លែងអេក",
+   "romanised": "khleng ek",
+   "english": "humming kite: a bamboo bow (the ek) above it sings in the wind",
+   "family": "musical kite",
+   "design": "plain: brown kraft paper with a simple red and black border",
+   "typical_size_estimate": "wingspan ≈1.9 m, height ≈2.0 m, ek ≈2.2 m (a mid-size festival kite; large ones pass 4 m)",
+   "certainty": "medium",
+   "questions": [
+    "The outline is read from photos of festival kites; makers use many outlines (27 designs are reported). Which is the standard form, and what are its parts called in Khmer?",
+    "Exact place and fixing of the ek: here it stands on one short post low over the wing, tied down at two points.",
+    "The bridle: no source describes it; a simple two-leg bridle is shown.",
+    "The red and black border is one simple painted pattern, chosen; many kites are plain."
+   ],
+   "models": {
+    "normal": {
+     "file": "models/khleng-ek-v2-normal.glb",
+     "bytes": 284424,
+     "triangles": 8124
+    },
+    "ultra": {
+     "file": "models/khleng-ek-v2-ultra.glb",
+     "bytes": 804224,
+     "triangles": 25212
+    }
+   },
+   "parts": [
+    "bridle",
+    "bridle_ring",
+    "cover",
+    "ek_bow",
+    "ek_post",
+    "ek_string",
+    "ek_tie1",
+    "ek_tie2",
+    "rib1",
+    "rib2",
+    "rib3",
+    "rib4",
+    "rib_outline",
+    "spar_lobe",
+    "spar_top",
+    "spine",
+    "tassel1",
+    "tassel2",
+    "tassel3",
+    "tassel4"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "khleng_ek_painted",
+   "khmer": "ខ្លែងអេក",
+   "romanised": "khleng ek (painted)",
+   "english": "humming kite painted for a festival: lotus, scrolls and flame leaves in gold, red and green",
+   "family": "musical kite",
+   "design": "painted: drawn freely by code in the spirit of Khmer ornament; it copies no kite",
+   "typical_size_estimate": "wingspan ≈1.9 m, height ≈2.0 m, ek ≈2.2 m (a mid-size festival kite; large ones pass 4 m)",
+   "certainty": "low",
+   "questions": [
+    "The outline is read from photos of festival kites; makers use many outlines (27 designs are reported). Which is the standard form, and what are its parts called in Khmer?",
+    "Exact place and fixing of the ek: here it stands on one short post low over the wing, tied down at two points.",
+    "The bridle: no source describes it; a simple two-leg bridle is shown.",
+    "The painting is a design made for this model, not a documented pattern. Which motifs do kite painters use, and what do they mean?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/khleng-ek-painted-v2-normal.glb",
+     "bytes": 300104,
+     "triangles": 8124
+    },
+    "ultra": {
+     "file": "models/khleng-ek-painted-v2-ultra.glb",
+     "bytes": 842912,
+     "triangles": 25212
+    }
+   },
+   "parts": [
+    "bridle",
+    "bridle_ring",
+    "cover",
+    "ek_bow",
+    "ek_post",
+    "ek_string",
+    "ek_tie1",
+    "ek_tie2",
+    "rib1",
+    "rib2",
+    "rib3",
+    "rib4",
+    "rib_outline",
+    "spar_lobe",
+    "spar_top",
+    "spine",
+    "tassel1",
+    "tassel2",
+    "tassel3",
+    "tassel4"
+   ]
+  }
+ ]
+}

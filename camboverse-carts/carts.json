@@ -1,0 +1,97 @@
+{
+ "collection": "CamboVerse Carts",
+ "version": "v1",
+ "units": "metres; Blender +Z up (glTF +Y up); the shaft toward +X, the right side toward -Y (glTF +Z); the ground at z = 0",
+ "naming": "KI3D_<id>_<part>, the same scheme as camboverse-instruments",
+ "licence": "Models, renders and data: CC BY 4.0. Build scripts: Apache-2.0.",
+ "certainty_key": {
+  "high": "simple form, well known",
+  "medium": "general form right, details estimated",
+  "low": "form uncertain"
+ },
+ "carts": [
+  {
+   "n": 1,
+   "id": "rotes_ko",
+   "khmer": "រទេះគោ",
+   "romanised": "rotes ko",
+   "english": "ox cart: two tall spoked wheels, a slatted bed and a long shaft for a pair of oxen, carved on the walls of the Bayon",
+   "family": "farm cart",
+   "design": "classic: oiled hardwood with iron tyres; a Khmer scroll and lotus carved on the crosspiece and flowers on the side boards; the carving is designed for this model and copies no cart",
+   "typical_size_estimate": "4.0 m long, 1.74 m wide, wheels 1.24 m across with 16 spokes (sources: 4 m, 1.73 m, 1.24 m, 16 spokes); the bed, shaft and yoke sizes are estimates",
+   "certainty": "medium",
+   "questions": [
+    "What are the parts of the cart called in Khmer: the wheel, hub, spokes, shaft, yoke and crosspiece?",
+    "Which woods are used for the wheels, the shaft and the bed?",
+    "How is the yoke made and tied to the shaft, and how is the cart rested when the oxen are unyoked?",
+    "Which patterns are carved on the crosspiece, and do they have names?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/rotes-ko-v1-normal.glb",
+     "bytes": 307744,
+     "triangles": 4836
+    },
+    "ultra": {
+     "file": "models/rotes-ko-v1-ultra.glb",
+     "bytes": 675128,
+     "triangles": 8548
+    }
+   },
+   "parts": [
+    "axle",
+    "crosspiece",
+    "deck",
+    "frame",
+    "hubs",
+    "prop",
+    "rails",
+    "side_boards",
+    "tyres",
+    "wheels",
+    "yoke"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "rotes_ko_painted",
+   "khmer": "រទេះគោ",
+   "romanised": "rotes ko (painted)",
+   "english": "ox cart dressed for a festival, in red, green and gold",
+   "family": "farm cart",
+   "design": "painted: red frame, wheels and yoke, green rails, gilded hubs, a gold scroll and lotus on red for the crosspiece, red flowers on green side boards, and cloths tied at the shaft tip; drawn by code in the spirit of Khmer ornament; it copies no cart",
+   "typical_size_estimate": "the same cart as rotes_ko: 4.0 m long, 1.74 m wide, wheels 1.24 m across",
+   "certainty": "medium",
+   "questions": [
+    "For which festivals or weddings are carts painted or dressed, and which colours are used?",
+    "Are cloths, flowers or other things tied to the cart or the oxen?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/rotes-ko-painted-v1-normal.glb",
+     "bytes": 323780,
+     "triangles": 5012
+    },
+    "ultra": {
+     "file": "models/rotes-ko-painted-v1-ultra.glb",
+     "bytes": 665068,
+     "triangles": 8772
+    }
+   },
+   "parts": [
+    "axle",
+    "cloths",
+    "crosspiece",
+    "deck",
+    "frame",
+    "hubs",
+    "prop",
+    "rails",
+    "side_boards",
+    "tyres",
+    "wheels",
+    "yoke"
+   ]
+  }
+ ]
+}
