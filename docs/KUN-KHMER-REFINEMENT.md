@@ -69,3 +69,13 @@ headbands were removed from the modern training demonstration.
 - The 20 existing Khmer Games engine tests also pass (33 tests combined).
 - Actual low-end Android/4G performance, headset controllers and practitioner
   review of animation accuracy remain physical/human validation tasks.
+
+## Learn the moves
+
+The first tab plays the five learning sets of `camboverse-kun-khmer/` (the guard and 33 moves) as live 3D instead of
+video. `src/kunBody.ts` and `src/kunMovePoses.ts` are a port of `build/kun.py`; names, book pages and the partner’s
+place are read from `moves.json`. Tests compare every timing with `moves.json` and check limb lengths and landing points.
+When a teacher corrects a move, change `kun.py`, `moves.json` and `src/kunMovePoses.ts` together.
+
+The poses are a draft that no Kun Khmer teacher has reviewed; the page says so. This tab has no VR view yet. The
+seven-move ring demo and the recognition challenge are unchanged in the other two tabs.
