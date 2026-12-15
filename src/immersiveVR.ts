@@ -11,6 +11,9 @@ export class HeritageCursorMaterial extends PointerCursorMaterial {
 /** Shared native headset configuration. Never offer inline or emulated VR. */
 export const IMMERSIVE_XR_OPTIONS={
   emulate:false,offerSession:false,enterGrantedSession:false,
+  // The library default is the headset's highest rate (120 on Quest 3), which
+  // leaves 8 ms a frame. 72 is steady; a device without it keeps its own rate.
+  frameRate:(rates:ArrayLike<number>):number|false=>Array.from(rates).includes(72)?72:false,
   domOverlay:false,anchors:false,hitTest:false,planeDetection:false,meshDetection:false,
   controller:{grabPointer:false,rayPointer:{minDistance:0,clickThresholdMs:1200,
     rayModel:{color:'#ffe49a',opacity:.9,size:.009,maxLength:25,renderOrder:3000,materialClass:HeritageRayMaterial},

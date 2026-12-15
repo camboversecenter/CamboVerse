@@ -1,3 +1,4 @@
+import { isTap } from "../tap";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { createXRStore, XR, XROrigin, useXR } from "@react-three/xr";
@@ -1037,7 +1038,7 @@ function FarmWork({ stageId, tasks, onTask, detailed }: { stageId?: string; task
       const complete = tasks.includes(patch);
       return <group key={patch}>
         <mesh position={[x, nursery ? .30 : .13, z]} rotation={[-Math.PI / 2, 0, 0]}
-          onClick={e => { e.stopPropagation(); if (e.delta <= 5 && !complete) onTask(patch); }}>
+          onClick={e => { e.stopPropagation(); if (isTap(e, 5) && !complete) onTask(patch); }}>
           <ringGeometry args={[nursery ? .16 : .36, nursery ? .22 : .44, detailed ? 32 : 12]} />
           <meshBasicMaterial color={complete ? '#9ab98a' : '#eac56a'} transparent opacity={complete ? .4 : .8} side={2} depthWrite={false} />
         </mesh>

@@ -2,7 +2,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { Html } from "@react-three/drei";
 import { createXRStore, XR, useXR } from "@react-three/xr";
-import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Group, Vector3 } from "three";
 import { HeritageModel } from "./HeritageModel";
 import { HeritagePlaceholder } from "./HeritagePlaceholder";
@@ -36,6 +36,12 @@ import {HeritageAmbienceButton,useHeritageAmbience} from './HeritageAmbience';
 import {VRCaptureGuide} from './VRCaptureGuide';
 import {VRBuildingGuide} from './VRBuildingGuide';
 import {BUILDING_VR_HELP} from '../buildingMovement';
+import {vrArrival} from '../vrArrival';
+import {LIFE_VR_BOUNDS,LIFE_VR_START} from '../lifeVR';
+import {LabInteractionProvider} from './LabInteraction';
+import {LabVRSimulator} from './LabVRSimulator';
+import {useVRSimulation,vrSimulationOn} from './useVRSimulation';
+import {LifeVRKit,VRLoading,type LifeVRKitProps} from './LifeVRKit';
 
 const ARTIFACT_OVERVIEW: Poi = { id: "overview", title: "Overview", info: "", target: [0, 1.08, 0], camera: [2.05, 1.72, 3.2] };
 
@@ -49,6 +55,7 @@ const ARTIFACT_OVERVIEW: Poi = { id: "overview", title: "Overview", info: "", ta
  */
 export function Viewer({
   inspect,
+  lifeVR,
   modelUrl,
   ultraModelUrl,
   heritageUltraUrl,
@@ -84,6 +91,8 @@ export function Viewer({
 }: {
   /** Khmer Life objects: fitted on the study mat, parts glow when chosen. */
   inspect?: Inspect;
+  /** Headset panel, teleport and true size for objects listed in `lifeVR.ts`. */
+  lifeVR?: LifeVRKitProps;
   modelUrl: string;
   ultraModelUrl?: string;
   heritageUltraUrl?: string;
@@ -124,6 +133,7 @@ export function Viewer({
   // The opt-in simulator is only available on the local development server.
   const simulation=!!vrTour&&vrSimulationEnabled(import.meta.env.DEV,window.location.hostname,window.location.search);
   const store = useMemo(() => createXRStore({...IMMERSIVE_XR_OPTIONS,emulate:simulation?{type:'metaQuest3',inject:true,syntheticEnvironment:false}:false}), [simulation]);
+  const simulatorError=useVRSimulation(store,!!inspect);
   const ambience=useHeritageAmbience(!!vrTour,store);
   const [arSupported, setArSupported] = useState(false);
   const [detail, setDetail] = useState<"normal" | "ultra">(() => {
@@ -157,13 +167,16 @@ export function Viewer({
 
   // Where the VR visitor stands: on the ground, in front of the site.
   const vrStart: [number, number, number] = overviewOnly && overview
-    ? [overview.camera[0], overview.camera[1] - 1.6, overview.camera[2]]
+    ? vrArrival({overviewOnly,overviewCamera:overview.camera})
+    : lifeVR ? LIFE_VR_START
     : vrTour&&capture ? captureVRArrival(capture).position
     : capture?.walkAround ? [capture.walkAround.start[0],areaGroundHeight(capture.walkAround,...capture.walkAround.start),capture.walkAround.start[1]]
-    : capture ? [capture.camera[0], 0, capture.camera[2]] : walkStart ? [walkStart[0], walkStart[1] - 1.25, walkStart[2]] : terrainWalking ? [0, 0, 9.5] : aerial ? [0, 1.6, 16] : [0, 1.6, 9];
+    : capture ? [capture.camera[0], 0, capture.camera[2]] : vrArrival({walkStart,terrainWalking,aerial});
+  // Only Khmer Life objects can be picked up here.
+  const Hands = inspect ? LabInteractionProvider : Fragment;
 
   return (
-    <div className={`viewer${heritageUltraUrl ? " heritage-viewer" : ""}`} style={ultraModelUrl && !immersive ? { height: "60%" } : undefined}>
+    <div className={`viewer${heritageUltraUrl ? " heritage-viewer" : ""}${ultraModelUrl ? " object-viewer" : ""}`} style={ultraModelUrl && !immersive ? { height: "60%" } : undefined}>
       {(heritageUltraUrl || capture) && !immersive && <div className="heritage-detail" role="group" aria-label="Scene detail">
         {(["normal", "ultra"] as const).map(tier => <button key={tier} aria-pressed={detail === tier} onClick={() => setDetail(tier)}>{tier === "normal" ? "Normal" : "Ultra"}</button>)}
       </div>}
@@ -180,6 +193,7 @@ export function Viewer({
       </div>
       {vrTour?<CaptureVREntry store={store} tour={vrTour} onStartAmbience={ambience.start}/>:<ImmersiveVREntry store={store} title="Explore in VR" movementHelp={buildingMovement?BUILDING_VR_HELP:undefined}/>}
       {simulation&&!immersive&&<div role="status" style={{position:'fixed',top:70,left:14,zIndex:80,padding:'8px 12px',borderRadius:10,background:'#513918',color:'#fff'}}>Local VR test mode · simulator loads if no headset is available. Press Enter VR and use the emulator controls.</div>}
+      {inspect&&vrSimulationOn()&&<LabVRSimulator store={store} error={simulatorError}/>}
       {vrTour&&!immersive&&<HeritageAmbienceButton control={ambience}/>}
       <Canvas
         // Cap DPR so we don't over-render on high-density phone screens.
@@ -191,6 +205,7 @@ export function Viewer({
         gl={{ antialias: detailed, powerPreference: "high-performance" }}
       >
         <XR store={store}>
+        <Hands {...(inspect ? { hands: true } : {})}>
         <SessionDetail onChange={setImmersive} />
         {capture ? <color attach="background" args={['#182322']} />
           : inspect && !inspect.closeUp ? <LifeScene setting={inspect.setting} detailed={detailed} /> : ultraModelUrl ? <ArtifactStudio detailed={detailed} plain={!!inspect?.closeUp} /> : <ConditionalScenery water={water} landscape={landscape} detailed={detailed} authoredSite={!!heritageUltraUrl} groundY={sceneryGroundY} shadowNormalBias={sceneryShadowNormalBias} regional={overviewOnly} />}
@@ -207,7 +222,7 @@ export function Viewer({
               </ModelErrorBoundary>
             ) : (
               <ModelErrorBoundary key={detailed ? heritageUltraUrl ?? ultraModelUrl ?? modelUrl : modelUrl} fallback={<HeritagePlaceholder />}>
-                <Suspense fallback={<Loader />}>
+                <Suspense fallback={immersive && lifeVR ? <VRLoading /> : <Loader />}>
                   {inspect ? <InspectModel url={detailed ? ultraModelUrl ?? modelUrl : modelUrl} inspect={inspect} />
                     : <HeritageModel url={detailed ? heritageUltraUrl ?? ultraModelUrl ?? modelUrl : modelUrl} float={float} />}
                 </Suspense>
@@ -233,8 +248,9 @@ export function Viewer({
         <CameraRig poi={mode === "orbit" ? capturePose ?? activePoi ?? overview ?? (ultraModelUrl ? ARTIFACT_OVERVIEW : null) : null} fitRegion={overviewOnly && !activePoi} />
 
         {/* VR player (thumbstick locomotion + glide-to-POI); harmless outside a session. */}
-        <VRRig position={vrStart} poi={capturePose ?? activePoi} elevatedStops={terrainWalking || overviewOnly} area={capture?.walkAround}
-          capture={vrTour||buildingMovement?capture:undefined} resetKey={vrReset} buildingMovement={buildingMovement}/>
+        {lifeVR ? <VRRig position={vrStart} buildingMovement roomBounds={LIFE_VR_BOUNDS} moveSpeed={1.4} resetKey={lifeVR.resetKey}/>
+          : <VRRig position={vrStart} poi={capturePose ?? activePoi} elevatedStops={terrainWalking || overviewOnly} area={capture?.walkAround}
+          capture={vrTour||buildingMovement?capture:undefined} resetKey={vrReset} buildingMovement={buildingMovement}/>}
         {buildingGuideId&&<VRBuildingGuide locationId={buildingGuideId} scale={capture?captureVRScale(capture):1}/>}
         {vrTour&&<CaptureVRMenu tour={vrTour} onReset={()=>setVRReset(v=>v+1)} resetKey={vrReset} ambience={ambience} onGuide={()=>setVRGuideOpen(true)} onOpenChange={onVRMenuChange}/>}
         {vrTour&&capture&&immersive&&vrGuideOpen&&vrTour.activeId&&<VRCaptureGuide key={vrTour.activeId} locationId={vrTour.activeId} scale={captureVRScale(capture)} onClose={()=>setVRGuideOpen(false)}/>}
@@ -254,6 +270,8 @@ export function Viewer({
           paused={walkPaused}
           lookLimits={cleanCaptureActive ? capture?.cleanup?.lookLimits : undefined}
         />
+        {lifeVR && <LifeVRKit {...lifeVR}/>}
+        </Hands>
         </XR>
       </Canvas>
     </div>

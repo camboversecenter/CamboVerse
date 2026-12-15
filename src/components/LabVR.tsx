@@ -2,7 +2,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {createXRStore, useXR, useXRStore} from '@react-three/xr';
 import {Group, Vector3} from 'three';
-import {IMMERSIVE_XR_OPTIONS, vrSimulationEnabled} from '../immersiveVR';
+import {IMMERSIVE_XR_OPTIONS} from '../immersiveVR';
 import {LAB_VR_HELP, labStationArrival, type LabBounds} from '../labVRNavigation';
 import {worldPanelPose} from '../vrPresentation';
 import {GuideNarrator, type NarrationStatus} from '../lib/guideNarrator';
@@ -13,21 +13,16 @@ import {VRPanelFrame, VRPageControls} from './VRPanel';
 import './LabVR.css';
 import {useLabInteraction} from './LabInteraction';
 import {LabVRSimulator} from './LabVRSimulator';
-import {prepareLabSimulation} from '../labVRSimulation';
+import {useVRSimulation, vrSimulationOn} from './useVRSimulation';
 
 /** The same native session and visible controller rays as Buildings/Wat Phnom. */
 export function useLabVR() {
   const [store] = useState(() => createXRStore(IMMERSIVE_XR_OPTIONS));
   const [active, setActive] = useState(false);
-  const [simulatorError, setSimulatorError] = useState('');
+  const simulatorError = useVRSimulation(store);
   useEffect(() => {
-    let cancelled = false;
     const unsubscribe = store.subscribe(s => {setActive(s.session != null && s.mode === 'immersive-vr');});
-    if (vrSimulationEnabled(import.meta.env.DEV, window.location.hostname, window.location.search)) {
-      void prepareLabSimulation().then(device => {if (device && !cancelled) store.setState({emulator:device});})
-        .catch(error => {if (!cancelled) setSimulatorError(error instanceof Error ? error.message : 'Initialization failed');});
-    }
-    return () => { cancelled = true; unsubscribe(); void store.getState().session?.end().catch(() => {}); };
+    return () => { unsubscribe(); void store.getState().session?.end().catch(() => {}); };
   }, [store]);
   return {store, active, simulatorError};
 }
@@ -35,7 +30,7 @@ export function useLabVR() {
 export function LabVRButton({vr, title = 'Learning Lab'}: {vr: ReturnType<typeof useLabVR>; title?: string}) {
   return <><ImmersiveVREntry store={vr.store} title={title} className="lab-vr-entry-button"
     movementHelp={LAB_VR_HELP} onBeforeEnter={() => document.exitPointerLock?.()}/>
-    {vrSimulationEnabled(import.meta.env.DEV,window.location.hostname,window.location.search)&&<LabVRSimulator store={vr.store} error={vr.simulatorError}/>}</>;
+    {vrSimulationOn()&&<LabVRSimulator store={vr.store} error={vr.simulatorError}/>}</>;
 }
 
 export interface VRStation {id: string; label: string; description: string; detail?: string; at: [number, number, number]}

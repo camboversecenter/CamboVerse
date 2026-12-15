@@ -1,3 +1,4 @@
+import { isTap } from '../tap';
 import { Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { MouthTeethContext } from '../mouthStudy';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -1173,7 +1174,7 @@ function Organ({ defs, taken, selected, turn, spin, pick, detail, organId, trayR
   const refined = import.meta.env.MODE !== 'test';
   return <group ref={ref} {...drag} onClick={e => {
     e.stopPropagation();
-    if (e.delta > 4) return;
+    if (!isTap(e, 4)) return;
     if (taken && organId === 'heart') {
       let node = e.object;
       while (node !== ref.current) {

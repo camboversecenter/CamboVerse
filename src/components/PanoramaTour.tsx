@@ -1,3 +1,4 @@
+import { isTap } from '../tap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Billboard, Html } from '@react-three/drei';
@@ -92,7 +93,7 @@ function PhotoScene({id, stops, ultra, retry, onVisit, onStatus, onXR, look, onO
       </mesh></group>
       {photo.stop.id===id && <ObjectHotspotMarkers onSelect={onObject} anchors={roomObjectAnchors(photo.stop.id).map(a=>({id:a.id,position:panoramaDirection(a.u,a.v,photo.stop.orientation)}))}/>}
       {photo.stop.links.map(link=><Billboard key={link.to} position={panoramaDirection(link.u,link.v,photo.stop.orientation)}>
-        <mesh onClick={e=>{e.stopPropagation();if(e.delta<=5)onVisit(link.to);}}>
+        <mesh onClick={e=>{e.stopPropagation();if(isTap(e,5))onVisit(link.to);}}>
           <circleGeometry args={[.35,24]}/><meshBasicMaterial color="#eff4df" toneMapped={false}/>
         </mesh>
         <mesh position={[0,0,.01]} rotation={[0,0,-Math.PI/4]} raycast={()=>null}>

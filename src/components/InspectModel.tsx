@@ -1,8 +1,12 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Box3, BufferAttribute, BufferGeometry, Group, Mesh, Vector3, type MeshStandardMaterial, type Object3D } from 'three';
 import { segments } from '../artifactParts';
 import type { Setting } from '../khmerLife';
+import { useXR } from '@react-three/xr';
+import { vrPlacement, type VRSize } from '../lifeVR';
+import { isTap } from '../tap';
+import { useLabGrabbable } from './LabInteraction';
 
 export interface Inspect {
   artifactId: string;
@@ -17,6 +21,8 @@ export interface Inspect {
   onPick: (id: string) => void;
   /** Fill the frame on a plain stage instead of standing at real size in its setting. */
   closeUp?: boolean;
+  /** Objects with the headset layer (`lifeVR.ts`): true size, and held if light. */
+  vr?: { size: VRSize; grab: boolean; resetKey: number };
 }
 
 /** Split a merged builder mesh into one mesh per piece, named by its index. */
@@ -46,10 +52,13 @@ const meshName = (o: Object3D) => (o.name.startsWith('KI3D_') || /^\d+$/.test(o.
 export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }) {
   const { scene } = useGLTF(url, false, true);
   const { artifactId, parts, partId, onPick, closeUp } = inspect;
+  const inVR = useXR(s => s.session != null && s.mode === 'immersive-vr');
+  const vr = inVR ? inspect.vr : undefined;
+  const root = useRef<Group>(null);
   // Close-up: every object is scaled to the same 2 m frame, resting on the stage floor.
   const display = closeUp ? 2 : inspect.size;
   const lift = closeUp ? 0 : inspect.lift;
-  const { object, scale, position } = useMemo(() => {
+  const { object, box } = useMemo(() => {
     let merged: Mesh | undefined;
     scene.traverse(o => { const m = o as Mesh; if (m.isMesh && !m.name.startsWith('KI3D_') && m.geometry.attributes.color && !m.geometry.index) merged = m; });
     const object: Object3D = merged ? split(artifactId, merged) : scene.clone(true);
@@ -61,12 +70,23 @@ export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }
     const holder = new Group().add(object);
     if (turned) holder.rotation.y = Math.PI / 2;
     holder.updateMatrixWorld(true);
-    const box = new Box3().setFromObject(holder);
+    return { object: holder, box: new Box3().setFromObject(holder) };
+  }, [scene, artifactId]);
+  const { scale, position } = useMemo(() => {
+    if (vr) return vrPlacement(box, vr.size, inspect.lift);
     const size = box.getSize(new Vector3());
     const centre = box.getCenter(new Vector3());
     const scale = Math.min(display / Math.max(size.x, size.y, size.z), 6.2 / size.y);
-    return { object: holder, scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
-  }, [scene, artifactId, display, lift]);
+    return { scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
+  }, [box, display, lift, inspect.lift, vr?.size]);
+
+  // Pick it up with a grip; it stays where it is let go until Reset.
+  useLabGrabbable(root, !!vr?.grab, { floating: true, large: true, scaleRange: [scale * .5, scale * 2] }, `${artifactId}${scale}${vr?.resetKey}`);
+  useEffect(() => {
+    root.current?.position.set(...position);
+    root.current?.quaternion.identity();
+    root.current?.scale.setScalar(scale);
+  }, [position, scale, vr?.resetKey]);
 
   useEffect(() => {
     const chosen = parts.find(p => p.id === partId);
@@ -84,9 +104,9 @@ export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }
     return () => restore.forEach(undo => undo());
   }, [object, parts, partId]);
 
-  return <group scale={scale} position={position}>
+  return <group ref={root} scale={scale} position={position}>
     <primitive object={object} onClick={(e: { delta: number; object: Object3D; stopPropagation: () => void }) => {
-      const hit = e.delta < 6 && parts.find(p => p.has(meshName(e.object)));
+      const hit = isTap(e, 6) && parts.find(p => p.has(meshName(e.object)));
       if (hit) { e.stopPropagation(); onPick(hit.id); }
     }} />
   </group>;

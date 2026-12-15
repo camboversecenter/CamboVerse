@@ -13,6 +13,12 @@ describe('native headset entry',()=>{
   it('disables emulated sessions, automatic entry, and flat HTML overlays',()=>{
     expect(IMMERSIVE_XR_OPTIONS).toMatchObject({emulate:false,offerSession:false,enterGrantedSession:false,domOverlay:false});
   });
+  it('asks a headset for a steady 72 frames a second, not its highest rate',()=>{
+    const pick=IMMERSIVE_XR_OPTIONS.frameRate;
+    expect(pick(new Float32Array([72,80,90,120]))).toBe(72);
+    // A headset without 72 keeps its own default.
+    expect(pick(new Float32Array([60,90]))).toBe(false);
+  });
   it('builds a floor-tracked native VR request without an HTML overlay',()=>{
     vi.stubGlobal('Element',class Element {});
     try{

@@ -14,7 +14,8 @@ import { ArtifactView } from "./ArtifactView";
  * cheap on the low-end Android the project is measured against.
  */
 export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
-  const [openId, setOpenId] = useState<string | null>(null);
+  // `?life=<id>` opens one object directly: a short link to type in a headset.
+  const [openId, setOpenId] = useState<string | null>(() => new URLSearchParams(window.location.search).get("life"));
   const open = KHMER_LIFE.find((a) => a.id === openId) ?? null;
   // The list unmounts while an object is open, so its scroll position is kept
   // here and put back on return: the visitor lands on the card they tapped,
@@ -26,7 +27,7 @@ export function ToolsView({ onBackToMap }: { onBackToMap: () => void }) {
     if (!open && list.current) list.current.scrollTop = scrolled.current;
   }, [open]);
 
-  if (open) return <ArtifactView artifact={open} onBack={() => setOpenId(null)} />;
+  if (open) return <ArtifactView artifact={open} onBack={() => setOpenId(null)} onOpen={setOpenId} />;
 
   const card = (a: LifeEntry) => (
     <button key={a.id} className="tool-card" onClick={() => show(a.id)}>

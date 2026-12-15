@@ -2,9 +2,12 @@
 .lab-vr-simulator button { cursor:pointer; border:1px solid #689e8d; border-radius:8px; background:#244a40; color:#fff; padding:7px 9px; touch-action:none; }
 .lab-vr-simulator button:disabled { opacity:.45; cursor:not-allowed; }
 .lab-vr-simulator button:active { background:#a1d5b8; color:#10291e; }
-.lab-vr-simulator-toggle { float:right; }
+.lab-vr-simulator-toggle { float:right; margin:0 0 6px 6px; }
+.lab-vr-simulator-keys { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 290px); box-sizing:border-box; margin:0; padding:7px 10px; border-radius:10px; background:#112c27d9; line-height:1.4; pointer-events:none; }
 .lab-vr-simulator-body { clear:both; padding:12px; border:1px solid #79a992; border-radius:12px; background:#112c27f5; box-shadow:0 6px 30px #0008; }
 .lab-vr-simulator-body p { margin:7px 0; line-height:1.35; }
 .lab-vr-simulator-hands { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .lab-vr-simulator-hands section div { display:flex; flex-wrap:wrap; gap:4px; margin:5px 0; }
 .lab-vr-simulator small { display:block; color:#b2d0bd; margin-top:8px; }
+.lab-vr-simulator .lab-vr-simulator-play { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); padding:14px 22px; border-radius:14px; font-size:16px; font-weight:600; }
+.lab-vr-play { position:fixed; inset:0; z-index:2147483001; cursor:none; }

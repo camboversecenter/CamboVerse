@@ -36,4 +36,24 @@ describe('native controller pose bridge',()=>{
       expect(specimen.position.x).toBeCloseTo(0);
     } finally {await act(async()=>root.unmount());host.remove();vi.unstubAllGlobals();}
   });
+  it.each([[true,true],[false,false]])('lets a held pinch pick things up only where hands are allowed (%s)',async(allowed,grabs)=>{
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+    const host=document.createElement('div'),root=createRoot(host);
+    const origin=new Group(),specimen=new Group();specimen.position.set(0,1.2,-.6);origin.add(specimen);
+    specimen.add(new Mesh(new BoxGeometry(.2,.2,.2),new MeshBasicMaterial()));origin.updateMatrixWorld(true);
+    const session=Object.assign(new EventTarget(),{visibilityState:'visible'}),inputSource={handedness:'right',targetRaySpace:{},gripSpace:{}};
+    mock.state={origin,originReferenceSpace:{},session,inputSourceStates:[{id:'hand',type:'hand',inputSource}]};
+    let engine:LabManipulation|null=null;
+    function Register(){const value=useLabInteraction();engine=value;useEffect(()=>value!.register(specimen,()=>({})),[value]);return null;}
+    const frame={getPose:()=>({transform:{matrix:new Matrix4().makeTranslation(0,1.2,0).elements}})};
+    const pinch=(type:string)=>session.dispatchEvent(Object.assign(new Event(type),{inputSource}));
+    const step=(seconds:number)=>{for(let t=0;t<seconds;t+=1/60)mock.frame({},1/60,frame);};
+    try{
+      await act(async()=>root.render(createElement(LabInteractionProvider,{hands:allowed,children:createElement(Register)})));
+      step(.05);pinch('selectstart');step(.1);
+      expect(engine!.isHeld(specimen)).toBe(false); // a quick pinch is a tap
+      step(.5);expect(engine!.isHeld(specimen)).toBe(grabs);
+      pinch('selectend');step(.05);expect(engine!.isHeld(specimen)).toBe(false);
+    }finally{await act(async()=>root.unmount());host.remove();vi.unstubAllGlobals();}
+  });
 });

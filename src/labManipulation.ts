@@ -4,12 +4,17 @@ export interface LabHand {id: string; handedness: string; object?: Object3D; ray
 export interface GrabOptions {
   /** Floating specimens opt in; other tools return to their original slot. */
   floating?: boolean;
+  /** Too big to bring to the hand: it moves from where it stands. */
+  large?: boolean;
   scaleRange?: readonly [number, number];
   onMove?: (object: Object3D, dt: number) => void;
   onRelease?: (object: Object3D, cancelled: boolean) => void;
   onHighlight?: (highlighted: boolean) => void;
 }
 type Held = {object: Object3D; offset: Matrix4; home: Matrix4};
+/** How far a pointing ray can pick something up, in metres. Large things are
+ * looked at from further back. */
+const REACH = 3, LARGE_REACH = 6;
 function visible(object: Object3D) {
   for (let p: Object3D | null = object; p; p = p.parent) if (!p.visible) return false;
   return true;
@@ -71,7 +76,7 @@ export class LabManipulation {
     hand.getWorldPosition(this.ray.ray.origin);
     hand.getWorldQuaternion(this.quaternion);
     this.ray.ray.direction.set(0, 0, -1).applyQuaternion(this.quaternion);
-    this.ray.near = 0; this.ray.far = 3;
+    this.ray.near = 0; this.ray.far = LARGE_REACH;
     const eligible = [...this.objects.keys()].filter(object => {
       if (this.isHeld(object)) return false;
       if (!visible(object)) return false;
@@ -82,7 +87,8 @@ export class LabManipulation {
     if (!hit) return undefined;
     let object: Object3D | null = hit.object;
     while (object && !this.objects.has(object)) object = object.parent;
-    return object ?? undefined;
+    if (!object || (hit.distance > REACH && !this.objects.get(object)?.().large)) return undefined;
+    return object;
   }
   /** On squeeze, also allow a controller held close to a tool to pick it up
    * without requiring an exact ray hit. Keep this off the per-frame hover path. */
@@ -160,7 +166,7 @@ export class LabManipulation {
         // objects retain their offset, so a close grab does not jump in the hand.
         candidate.getWorldPosition(this.position);
         hand.object.getWorldPosition(this.ray.ray.origin);
-        if (this.position.distanceTo(this.ray.ray.origin) > .8) {
+        if (!this.objects.get(candidate)?.().large && this.position.distanceTo(this.ray.ray.origin) > .8) {
           (hand.rayObject ?? hand.object).getWorldQuaternion(this.quaternion);
           this.position.set(0, 0, -.55).applyQuaternion(this.quaternion).add(this.ray.ray.origin);
           world.setPosition(this.position);
