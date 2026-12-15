@@ -12,6 +12,10 @@
 .village-refined .village-motion { padding:3px 10px; font-size:10px; min-height:32px; margin-top:6px; }
 @media(max-width:600px) { .village-time button { font-size:12px; padding:7px 12px; } }
 .village-guide { position:absolute; z-index:2; pointer-events:auto; bottom:20px; left:20px; max-width:440px; padding:20px; border:1px solid #fff7; border-radius:16px; background:#faf7e9ed; box-shadow:0 6px 25px #263b2520; }
+.village-guide[hidden] { display:none; }
+.village-refined .village-guide-hide { position:absolute; top:12px; right:12px; min-height:32px; padding:4px 12px; font-size:11px; color:#5d6448; background:transparent; border-color:#40563826; }
+.village-refined .village-guide-hide:hover { background:#fbf9ef; color:#293e2e; }
+.village-refined .village-guide-show { position:absolute; z-index:2; bottom:20px; left:20px; display:flex; align-items:center; gap:8px; font-size:13px; box-shadow:0 6px 25px #263b2520; }
 .village-eyebrow { color:#756840; font-size:10px; letter-spacing:.15em; }
 .village-guide h1 { font:26px/1.16 Georgia,serif; margin:8px 0; }
 .village-guide p { font-size:12px; line-height:1.5; margin:10px 0; }
@@ -42,6 +46,8 @@
   .village-modes { margin-left:0; }
   .village-modes button { font-size:12px; padding:7px 12px; }
   .village-guide { left:10px; right:10px; bottom:10px; padding:13px; max-width:none; }
+  .village-refined .village-guide-hide { top:8px; right:8px; }
+  .village-refined .village-guide-show { left:10px; bottom:10px; }
   .village-guide h1 { font-size:20px; }
   .village-guide p { margin:6px 0; font-size:11px; }
   .village-guide nav { gap:4px; }

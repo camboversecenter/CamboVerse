@@ -3,7 +3,8 @@ import { useGLTF } from '@react-three/drei';
 import { InstancedMesh, Mesh, Object3D } from 'three';
 import { ASSETS, placements, type AssetName, type VillageMode } from './layout';
 function AssetInstances({ name, mode }: { name: AssetName; mode: VillageMode }) {
-  const { scene } = useGLTF(`/models/village/${name}-${mode}.glb`, false, false);
+  // Third argument: meshopt decoder (the traditional houses are meshopt-compressed; see public/models/village/README.md).
+  const { scene } = useGLTF(`/models/village/${name}-${mode}.glb`, false, true);
   const ref = useRef<InstancedMesh>(null);
   const mesh = useMemo(() => {
     let found: Mesh | undefined;
@@ -19,7 +20,7 @@ function AssetInstances({ name, mode }: { name: AssetName; mode: VillageMode }) 
     placements[name].forEach((p, i) => {
       dummy.position.set(...p.position);
       dummy.rotation.set(0, p.rotation ?? 0, 0);
-      dummy.scale.setScalar(p.scale ?? 1);
+      if (Array.isArray(p.scale)) dummy.scale.set(...p.scale); else dummy.scale.setScalar(p.scale ?? 1);
       dummy.updateMatrix();
       target.setMatrixAt(i, dummy.matrix.clone().multiply(mesh.matrixWorld));
     });

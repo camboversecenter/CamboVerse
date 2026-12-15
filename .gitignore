@@ -167,3 +167,6 @@ output/room-mesh-v1/
 /*.pptx
 /*.pdf
 
+
+# MPFB 2 (MakeHuman add-on, GPL): authoring input for camboverse-sak-yant/build/yscene.py, never shipped
+camboverse-sak-yant/mpfb/
