@@ -1,0 +1,11 @@
+# CamboVerse Khmer traditional games (ល្បែងប្រជាប្រិយខ្មែរ) in 3D
+
+Khmer folk games as 3D files, for AI reference and as game assets: the objects used, the field, and the key poses
+of each part of the game, with the rules.
+
+**Source:** «ល្បែងប្រជាប្រិយខ្មែរ / Jeux populaires au Cambodge», Commission des Mœurs et Coutumes du Cambodge,
+Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as the reference.
+
+| Game | Book | Status |
+|---|---|---|
+| [អង្គញ់ Angkunh](./angkunh/) | ch.10, pp.34–43 | done: seed, field, 6 poses, rules |
