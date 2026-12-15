@@ -25,3 +25,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [ល្បែងកូនគោល Kon Kol](./kon-kol/) | game 15, pp.60–63 | done: hooked sticks, day and ember balls, «កែ» start, strike, drive to goal |
 | [ល្បែងរាវបង្កង Reav Bangkang](./reav-bangkang/) | game 16, pp.64–65 | done: blindfolds, bamboo tube and coconut shell, knock, grope, catch |
 | [ល្បែងបោះប្រមាត់ Baoh Bramat](./baoh-bramat/) | game 17, pp.66–68 | done: boat, paddles, the call, the chase, the boat tipped over |
+| [ល្បែងបាយខុំ Bay Khom](./bay-khom/) | game 18, pp.69–72 | done: 10-hole board, 42 seeds, sowing, capture, blowing forfeit |
