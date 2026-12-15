@@ -93,3 +93,14 @@
   .fashion-day .fash-modes::-webkit-scrollbar { display:none; }
   .fashion-day .fash-seg { flex:0 0 auto; white-space:nowrap; }
 }
+
+/* ---- Through the ages: a vertical timeline in the side panel ------------ */
+.fash-timeline { list-style:none; margin:0 0 22px; padding:0 0 0 14px; border-left:1px solid #cfc9bc; display:flex; flex-direction:column; gap:2px; }
+.fash-timeline button { position:relative; width:100%; display:flex; align-items:baseline; gap:12px; text-align:left; border:0; background:transparent; padding:8px 10px; border-radius:8px; cursor:pointer; color:#65665f; font:inherit; font-size:13px; }
+.fash-timeline button::before { content:""; position:absolute; left:-20px; top:50%; width:11px; height:11px; margin-top:-5px; border-radius:50%; background:#f6f3ed; border:2px solid #b9b3a4; }
+.fash-timeline button b { min-width:42px; font-variant-numeric:tabular-nums; font-weight:700; }
+.fash-timeline button.on { background:#fff; color:#30382e; box-shadow:0 2px 5px #393a2910; }
+.fash-timeline button.on::before { background:#434e3f; border-color:#434e3f; }
+
+.fashion-day .fash-quality.fash-sex { right:auto;left:18px;top:208px; }
+@media (max-width:720px) { .fashion-day .fash-quality.fash-sex { left:12px;top:198px; } }

@@ -1,0 +1,218 @@
+{
+  "body-normal": {
+    "bytes": 278692,
+    "triangles": 11330
+  },
+  "body-ultra": {
+    "bytes": 506224,
+    "triangles": 21230
+  },
+  "sbai-sampot-normal": {
+    "bytes": 893216,
+    "triangles": 24672,
+    "meshes": 5
+  },
+  "blouse-sampot-normal": {
+    "bytes": 763284,
+    "triangles": 18720,
+    "meshes": 5
+  },
+  "sbai-sampot-ultra": {
+    "bytes": 1954572,
+    "triangles": 57838,
+    "meshes": 5
+  },
+  "blouse-sampot-ultra": {
+    "bytes": 1642372,
+    "triangles": 43884,
+    "meshes": 5
+  },
+  "changkben-normal": {
+    "bytes": 835464,
+    "triangles": 11802,
+    "meshes": 5
+  },
+  "angkor-normal": {
+    "bytes": 728424,
+    "triangles": 11050,
+    "meshes": 5
+  },
+  "middle-normal": {
+    "bytes": 273528,
+    "triangles": 9312,
+    "meshes": 4
+  },
+  "avpak-normal": {
+    "bytes": 1205292,
+    "triangles": 24378,
+    "meshes": 5
+  },
+  "french-normal": {
+    "bytes": 337956,
+    "triangles": 13242,
+    "meshes": 4
+  },
+  "farmer-normal": {
+    "bytes": 374912,
+    "triangles": 13968,
+    "meshes": 5
+  },
+  "war-normal": {
+    "bytes": 373808,
+    "triangles": 13964,
+    "meshes": 5
+  },
+  "changkben-ultra": {
+    "bytes": 1741448,
+    "triangles": 27670,
+    "meshes": 5
+  },
+  "angkor-ultra": {
+    "bytes": 1481244,
+    "triangles": 25908,
+    "meshes": 5
+  },
+  "middle-ultra": {
+    "bytes": 612204,
+    "triangles": 21832,
+    "meshes": 4
+  },
+  "avpak-ultra": {
+    "bytes": 2558752,
+    "triangles": 57144,
+    "meshes": 5
+  },
+  "french-ultra": {
+    "bytes": 761848,
+    "triangles": 31044,
+    "meshes": 4
+  },
+  "farmer-ultra": {
+    "bytes": 826168,
+    "triangles": 32748,
+    "meshes": 5
+  },
+  "war-ultra": {
+    "bytes": 824864,
+    "triangles": 32734,
+    "meshes": 5
+  },
+  "modern-normal": {
+    "bytes": 322608,
+    "triangles": 12470,
+    "meshes": 3
+  },
+  "modern-ultra": {
+    "bytes": 717564,
+    "triangles": 29230,
+    "meshes": 3
+  },
+  "body-male-normal": {
+    "bytes": 278788,
+    "triangles": 11330
+  },
+  "body-male-ultra": {
+    "bytes": 506700,
+    "triangles": 21230
+  },
+  "sbai-sampot-male-normal": {
+    "bytes": 595780,
+    "triangles": 11990,
+    "meshes": 5
+  },
+  "sbai-sampot-male-ultra": {
+    "bytes": 1274176,
+    "triangles": 28106,
+    "meshes": 5
+  },
+  "changkben-male-normal": {
+    "bytes": 516820,
+    "triangles": 7218,
+    "meshes": 4
+  },
+  "changkben-male-ultra": {
+    "bytes": 1081192,
+    "triangles": 16918,
+    "meshes": 4
+  },
+  "angkor-male-normal": {
+    "bytes": 676548,
+    "triangles": 9674,
+    "meshes": 4
+  },
+  "angkor-male-ultra": {
+    "bytes": 1374664,
+    "triangles": 22676,
+    "meshes": 4
+  },
+  "middle-male-normal": {
+    "bytes": 187984,
+    "triangles": 7142,
+    "meshes": 4
+  },
+  "middle-male-ultra": {
+    "bytes": 417320,
+    "triangles": 16746,
+    "meshes": 4
+  },
+  "blouse-sampot-male-normal": {
+    "bytes": 138816,
+    "triangles": 4384,
+    "meshes": 4
+  },
+  "blouse-sampot-male-ultra": {
+    "bytes": 299344,
+    "triangles": 10276,
+    "meshes": 4
+  },
+  "avpak-male-normal": {
+    "bytes": 385656,
+    "triangles": 7382,
+    "meshes": 5
+  },
+  "avpak-male-ultra": {
+    "bytes": 821200,
+    "triangles": 17304,
+    "meshes": 5
+  },
+  "french-male-normal": {
+    "bytes": 153340,
+    "triangles": 4918,
+    "meshes": 4
+  },
+  "french-male-ultra": {
+    "bytes": 332948,
+    "triangles": 11530,
+    "meshes": 4
+  },
+  "farmer-male-normal": {
+    "bytes": 196172,
+    "triangles": 5944,
+    "meshes": 5
+  },
+  "farmer-male-ultra": {
+    "bytes": 412212,
+    "triangles": 13934,
+    "meshes": 5
+  },
+  "war-male-normal": {
+    "bytes": 203088,
+    "triangles": 6072,
+    "meshes": 5
+  },
+  "war-male-ultra": {
+    "bytes": 425064,
+    "triangles": 14236,
+    "meshes": 5
+  },
+  "modern-male-normal": {
+    "bytes": 140892,
+    "triangles": 4616,
+    "meshes": 3
+  },
+  "modern-male-ultra": {
+    "bytes": 304228,
+    "triangles": 10822,
+    "meshes": 3
+  }
+}
