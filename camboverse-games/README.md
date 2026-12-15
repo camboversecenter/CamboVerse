@@ -14,3 +14,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [ល្បែងលាក់កន្សែង Leak Kansaeng](./leak-kansaeng/) | game 5, pp.18–20 | done: kroma, circle, 4 key moments, rules |
 | [ល្បែងទាញព្រ័ត្រ Teanh Prot (tug of war)](./teanh-prot/) | game 14, pp.56–59 | done: rope, gong, 3 key moments, rules |
 | [ល្បែងឈូង Chhoung](./chhoung/) | game 2, pp.5–9 | done: ball, two rows, throw, catch, sing-and-dance, captive |
+| [ល្បែងលោតអន្ទាក់ Lot Antoak](./lot-antoak/) | game 4, pp.14–17 | done: hand trap, jumpers, jump, touch, astride |
