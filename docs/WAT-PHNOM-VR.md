@@ -178,7 +178,7 @@ credit and provenance are retained in the interface and
 
 ## Access and validation
 
-The map has a **Wat Phnom VR** shortcut. The direct link is
+From the map, open **Phnom Penh → Wat Phnom → Explore Wat Phnom**. The direct link is
 [`?site=wat-phnom`](https://preview.camboverse.world/?site=wat-phnom).
 It opens the scene first; **Enter VR** still requires a separate user click so
 the browser can grant the immersive session. There is no auto-entry on navigation.

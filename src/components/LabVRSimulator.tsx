@@ -1,7 +1,10 @@
 import {useEffect, useState} from 'react';
 import {createPortal} from 'react-dom';
 import type {createXRStore} from '@react-three/xr';
-import './LabVRSimulator.css';
+import {startPlay} from '../labPlayMode';
+
+// A plain import would put this styling on the live site (see scripts/live-vr-only.ts).
+if(import.meta.env.DEV)void import('./LabVRSimulator.css');
 
 type Store = ReturnType<typeof createXRStore>;
 type Hand = 'left' | 'right';
@@ -10,8 +13,12 @@ type Hand = 'left' | 'right';
 export function LabVRSimulator({store, error}: {store: Store; error?: string}) {
   const [device,setDevice]=useState(()=>store.getState().emulator);
   const [session,setSession]=useState(()=>!!store.getState().session);
-  const [open,setOpen]=useState(true);
+  const [open,setOpen]=useState(false);
   useEffect(()=>store.subscribe(s=>{setDevice(s.emulator);setSession(!!s.session);}),[store]);
+  const [playing,setPlaying]=useState(false);
+  const canvas=(device as unknown as {devui?:{devUICanvas:Element}}|undefined)?.devui?.devUICanvas;
+  useEffect(()=>{if(!session)setPlaying(false);},[session]);
+  useEffect(()=>playing&&canvas?startPlay(canvas,()=>setPlaying(false)):undefined,[playing,canvas]);
   useEffect(()=>{
     if(!device)return;
     const clear=()=>{
@@ -38,15 +45,20 @@ export function LabVRSimulator({store, error}: {store: Store; error?: string}) {
       onPointerUp={()=>set(false)} onPointerCancel={()=>set(false)} onLostPointerCapture={()=>set(false)} onBlur={()=>set(false)}
       onKeyDown={e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(true);}}} onKeyUp={e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(false);}}}>{label}</button>;
   };
+  // Outside VR the page looks exactly as visitors see it.
+  if(!session)return error?createPortal(<aside className="lab-vr-simulator"><p role="status" className="lab-vr-simulator-keys">Simulator could not start. Reload to retry. {error}</p></aside>,document.body):null;
   return createPortal(<aside className="lab-vr-simulator" aria-label="PC VR simulator controls">
-    <button type="button" className="lab-vr-simulator-toggle" onClick={()=>setOpen(v=>!v)} aria-expanded={open}>🥽 PC VR test {open?'−':'+'}</button>
+    {!playing&&<button type="button" className="lab-vr-simulator-toggle" onClick={()=>setOpen(v=>!v)} aria-expanded={open}>🥽 PC VR test {open?'−':'+'}</button>}
+    {canvas&&!playing&&<button type="button" className="lab-vr-simulator-play" onClick={()=>{setOpen(false);setPlaying(true);}}>▶ Play with mouse and keys</button>}
+    {playing&&<p className="lab-vr-simulator-keys">Esc: free the mouse</p>}
+    {!playing&&!open&&<p className="lab-vr-simulator-keys">Mouse: look and point (hold it at an edge to keep turning) · Click: trigger · Right-click: grip · W A S D: walk · ← →: turn · Hold ↑, let go: teleport · Z: panel · Esc: free the mouse</p>}
     {open&&<div className="lab-vr-simulator-body">
       <strong>Quest controller simulator</strong>
-      <p role="status">{error ? `Simulator could not start. Reload to retry. ${error}` : !device?'Waiting for the local simulator.':session?'Simulator active · hold controls to press':'Simulator ready · select Enter VR in the room.'}</p>
+      <p role="status">Simulator active · hold controls to press</p>
       <p>Use the emulator’s headset/controller tools to look and aim. Hold the buttons below to send controller input.</p>
       <div className="lab-vr-simulator-hands">
         <section><b>Left controller</b><div>{stick('left',0,-1,'↑')}{stick('left',-1,0,'←')}{stick('left',1,0,'→')}{stick('left',0,1,'↓')}</div><div>{button('left','trigger','Trigger')}{button('left','squeeze','Grip')}{button('left','y-button','Y · Menu')}{button('left','x-button','X')}</div></section>
-        <section><b>Right controller</b><div>{stick('right',-1,0,'Turn ←')}{stick('right',1,0,'Turn →')}</div><div>{button('right','trigger','Trigger')}{button('right','squeeze','Grip')}{button('right','a-button','A · Jump')}{button('right','b-button','B · Fly')}</div></section>
+        <section><b>Right controller</b><div>{stick('right',-1,0,'Turn ←')}{stick('right',1,0,'Turn →')}{stick('right',0,-1,'Stick ↑')}</div><div>{button('right','trigger','Trigger')}{button('right','squeeze','Grip')}{button('right','a-button','A · Jump')}{button('right','b-button','B · Fly')}</div></section>
       </div>
       <small>PC simulation only. Headset tracking and comfort require a real Quest test.</small>
     </div>}

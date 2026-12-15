@@ -9,6 +9,10 @@
  * provenance/consent) just like sites see src/worker/rails.ts.
  */
 import type { Poi } from "./spots";
+import neangkoalNormal from "../camboverse-farm-tools/models/neangkoal-v1-normal.glb?url";
+import neangkoalUltra from "../camboverse-farm-tools/models/neangkoal-v1-ultra.glb?url";
+import rotesKoNormal from "../camboverse-carts/models/rotes-ko-v1-normal.glb?url";
+import rotesKoUltra from "../camboverse-carts/models/rotes-ko-v1-ultra.glb?url";
 
 /**
  * How an artifact's 3D model was made surfaced honestly to visitors. A DPG for
@@ -416,31 +420,49 @@ ARTIFACTS.push({
     "Hand-built entirely of local hardwoods by skilled village wrights",
   ],
   origin: "Constructed in rural villages across Cambodia, though increasingly rare today.",
-  model: "/models/roteh-koh.glb",
+  // The model from camboverse-carts (built by code in Blender); it replaced the simple stand-in
+  // public/models/roteh-koh.glb. Points are in the page's scene units (the model fitted to its display size).
+  model: rotesKoNormal,
+  ultraModel: rotesKoUltra,
+  provenance: { method: "procedural", tool: "Built by code in Blender (camboverse-carts); draft awaiting review by cart-makers", by: "CamboVerse Center", license: "CC-BY-4.0" },
   pois: [
     {
       id: "wheels",
       title: "The wooden wheels",
       khmer: "កង់រទេះ",
-      info: "Large, sturdy wooden wheels lift the cart high above deep mud and flooded roads. Historically made with a massive wooden hub and spokes, bound by an iron rim.",
-      target: [0.6, 0.5, 0],
-      camera: [1.8, 1.0, 1.5],
+      info: "Large, sturdy wooden wheels lift the cart high above deep mud and flooded roads: about 1.24 m across, with 16 spokes set into a massive wooden hub, and bound by an iron rim.",
+      target: [-2.09, 1.36, 1.48],
+      camera: [0.2, 2.4, 6.0],
+    },
+    {
+      id: "axle",
+      title: "The axle",
+      info: "A wooden axle under the bed carries the cart's weight on the two hubs, held in by a pin at each end. Its form here is an estimate.",
+      target: [-2.09, 1.36, 0],
+      camera: [0.4, 1.8, 5.2],
     },
     {
       id: "bed",
       title: "The cart bed",
       khmer: "ទ្រុងរទេះ",
       info: "The slatted wooden bed carries heavy loads of unhusked rice (paddy), tools, or passengers. Side rails keep the cargo secure on bumpy trails.",
-      target: [0, 0.6, 0.3],
-      camera: [1.5, 1.6, 2.2],
+      target: [-2.09, 2.06, 0],
+      camera: [0.6, 4.2, 6.2],
+    },
+    {
+      id: "crosspiece",
+      title: "The carved crosspiece",
+      info: "Cart-makers carve a Khmer design on the crosspiece at the front of the bed. The scroll and lotus on this model were drawn for it; they copy no cart.",
+      target: [0.12, 1.99, 0],
+      camera: [3.2, 2.8, 3.4],
     },
     {
       id: "yoke",
       title: "The drawpole & yoke",
       khmer: "នឹម",
-      info: "A long central drawpole extends forward, terminating in a wooden crossbar yoke. This rests on the necks of two oxen, transferring their pulling power to the cart.",
-      target: [0, 0.5, -2.1],
-      camera: [1.2, 1.2, -3.5],
+      info: "The two long poles that carry the bed run forward and close together into the drawpole, which ends in a wooden crossbar yoke. This rests on the necks of two oxen, transferring their pulling power to the cart.",
+      target: [3.53, 2.42, 0],
+      camera: [5.6, 3.8, 4.6],
     },
   ],
 });
@@ -600,39 +622,57 @@ ARTIFACTS.push({
   ],
   origin:
     "Made by village carpenters from hardwood with a forge-made iron share a design little changed since the ploughing scenes carved at Angkor. Meet it at work in the Virtual Farm's first stage.",
-  model: "/models/neangkoal.glb",
+  // The model from camboverse-farm-tools (built by code in Blender); it replaced the simple stand-in
+  // public/models/neangkoal.glb. Points are in the page's scene units (the model fitted to its display size).
+  model: neangkoalNormal,
+  ultraModel: neangkoalUltra,
+  provenance: { method: "procedural", tool: "Built by code in Blender (camboverse-farm-tools); draft awaiting review by farmers", by: "CamboVerse Center", license: "CC-BY-4.0" },
   pois: [
     {
       id: "phal",
       title: "The iron share phal",
       khmer: "ផាល",
       info: "The one piece of metal on the plough: a forged iron point socketed onto the wooden sole's nose. It slices the soaked earth so the sole behind it can lift and turn the furrow.",
-      target: [0.95, 0.1, 0],
-      camera: [2.0, 0.9, 2.2],
+      target: [-1.05, 0.12, 0],
+      camera: [1.2, 1.6, 3.4],
+    },
+    {
+      id: "sole",
+      title: "The sole",
+      info: "The short wooden body that runs along the bottom of the furrow behind the share, lifting and turning the earth. Its size here is an estimate.",
+      target: [-2.1, 0.16, 0],
+      camera: [-0.2, 1.8, 3.8],
     },
     {
       id: "handle",
       title: "The single handle",
       khmer: "ដៃនង្គ័ល",
       info: "Khmer ploughs are steered one-handed from a single rear post. Press down and the share bites deeper; ease off and it rises. The free hand holds the goad and 'talks' the oxen along the furrow.",
-      target: [-0.79, 1.05, 0],
-      camera: [-2.2, 1.6, 2.2],
+      target: [-3.45, 1.9, 0],
+      camera: [-1.4, 3.0, 4.6],
     },
     {
       id: "beam",
       title: "The beam",
       khmer: "ដងនង្គ័ល",
       info: "The long wooden beam sweeps forward and up from the sole to the yoke, transferring the animals' pull down into the cutting share at exactly the right angle.",
-      target: [1.0, 0.72, 0],
-      camera: [2.4, 1.5, 2.6],
+      target: [0.91, 1.53, 0],
+      camera: [3.2, 3.6, 7.6],
+    },
+    {
+      id: "depth",
+      title: "The depth peg",
+      info: "A peg between the beam and the sole, with a wedge, that sets how deep the share cuts. This part is an estimate: our sources do not describe it.",
+      target: [-1.88, 0.7, 0],
+      camera: [0.0, 1.9, 3.8],
     },
     {
       id: "nim",
       title: "The yoke nim",
       khmer: "នឹម",
       info: "The crossbar that rests on the necks of the paired oxen or buffalo, with pegs to keep it seated. Lashed to the beam with rattan, it turns two animals walking into one steady pull.",
-      target: [1.49, 0.97, 0.2],
-      camera: [2.8, 1.6, 1.8],
+      target: [3.31, 2.29, 0],
+      camera: [5.3, 3.6, 4.2],
     },
   ],
 });

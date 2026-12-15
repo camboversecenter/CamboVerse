@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Viewer } from "./Viewer";
 import { METHOD_LABEL, DEFAULT_PROVENANCE } from "../artifacts";
 import { settingOf, displaySize, type LifeEntry } from "../khmerLife";
+import { LIFE_VR, vrNeighbour, type VRSize } from "../lifeVR";
 import { SCENE_LIFT } from "./LifeScenes";
 import "./PartLabels.css";
 import "./LifeView.css";
@@ -11,10 +12,17 @@ import "./LifeView.css";
  * it works, and read what it's for. Viewable in plain view or in VR (the Viewer
  * provides the Enter-VR button and headset locomotion). Educational first.
  */
-export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack: () => void }) {
+export function ArtifactView({ artifact, onBack, onOpen }: {
+  artifact: LifeEntry;
+  onBack: () => void;
+  /** Show another object in place, so a headset visitor can move on without leaving VR. */
+  onOpen: (id: string) => void;
+}) {
   const [poiId, setPoiId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [closeUp, setCloseUp] = useState(false);
+  const [vrSize, setVrSize] = useState<VRSize>("real");
+  const [vrReset, setVrReset] = useState(0);
   const [sheetRef, inset] = useSheetInset();
   // The loaded model's real bottom and height, per framing, so the camera aims at its middle.
   const [fit, setFit] = useState<{ closeUp: boolean; bottom: number; height: number } | null>(null);
@@ -26,6 +34,8 @@ export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack
   const pois = artifact.pois;
   const activePoi = pois.find((p) => p.id === poiId) ?? null;
   const pick = (id: string) => { setPoiId(id); playInstrumentSound(artifact.id); };
+  const headset = LIFE_VR[artifact.id];
+  const resetVR = () => setVrReset((n) => n + 1);
   const setting = settingOf(artifact.id);
   const lift = SCENE_LIFT[setting];
   // Step back on narrow screens so the whole object stays in the frame.
@@ -69,7 +79,13 @@ export function ArtifactView({ artifact, onBack }: { artifact: LifeEntry; onBack
         ultraModelUrl={artifact.ultraModel ?? artifact.model}
         blurb={artifact.blurb}
         overview={overview}
-        inspect={{ artifactId: artifact.id, size: displaySize(artifact.id), setting, lift, parts: artifact.parts, partId: poiId, onPick: pick, closeUp, onFit }}
+        inspect={{ artifactId: artifact.id, size: displaySize(artifact.id), setting, lift, parts: artifact.parts, partId: poiId, onPick: pick, closeUp, onFit, vr: headset && { size: vrSize, grab: headset.grab, resetKey: vrReset } }}
+        lifeVR={headset && {
+          entry: artifact, partId: poiId, size: vrSize, resetKey: vrReset, onReset: resetVR,
+          onPart: (id) => (id ? pick(id) : setPoiId(null)),
+          onSize: (size) => { setVrSize(size); resetVR(); },
+          onStep: (step) => { setPoiId(null); setVrSize("real"); resetVR(); onOpen(vrNeighbour(artifact.id, step)); },
+        }}
         mode="orbit"
         frameInset={inset}
       />

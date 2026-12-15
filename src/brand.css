@@ -123,7 +123,6 @@ html, body, #root { font-family: var(--cv-font); }
 /* ---------- Khmer Life directory + Learning Lab / Ceremonies cards ---------- */
 .tool-card, .bhome-card, .tools-jump a { background: var(--cv-raised); border-color: var(--cv-line); }
 .tool-card:hover, .bhome-card:hover, .tools-jump a:hover { border-color: var(--cv-green); }
-.tools-btn { border-color: var(--cv-line-strong); }
 .tools-title { font: 800 1.1rem var(--cv-font); }
 .tool-card-cta, .tools-jump b { color: #9fc58f; }
 

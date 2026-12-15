@@ -14,6 +14,23 @@ function fixture() {
 }
 
 describe('hands-on lab controller interaction',()=>{
+  it('lifts a large object from where it stands instead of pulling it into the visitor',()=>{
+    const f=fixture();f.unregister();
+    f.object.position.set(0,0,-2);f.room.updateMatrixWorld(true);
+    f.engine.register(f.object,()=>({floating:true,large:true}));
+    f.controller.pressed=true;f.engine.step([f.controller],1/60);
+    expect(f.engine.isHeld(f.object)).toBe(true);
+    expect(f.object.position.z).toBeCloseTo(-2);
+    f.hand.position.y=.3;f.engine.step([f.controller],1/60);
+    expect(f.object.position.y).toBeCloseTo(.3);
+  });
+  it.each([[true,true],[undefined,false]])('reaches across the yard only for a large object (large: %s)',(large,reached)=>{
+    const f=fixture();f.unregister();
+    f.object.position.set(0,0,-4.5);f.room.updateMatrixWorld(true);
+    f.engine.register(f.object,()=>({floating:true,large}));
+    f.controller.pressed=true;f.engine.step([f.controller],1/60);
+    expect(f.engine.isHeld(f.object)).toBe(reached);
+  });
   it.each(['left','right'])('resizes a floating organ and keeps its pose when %s releases first', first=>{
     const f=fixture();
     f.unregister(); f.engine.register(f.object,()=>({floating:true,scaleRange:[.5,3],onRelease:f.release}));

@@ -28,7 +28,7 @@ export function BuildingsHome({
     <div className="bhome">
       <div className="bhome-top">
         <button className="backbtn" onClick={onBackToMap}>← Map</button>
-        <span className="cls-title">🏛 Buildings</span>
+        <span className="cls-title">🏛 Place</span>
       </div>
 
       <div className="bhome-scroll">

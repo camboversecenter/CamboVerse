@@ -1,0 +1,93 @@
+{
+ "collection": "CamboVerse Farm Tools",
+ "version": "v1",
+ "units": "metres; Blender +Z up (glTF +Y up); the beam toward +X, the right side toward -Y (glTF +Z); the ground at z = 0",
+ "naming": "KI3D_<id>_<part>, the same scheme as camboverse-instruments",
+ "licence": "Models, renders and data: CC BY 4.0. Build scripts: Apache-2.0.",
+ "replaces": "public/models/neangkoal.glb (the simple stand-in from scripts/generate-neangkoal.mjs, still used on the Khmer Life page)",
+ "certainty_key": {
+  "high": "simple form, well known",
+  "medium": "general form right, details estimated",
+  "low": "form uncertain"
+ },
+ "tools": [
+  {
+   "n": 1,
+   "id": "neangkoal",
+   "khmer": "នង្គ័ល",
+   "romanised": "neangkoal",
+   "english": "wooden plough for a pair of oxen or water buffalo: a short sole with an iron share, one handle, and a long beam to the yoke",
+   "family": "rice farming",
+   "design": "classic: hardwood with a forged iron share, the beam tied to the yoke with rattan",
+   "typical_size_estimate": "3.5 m from the handle to the beam's tip, the yoke 1.7 m wide, the handle 1 m high; every size is an estimate",
+   "certainty": "medium",
+   "questions": [
+    "What are all the parts called in Khmer: the sole, the share, the handle, the beam, the depth peg and the yoke?",
+    "How long is the beam, and how is the plough's depth set?",
+    "Is the sole and handle one piece of bent wood, or two pieces joined?",
+    "How is the beam tied to the yoke, and with what?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/neangkoal-v1-normal.glb",
+     "bytes": 105512,
+     "triangles": 2432
+    },
+    "ultra": {
+     "file": "models/neangkoal-v1-ultra.glb",
+     "bytes": 208976,
+     "triangles": 4492
+    }
+   },
+   "parts": [
+    "beam",
+    "depth_peg",
+    "handle",
+    "lashing",
+    "prop",
+    "share",
+    "sole",
+    "yoke"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "neangkoal_ceremonial",
+   "khmer": "នង្គ័ល",
+   "romanised": "neangkoal (ceremonial)",
+   "english": "wooden plough dressed for a ceremony, in red lacquer and gold, with a flower garland",
+   "family": "rice farming",
+   "design": "ceremonial: red lacquer with gold bands and diamonds, a gilded yoke, a garland of marigolds and jasmine round the beam, red cord and cloths at the yoke; designed for this model in the spirit of the Royal Ploughing Ceremony (ព្រះរាជពិធីច្រត់ព្រះនង្គ័ល), where the oxen are decorated with flowers and gold; it copies no real plough",
+   "typical_size_estimate": "the same plough as neangkoal",
+   "certainty": "low",
+   "questions": [
+    "How is the plough itself dressed at the Royal Ploughing Ceremony: its colours, gilding and flowers?",
+    "Which flowers are used in the garlands, and are cloths tied to the plough or only to the oxen?"
+   ],
+   "models": {
+    "normal": {
+     "file": "models/neangkoal-ceremonial-v1-normal.glb",
+     "bytes": 183824,
+     "triangles": 5552
+    },
+    "ultra": {
+     "file": "models/neangkoal-ceremonial-v1-ultra.glb",
+     "bytes": 416480,
+     "triangles": 14236
+    }
+   },
+   "parts": [
+    "beam",
+    "cloths",
+    "depth_peg",
+    "garland",
+    "handle",
+    "lashing",
+    "prop",
+    "share",
+    "sole",
+    "yoke"
+   ]
+  }
+ ]
+}

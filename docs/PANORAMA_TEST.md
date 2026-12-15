@@ -1,8 +1,8 @@
 # Five-photo 360 tour test
 
 23 October 2026. Local test with the five user-provided stitched meeting-room,
-corridor and walkway photos. Open `/?view=360-test`, or the map's **360° Photo
-Test** button. No upload, deployment or content licence assignment was performed.
+corridor and walkway photos. Open `/?view=360-test` on the local
+development server; the map has no button for it. No upload, deployment or content licence assignment was performed.
 
 The photographs display on inward-facing spheres. Drag or arrows look around;
 pinch, scroll and buttons change field of view. Click a floor marker, its label,

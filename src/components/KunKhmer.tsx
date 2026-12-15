@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Fighter } from './Fighter';
 import { ExploreControls } from './ExploreControls';
 import { KunXRPanel } from './KunXRPanel';
+import { KunLearn } from './KunLearn';
+import { KUN_MOVE_COUNT } from '../kunMoves';
 import { useKunTraining } from './useKunTraining';
 import { KUN_MOVES, KUN_ABOUT, KUN_CREDENTIAL, moveById, type KunMove } from '../kunkhmer';
 import { KUN_PASS, KUN_RECORD_KEY, KUN_ROUND, kunScore, parseKunRecord, promptSeconds, type KunLevel, type KunRecord } from '../kunTraining';
@@ -27,6 +29,8 @@ export function KunKhmer({ onBackToMap }: { onBackToMap: () => void }) {
   const [quality, setQuality] = useState(detectQuality);
   const ultra = inVR || quality === 'ultra';
   const [mode, setMode] = useState<Mode>('learn');
+  // The lesson from the team's clips opens first; it has its own scene, so the ring below is not drawn behind it.
+  const [lesson, setLesson] = useState(true);
   const [selected, setSelected] = useState(KUN_MOVES[0]);
   const [level, setLevel] = useState<KunLevel>('relaxed');
   const [slow, setSlow] = useState(false);
@@ -78,6 +82,7 @@ export function KunKhmer({ onBackToMap }: { onBackToMap: () => void }) {
   }, [perform, remember]);
   const invalidateSave = () => { saveGeneration.current++; saveBusy.current = false; setSaveStatus('idle'); };
   const switchMode = (next: Mode) => {
+    setLesson(false);
     invalidateSave(); session.reset(level); handled.current = 0; resultHandled.current = false;
     setMode(next); resetStance(); panel.current?.scrollTo({ top: 0 });
   };
@@ -110,11 +115,11 @@ export function KunKhmer({ onBackToMap }: { onBackToMap: () => void }) {
       if (score >= KUN_PASS) void saveVictory(score);
     }
   }, [s, perform, remember, saveVictory, resetStance]);
-  const keyboard = useRef({ mode, s, demo, session }); keyboard.current = { mode, s, demo, session };
+  const keyboard = useRef({ mode, s, demo, session, lesson }); keyboard.current = { mode, s, demo, session, lesson };
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable=true], summary'))) return;
-      const current = keyboard.current;
+      const current = keyboard.current; if (current.lesson) return;
       if (e.code === 'Escape') { current.session.pause(); return; }
       // A focused button keeps native Space activation; B is always available for Block.
       if (e.code === 'Space' && e.target instanceof HTMLElement && e.target.closest('button')) return;
@@ -135,9 +140,9 @@ export function KunKhmer({ onBackToMap }: { onBackToMap: () => void }) {
   const inspect = (id: string) => { switchMode('learn'); setSelected(moveById(id)!); };
   const trainingMessage = s.phase === 'countdown' ? `Get ready · ${Math.ceil(s.remaining)}` : s.phase === 'prompt' ? `Choose ${target?.english}` : s.phase === 'feedback' ? last?.correct ? 'Correct · return to guard' : `${last?.picked === null ? 'Time ended' : 'Not quite'} · ${target?.english}` : s.phase === 'paused' ? 'Round paused' : s.phase === 'done' ? `${score} / ${KUN_ROUND} correct` : 'Eight prompts · six correct to complete';
   return <div ref={studio} className={`kk-studio${mode === 'train' && s.phase !== 'ready' ? ' kk-training-active' : ''}`}>
-    <header className="kk-header"><button className="kk-secondary" onClick={onBackToMap}>← Map</button><div><span className="kk-eyebrow">MOVEMENT · CULTURE · COORDINATION</span><h1>Kun Khmer <span className="khmer">គុនខ្មែរ</span></h1></div><span className="kk-badge">{record.seen.length}/7 explored{credential ? ' · Passport ✓' : ''}</span></header>
-    <nav className="kk-toolbar" aria-label="Training mode"><div className="kk-segment"><button aria-pressed={mode === 'learn'} onClick={() => switchMode('learn')}>01 · Explore techniques</button><button aria-pressed={mode === 'train'} onClick={() => switchMode('train')}>02 · Training challenge</button></div><button className="kk-secondary" aria-pressed={!muted} onClick={() => setMutedState(v => !v)}>Sound {muted ? 'off' : 'on'}</button></nav>
-    <div className="kk-layout">
+    <header className="kk-header"><button className="kk-secondary" onClick={onBackToMap}>← Map</button><div><span className="kk-eyebrow">MOVEMENT · CULTURE · COORDINATION</span><h1>Kun Khmer <span className="khmer">គុនខ្មែរ</span></h1></div><span className="kk-badge">{lesson ? `${KUN_MOVE_COUNT} moves` : `${record.seen.length}/7 explored`}{credential ? ' · Passport ✓' : ''}</span></header>
+    <nav className="kk-toolbar" aria-label="Training mode"><div className="kk-segment"><button aria-pressed={lesson} onClick={() => { switchMode('learn'); setLesson(true); }}>01 · Learn the moves</button><button aria-pressed={!lesson && mode === 'learn'} onClick={() => switchMode('learn')}>02 · Ring demo</button><button aria-pressed={!lesson && mode === 'train'} onClick={() => switchMode('train')}>03 · Challenge</button></div>{!lesson && <button className="kk-secondary" aria-pressed={!muted} onClick={() => setMutedState(v => !v)}>Sound {muted ? 'off' : 'on'}</button>}</nav>
+    {lesson ? <KunLearn ultra={quality === 'ultra'} onQuality={setQuality} /> : <div className="kk-layout">
       <div className="kk-stage">
         <Canvas shadows={ultra} dpr={ultra ? [1, 2] : [1, 1.25]} camera={{ position: [3.6, 2.7, 6.7], fov: 39 }}>
           <XR store={store}><XRSession changed={setInVR} tick={session.tick} pause={session.pause} />
@@ -189,7 +194,7 @@ export function KunKhmer({ onBackToMap }: { onBackToMap: () => void }) {
         {!localSaved && mode === 'learn' && <p role="status" className="kk-note">Device storage is unavailable; progress lasts for this visit.</p>}
         {vrSupported && <button className="kk-secondary kk-wide" onClick={() => { setVRError(''); store.enterVR().catch(() => setVRError('VR could not start. You can keep using the screen controls.')); }}>Enter VR</button>}{vrError && <p role="status">{vrError}</p>}
       </section>
-    </div>
+    </div>}
   </div>;
 }
 function TechniquePad({ selected, seen = [], disabled = false, onPick }: { selected?: string; seen?: string[]; disabled?: boolean; onPick: (m: KunMove) => void }) {
