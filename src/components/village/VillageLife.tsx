@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, InstancedMesh, Object3D } from 'three';
-import { houses, local, type VillageMode } from './layout';
+import { BUFFALO_LOOP, LANE, villageHouses, type VillageMode } from './layout';
 
 type Shape = 'box' | 'ball' | 'cone';
 /** Local ambient characters, not user avatars. Three instanced draw batches. */
@@ -32,10 +32,11 @@ export function VillageLife({ mode, paused }: { mode: VillageMode; paused: boole
     for (let i=0;i<7;i++) {
       const u = t*.043+i*Math.PI*2/7;
       const branch = i===6;
-      const x = branch ? .55*Math.sin(u) : 19*Math.cos(u);
-      const z = branch ? -7+5.5*Math.cos(u) : .66*Math.sin(u);
-      const dx = branch ? .55*Math.cos(u) : -19*Math.sin(u);
-      const dz = branch ? -5.5*Math.sin(u) : .66*Math.cos(u);
+      const laneMid = (LANE.z0+LANE.z1)/2, laneHalf = (LANE.z0-LANE.z1)/2-1.5;
+      const x = branch ? LANE.x+.55*Math.sin(u) : 28*Math.cos(u);
+      const z = branch ? laneMid+laneHalf*Math.cos(u) : .66*Math.sin(u);
+      const dx = branch ? .55*Math.cos(u) : -28*Math.sin(u);
+      const dz = branch ? -laneHalf*Math.sin(u) : .66*Math.cos(u);
       const stride = paused ? 0 : Math.sin(t*5.8+i)*.46;
       pose(x,z,Math.atan2(dx,dz),paused ? 0 : Math.abs(Math.sin(t*5.8+i))*.025);
       const shirt = ['#ac6540','#406f7a','#7b537c','#b49a51','#687948','#bd7a79','#537c79'][i];
@@ -55,7 +56,8 @@ export function VillageLife({ mode, paused }: { mode: VillageMode; paused: boole
     // Two buffalo follow separate loops beside the rice fields, away from homes/pond.
     for(let i=0;i<2;i++) {
       const u=t*.07+i*Math.PI;
-      pose(-9+3.2*Math.cos(u),15.5+1.05*Math.sin(u),Math.atan2(-3.2*Math.sin(u),1.05*Math.cos(u)));
+      const {x:bx,z:bz,rx,rz}=BUFFALO_LOOP;
+      pose(bx+rx*Math.cos(u),bz+rz*Math.sin(u),Math.atan2(-rx*Math.sin(u),rz*Math.cos(u)));
       add('ball',0,.96,0,.38,.44,.85,'#555953');
       add('ball',0,1.03,.85,.25,.28,.35,'#50534c');
       add('ball',0,.89,1.12,.23,.14,.22,'#777368');
@@ -71,10 +73,9 @@ export function VillageLife({ mode, paused }: { mode: VillageMode; paused: boole
     }
     // Chickens wander within the open side of four household yards.
     for(let i=0;i<4;i++) {
-      const h=houses[i*2];
+      const [yx,yz]=villageHouses[i*2].yard;
       const u=t*.3+i;
-      const p=local(h,-2.4+.35*Math.cos(u),1.5+.45*Math.sin(u));
-      pose(p.position[0],p.position[2],Math.atan2(-.35*Math.sin(u),.45*Math.cos(u))+(h.rotation??0));
+      pose(yx+.35*Math.cos(u),yz+.45*Math.sin(u),Math.atan2(-.35*Math.sin(u),.45*Math.cos(u)));
       const feather = i%2 ? '#e3ccb0' : '#966145';
       add('ball',0,.30,0,.16,.18,.23,feather);
       add('ball',0,.53,.16,.095,.105,.10,feather);

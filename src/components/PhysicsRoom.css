@@ -22,25 +22,25 @@
 }
 .phys-top > * { pointer-events: auto; }
 .phys-back {
-  background: rgba(10,20,35,.85);
-  border: 1px solid rgba(120,160,220,.3);
+  background: rgba(15,35,29,.85);
+  border: 1px solid rgba(111,179,95,.3);
   border-radius: 8px; padding: 6px 12px;
-  color: #a0c0e0; cursor: pointer; font: inherit; font-size: 13px;
+  color: #b5c8b8; cursor: pointer; font: inherit; font-size: 13px;
   backdrop-filter: blur(6px);
 }
 .phys-title {
-  color: #80b0d8; font-size: 14px; font-weight: 600;
-  text-shadow: 0 0 12px rgba(80,140,220,.3);
+  color: #8aa592; font-size: 14px; font-weight: 600;
+  text-shadow: 0 0 12px rgba(111,179,95,.3);
 }
 .phys-toggle {
   margin-left: auto;
-  background: rgba(10,20,35,.85);
-  border: 1px solid rgba(120,160,220,.2);
+  background: rgba(15,35,29,.85);
+  border: 1px solid rgba(111,179,95,.2);
   border-radius: 8px; padding: 5px 10px;
-  color: #90b0d0; cursor: pointer; font: inherit; font-size: 12px;
+  color: #b5c8b8; cursor: pointer; font: inherit; font-size: 12px;
   backdrop-filter: blur(6px);
 }
-.phys-toggle.on { border-color: rgba(80,160,255,.5); color: #80c0ff; }
+.phys-toggle.on { border-color: rgba(111,179,95,.5); color: #9fc58f; }
 
 /* ── Dock ──────────────────────────────────────────────────── */
 .phys-dock {
@@ -53,21 +53,21 @@
 .phys-dock > * { pointer-events: auto; }
 .phys-dock-tabs {
   display: flex; gap: 2px;
-  background: rgba(10,20,35,.85);
+  background: rgba(15,35,29,.85);
   border-radius: 10px 10px 0 0;
   padding: 4px 6px 0;
   backdrop-filter: blur(8px);
 }
 .phys-dock-tab {
-  background: none; border: none; color: #7090b0;
+  background: none; border: none; color: #8aa592;
   padding: 6px 14px; cursor: pointer; font: inherit; font-size: 12px;
   border-radius: 8px 8px 0 0;
   transition: color .15s, background .15s;
 }
-.phys-dock-tab.active { color: #80c0ff; background: rgba(60,120,200,.15); }
+.phys-dock-tab.active { color: #9fc58f; background: rgba(111,179,95,.15); }
 .phys-dock-row {
   display: flex; gap: 6px; overflow-x: auto;
-  background: rgba(10,20,35,.9);
+  background: rgba(15,35,29,.9);
   border-radius: 0 0 14px 14px;
   padding: 8px 12px;
   backdrop-filter: blur(10px);
@@ -81,18 +81,18 @@
   background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 10px; padding: 7px 12px;
-  color: #b0c8e0; cursor: pointer; font: inherit; font-size: 12px;
+  color: #b5c8b8; cursor: pointer; font: inherit; font-size: 12px;
   white-space: nowrap;
   transition: background .15s, border-color .15s;
 }
 .phys-station:hover { background: rgba(255,255,255,.1); }
-.phys-station.active { border-color: rgba(80,160,255,.5); background: rgba(40,80,160,.2); }
-.phys-station .check { color: #60c0ff; margin-left: 2px; }
+.phys-station.active { border-color: rgba(111,179,95,.5); background: rgba(111,179,95,.2); }
+.phys-station .check { color: #9fc58f; margin-left: 2px; }
 
 /* ── Scrim ─────────────────────────────────────────────────── */
 .phys-scrim {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,.45);
+  background: rgba(15,35,29,.45);
   z-index: 55;
   cursor: pointer;
   animation: phys-fade-in .2s ease-out;
@@ -102,13 +102,13 @@
 /* ── Panels (shared base) ──────────────────────────────────── */
 .phys-ui {
   position: fixed; z-index: 60;
-  background: rgba(12,22,38,.96);
-  border: 1px solid rgba(100,150,220,.2);
+  background: rgba(15,35,29,.96);
+  border: 1px solid rgba(111,179,95,.2);
   border-radius: 16px;
   overflow-y: auto; overflow-x: hidden;
   animation: phys-panel-in .25s ease-out;
   backdrop-filter: blur(12px);
-  scrollbar-width: thin; scrollbar-color: rgba(80,140,220,.3) transparent;
+  scrollbar-width: thin; scrollbar-color: rgba(111,179,95,.3) transparent;
 }
 @keyframes phys-panel-in {
   from { opacity: 0; transform: translateY(12px); }
@@ -120,7 +120,7 @@
   border-radius: 50%;
   width: 28px; height: 28px;
   display: flex; align-items: center; justify-content: center;
-  color: #90b0c8; cursor: pointer; font-size: 14px;
+  color: #b5c8b8; cursor: pointer; font-size: 14px;
   transition: background .15s;
 }
 .phys-x:hover { background: rgba(255,255,255,.15); }
@@ -135,18 +135,18 @@
 .phys-read-bar {
   display: flex; align-items: center; gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(100,150,220,.15);
+  border-bottom: 1px solid rgba(111,179,95,.15);
 }
-.phys-read-bar b { flex: 1; font-size: 15px; color: #80c0ff; }
+.phys-read-bar b { flex: 1; font-size: 15px; color: #9fc58f; }
 .phys-read-body { padding: 14px 16px; }
-.phys-read-body p { margin: 0 0 10px; line-height: 1.6; font-size: 14px; color: #a0bcd0; }
+.phys-read-body p { margin: 0 0 10px; line-height: 1.6; font-size: 14px; color: #b5c8b8; }
 
 /* ── Prompt (near a station) ───────────────────────────────── */
 .phys-prompt {
   position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 12px;
-  background: rgba(12,22,38,.92);
-  border: 1px solid rgba(80,140,220,.3);
+  background: rgba(15,35,29,.92);
+  border: 1px solid rgba(111,179,95,.3);
   border-radius: 14px; padding: 14px 20px;
   z-index: 70;
   backdrop-filter: blur(10px);
@@ -154,26 +154,26 @@
 }
 .phys-prompt-dismiss {
   position: absolute; top: 4px; right: 8px;
-  background: none; border: none; color: #6090b0; font-size: 14px;
+  background: none; border: none; color: #8aa592; font-size: 14px;
   cursor: pointer; padding: 2px 6px; line-height: 1;
 }
-.phys-prompt-dismiss:hover { color: #a0d0ff; }
+.phys-prompt-dismiss:hover { color: #9fc58f; }
 .phys-prompt-icon { font-size: 28px; }
-.phys-prompt-text b { display: block; font-size: 14px; color: #a0d0ff; }
-.phys-prompt-text span { font-size: 12px; color: #7090a8; }
+.phys-prompt-text b { display: block; font-size: 14px; color: #9fc58f; }
+.phys-prompt-text span { font-size: 12px; color: #8aa592; }
 .phys-interact {
-  background: rgba(40,90,180,.4);
-  border: 1px solid rgba(80,160,255,.5);
+  background: rgba(111,179,95,.4);
+  border: 1px solid rgba(111,179,95,.5);
   border-radius: 10px; padding: 8px 16px;
-  color: #a0d0ff; cursor: pointer; font: inherit; font-size: 13px;
+  color: #9fc58f; cursor: pointer; font: inherit; font-size: 13px;
   transition: background .15s;
 }
-.phys-interact:hover { background: rgba(40,90,180,.6); }
+.phys-interact:hover { background: rgba(111,179,95,.6); }
 .phys-interact:disabled { opacity: .4; cursor: default; }
 .phys-interact.ghost {
   background: rgba(255,255,255,.05);
   border-color: rgba(255,255,255,.15);
-  color: #90a8c0;
+  color: #b5c8b8;
 }
 
 /* ── Crosshair ─────────────────────────────────────────────── */
@@ -181,34 +181,34 @@
   position: fixed; top: 50%; left: 50%;
   width: 2px; height: 2px;
   margin: -1px 0 0 -1px;
-  background: rgba(180,210,255,.5);
+  background: rgba(111,179,95,.5);
   border-radius: 50%;
-  box-shadow: 0 0 4px rgba(100,160,255,.4);
+  box-shadow: 0 0 4px rgba(111,179,95,.4);
   z-index: 40; pointer-events: none;
 }
 
 /* ── Help overlay ──────────────────────────────────────────── */
 .phys-help {
   position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
-  background: rgba(12,22,38,.92);
-  border: 1px solid rgba(80,140,220,.3);
+  background: rgba(15,35,29,.92);
+  border: 1px solid rgba(111,179,95,.3);
   border-radius: 14px; padding: 16px 24px;
   z-index: 75;
   backdrop-filter: blur(10px);
   text-align: center;
   animation: phys-panel-in .3s ease-out;
 }
-.phys-help p { margin: 0; font-size: 13px; color: #7090a8; line-height: 1.5; }
+.phys-help p { margin: 0; font-size: 13px; color: #8aa592; line-height: 1.5; }
 .phys-help-grid {
   display: grid; grid-template-columns: auto 1fr;
-  gap: 6px 12px; text-align: left; font-size: 13px; color: #7090a8;
+  gap: 6px 12px; text-align: left; font-size: 13px; color: #8aa592;
 }
 .phys-key {
-  background: rgba(60,100,160,.25);
-  border: 1px solid rgba(80,140,220,.3);
+  background: rgba(111,179,95,.25);
+  border: 1px solid rgba(111,179,95,.3);
   border-radius: 5px; padding: 2px 8px;
   font-family: ui-monospace, monospace;
-  font-size: 12px; color: #90c0e8;
+  font-size: 12px; color: #b5c8b8;
   text-align: center;
 }
 
@@ -222,9 +222,9 @@
 .phys-machines-bar {
   display: flex; align-items: center; gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(100,150,220,.15);
+  border-bottom: 1px solid rgba(111,179,95,.15);
 }
-.phys-machines-bar b { flex: 1; font-size: 15px; color: #80c0ff; }
+.phys-machines-bar b { flex: 1; font-size: 15px; color: #9fc58f; }
 .phys-machines-tabs {
   display: flex; gap: 6px; padding: 10px 16px; flex-wrap: wrap;
 }
@@ -232,43 +232,43 @@
   background: rgba(255,255,255,.06);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 8px; padding: 6px 12px;
-  color: #b0c8e0; cursor: pointer; font: inherit; font-size: 12px;
+  color: #b5c8b8; cursor: pointer; font: inherit; font-size: 12px;
   transition: all .15s;
 }
 .phys-chip:hover { background: rgba(255,255,255,.12); }
 .phys-chip.on {
-  background: rgba(40,80,160,.3);
-  border-color: rgba(80,160,255,.5);
-  color: #80c0ff;
+  background: rgba(111,179,95,.3);
+  border-color: rgba(111,179,95,.5);
+  color: #9fc58f;
 }
 .phys-machine-detail {
   padding: 12px 16px;
 }
-.phys-machine-detail h3 { margin: 0 0 8px; font-size: 16px; color: #a0d0ff; }
-.phys-machine-detail p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #90b0c8; }
+.phys-machine-detail h3 { margin: 0 0 8px; font-size: 16px; color: #9fc58f; }
+.phys-machine-detail p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #b5c8b8; }
 .phys-machine-info {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 8px; margin: 12px 0;
 }
 .phys-info-card {
-  background: rgba(40,60,100,.2);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(111,179,95,.2);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px; padding: 10px;
 }
-.phys-info-card label { font-size: 11px; color: #6080a0; display: block; margin-bottom: 4px; }
-.phys-info-card b { font-size: 14px; color: #a0d0ff; }
+.phys-info-card label { font-size: 11px; color: #8aa592; display: block; margin-bottom: 4px; }
+.phys-info-card b { font-size: 14px; color: #9fc58f; }
 .phys-ma-demo {
-  background: rgba(40,60,100,.15);
-  border: 1px solid rgba(80,140,220,.1);
+  background: rgba(111,179,95,.15);
+  border: 1px solid rgba(111,179,95,.1);
   border-radius: 10px; padding: 12px 16px; margin-top: 10px;
 }
-.phys-ma-demo label { font-size: 12px; color: #6080a0; display: block; margin-bottom: 6px; }
-.phys-ma-demo input[type="range"] { width: 100%; accent-color: #4090e0; }
+.phys-ma-demo label { font-size: 12px; color: #8aa592; display: block; margin-bottom: 6px; }
+.phys-ma-demo input[type="range"] { width: 100%; accent-color: #8aa592; }
 .phys-ma-result {
   display: flex; gap: 16px; margin-top: 8px; font-size: 13px;
 }
-.phys-ma-result span { color: #90b0c8; }
-.phys-ma-result b { color: #80c0ff; }
+.phys-ma-result span { color: #b5c8b8; }
+.phys-ma-result b { color: #9fc58f; }
 
 /* Generic experiment panel - reused for all panels */
 .phys-panel {
@@ -278,16 +278,16 @@
 .phys-panel-bar {
   display: flex; align-items: center; gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(100,150,220,.15);
+  border-bottom: 1px solid rgba(111,179,95,.15);
 }
-.phys-panel-bar b { flex: 1; font-size: 15px; color: #80c0ff; }
+.phys-panel-bar b { flex: 1; font-size: 15px; color: #9fc58f; }
 .phys-panel-body { padding: 14px 16px; }
-.phys-panel-body p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #90b0c8; }
+.phys-panel-body p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #b5c8b8; }
 
 /* SVG graph area */
 .phys-graph {
-  background: rgba(10,20,40,.5);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(15,35,29,.5);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px;
   padding: 8px;
   margin: 10px 0;
@@ -300,40 +300,40 @@
 }
 .phys-controls label {
   display: flex; flex-direction: column; gap: 4px;
-  font-size: 12px; color: #6080a0; flex: 1; min-width: 120px;
+  font-size: 12px; color: #8aa592; flex: 1; min-width: 120px;
 }
-.phys-controls input[type="range"] { width: 100%; accent-color: #4090e0; }
-.phys-controls b { color: #80c0ff; font-size: 13px; }
+.phys-controls input[type="range"] { width: 100%; accent-color: #8aa592; }
+.phys-controls b { color: #9fc58f; font-size: 13px; }
 
 /* Result card */
 .phys-result {
-  background: rgba(30,50,80,.3);
-  border: 1px solid rgba(80,140,220,.2);
+  background: rgba(111,179,95,.3);
+  border: 1px solid rgba(111,179,95,.2);
   border-radius: 10px; padding: 10px 14px;
   margin: 10px 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: 8px;
 }
 .phys-result-item { text-align: center; }
-.phys-result-item label { font-size: 11px; color: #6080a0; display: block; }
-.phys-result-item b { font-size: 15px; color: #a0d0ff; }
+.phys-result-item label { font-size: 11px; color: #8aa592; display: block; }
+.phys-result-item b { font-size: 15px; color: #9fc58f; }
 
 /* Newton's law cards */
 .phys-law-card {
-  background: rgba(30,50,80,.25);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(111,179,95,.25);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 12px; padding: 14px;
   margin-bottom: 10px;
 }
-.phys-law-card h4 { margin: 0 0 6px; color: #80c0ff; font-size: 14px; }
-.phys-law-card .statement { font-style: italic; color: #a0c0d8; font-size: 13px; margin: 0 0 8px; }
-.phys-law-card p { margin: 0 0 6px; font-size: 13px; color: #90b0c8; line-height: 1.5; }
-.phys-law-card code { color: #60d0ff; background: rgba(40,80,160,.2); padding: 2px 8px; border-radius: 4px; font-size: 14px; }
+.phys-law-card h4 { margin: 0 0 6px; color: #9fc58f; font-size: 14px; }
+.phys-law-card .statement { font-style: italic; color: #b5c8b8; font-size: 13px; margin: 0 0 8px; }
+.phys-law-card p { margin: 0 0 6px; font-size: 13px; color: #b5c8b8; line-height: 1.5; }
+.phys-law-card code { color: #9fc58f; background: rgba(111,179,95,.2); padding: 2px 8px; border-radius: 4px; font-size: 14px; }
 
 /* Circuit diagram */
 .phys-circuit-diagram {
-  background: rgba(10,20,40,.5);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(15,35,29,.5);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px;
   padding: 12px;
   margin: 10px 0;
@@ -343,8 +343,8 @@
 
 /* Wave visualization */
 .phys-wave-box {
-  background: rgba(10,20,40,.5);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(15,35,29,.5);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px;
   padding: 8px;
   margin: 10px 0;
@@ -353,8 +353,8 @@
 
 /* Pendulum visualization */
 .phys-pendulum-box {
-  background: rgba(10,20,40,.5);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(15,35,29,.5);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px;
   padding: 8px;
   margin: 10px 0;
@@ -363,8 +363,8 @@
 
 /* Slope diagram */
 .phys-slope-box {
-  background: rgba(10,20,40,.5);
-  border: 1px solid rgba(80,140,220,.15);
+  background: rgba(15,35,29,.5);
+  border: 1px solid rgba(111,179,95,.15);
   border-radius: 10px;
   padding: 12px;
   margin: 10px 0;
@@ -373,8 +373,8 @@
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 6px; margin-top: 10px; font-size: 13px;
 }
-.phys-force-list span { color: #6080a0; }
-.phys-force-list b { color: #a0d0ff; }
+.phys-force-list span { color: #8aa592; }
+.phys-force-list b { color: #9fc58f; }
 .phys-verdict {
   text-align: center; padding: 8px;
   border-radius: 8px; margin-top: 10px; font-size: 14px;
@@ -383,53 +383,53 @@
 .phys-verdict.stays { background: rgba(60,160,100,.2); color: #70e0a0; }
 
 /* Quiz section */
-.phys-quiz { padding: 12px 16px; border-top: 1px solid rgba(100,150,220,.1); }
-.phys-quiz h4 { margin: 0 0 10px; color: #6090b0; font-size: 13px; }
+.phys-quiz { padding: 12px 16px; border-top: 1px solid rgba(111,179,95,.1); }
+.phys-quiz h4 { margin: 0 0 10px; color: #8aa592; font-size: 13px; }
 .phys-quiz-q { margin-bottom: 12px; }
-.phys-quiz-q p { margin: 0 0 6px; font-size: 13px; color: #a0bcd0; }
+.phys-quiz-q p { margin: 0 0 6px; font-size: 13px; color: #b5c8b8; }
 .phys-quiz-opts { display: flex; flex-wrap: wrap; gap: 6px; }
 .phys-quiz-opts button {
   background: rgba(255,255,255,.06);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 8px; padding: 6px 12px;
-  color: #b0c8e0; cursor: pointer; font: inherit; font-size: 12px;
+  color: #b5c8b8; cursor: pointer; font: inherit; font-size: 12px;
   transition: all .15s;
 }
 .phys-quiz-opts button:hover:not(:disabled) { background: rgba(255,255,255,.12); }
-.phys-quiz-opts button.right { background: rgba(40,160,80,.3); border-color: rgba(60,200,100,.5); color: #70e0a0; }
+.phys-quiz-opts button.right { background: rgba(40,160,80,.3); border-color: rgba(111,179,95,.5); color: #70e0a0; }
 .phys-quiz-opts button.wrong { background: rgba(200,60,60,.2); border-color: rgba(220,80,80,.4); color: #e08080; }
-.phys-quiz-why { font-size: 12px; color: #7090a8; margin: 6px 0 0; }
+.phys-quiz-why { font-size: 12px; color: #8aa592; margin: 6px 0 0; }
 
 /* Safety quiz */
 .phys-safety {
   position: fixed; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(8,16,28,.95);
+  background: rgba(15,35,29,.95);
   z-index: 100;
 }
 .phys-safety-card {
-  background: rgba(12,22,38,.98);
-  border: 1px solid rgba(80,140,220,.3);
+  background: rgba(15,35,29,.98);
+  border: 1px solid rgba(111,179,95,.3);
   border-radius: 18px;
   width: min(480px, 92vw);
   max-height: 85vh;
   overflow-y: auto;
   padding: 24px;
 }
-.phys-safety-card h2 { margin: 0 0 16px; color: #80c0ff; font-size: 20px; }
-.phys-safety-card p { font-size: 14px; color: #90b0c8; line-height: 1.5; }
+.phys-safety-card h2 { margin: 0 0 16px; color: #9fc58f; font-size: 20px; }
+.phys-safety-card p { font-size: 14px; color: #b5c8b8; line-height: 1.5; }
 
 /* Badge toast */
 .phys-badge-toast {
   position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 12px;
-  background: rgba(12,22,38,.96);
-  border: 1px solid rgba(80,200,120,.4);
+  background: rgba(15,35,29,.96);
+  border: 1px solid rgba(111,179,95,.4);
   border-radius: 14px; padding: 14px 20px;
   z-index: 95;
   backdrop-filter: blur(10px);
   animation: phys-badge-in .4s ease-out;
-  box-shadow: 0 4px 24px rgba(60,180,100,.15);
+  box-shadow: 0 4px 24px rgba(111,179,95,.15);
 }
 @keyframes phys-badge-in {
   from { opacity: 0; transform: translateX(-50%) translateY(-16px); }
@@ -443,8 +443,8 @@
   margin-bottom: 4px;
 }
 .circuit-grid {
-  background: rgba(10,20,40,.4);
-  border: 1px solid rgba(60,100,160,.25);
+  background: rgba(15,35,29,.4);
+  border: 1px solid rgba(111,179,95,.25);
   border-radius: 8px;
   padding: 6px;
   overflow-x: auto;

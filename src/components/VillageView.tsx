@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { ExploreControls as OrbitControls } from './ExploreControls';
 import { Html } from '@react-three/drei';
@@ -7,7 +7,7 @@ import { VillageAssets } from './village/VillageAssets';
 import { VillageLife } from './village/VillageLife';
 import { VillageNight } from './village/VillageNight';
 import { HouseholdPlacements, VillageHousehold } from './village/VillageHousehold';
-import { detectVillageMode, type VillageMode } from './village/layout';
+import { detectVillageMode, inVisitHouse, VISIT_HOUSE, type VillageMode } from './village/layout';
 import './village/village.css';
 class AssetBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -17,15 +17,18 @@ class AssetBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 const VIEWS = {
-  overview: { camera: [29,22,34], target: [0,1,-2] },
-  house: { camera: [-2,4.5,1], target: [-8,2,-7] },
-  wat: { camera: [12,7,-7], target: [0,2,-18] },
-  fields: { camera: [0,8,30], target: [-10,0,20] },
-  veranda: { camera: [-8,3.1,-5.9], target: [-8,2.6,-8] },
-  inside: { camera: [-8,3.0,-7.5], target: [-8,2.2,-8.6] },
+  overview: { camera: [40,31,48], target: [0,1,-3] },
+  // House & yard, veranda and inside all visit the same house (VISIT_HOUSE: the one with a porch).
+  house: { camera: [VISIT_HOUSE.placement.position[0]-9,5.5,2.5], target: inVisitHouse(-2.5,.6,1.2) },
+  wat: { camera: [1.2,5.5,-3], target: [0,4,-34] },
+  fields: { camera: [2,11,46], target: [-12,0,27] },
+  // Standing on the porch by the hall door, looking out over the railing to the yard and the road.
+  veranda: { camera: inVisitHouse(-3.1,1.55,1.1), target: inVisitHouse(-7.5,-.6,1.9) },
+  // Just inside the double door, looking across the hall to the household things along the north wall.
+  inside: { camera: inVisitHouse(-1.6,1.5,0.9), target: inVisitHouse(1.0,.35,-2.0) },
 } as const;
 type View = keyof typeof VIEWS;
-const INITIAL_CAMERA = { position: [29,22,34] as [number,number,number], fov:48 };
+const INITIAL_CAMERA = { position: [40,31,48] as [number,number,number], fov:48 };
 function Scene({ mode, view, night, paused, onXR }: { mode: VillageMode; view: View; night: boolean; paused: boolean; onXR: (active: boolean) => void }) {
   const inXR = useXR(s => s.session != null);
   const effective = inXR ? 'ultra' : mode;
@@ -42,16 +45,16 @@ function Scene({ mode, view, night, paused, onXR }: { mode: VillageMode; view: V
   }, [camera,view,inXR]);
   return <>
     <color attach="background" args={[night?'#0c172d':'#d9e3da']} />
-    <fog attach="fog" args={[night?'#0c172d':'#d9e3da',48,105]} />
+    <fog attach="fog" args={[night?'#0c172d':'#d9e3da',70,150]} />
     <hemisphereLight args={[night?'#94aedd':'#fff2d5',night?'#303b49':'#66734b',night?.7:1.6]} />
-    <directionalLight position={[15,27,12]} color={night?'#a5bcf1':'#fff8e8'} intensity={night?.65:2.4} castShadow={effective === 'ultra'} shadow-mapSize={[2048,2048]} shadow-camera-left={-33} shadow-camera-right={33} shadow-camera-top={33} shadow-camera-bottom={-33} shadow-camera-far={100} shadow-normalBias={.05} />
+    <directionalLight position={[22,40,18]} color={night?'#a5bcf1':'#fff8e8'} intensity={night?.65:2.4} castShadow={effective === 'ultra'} shadow-mapSize={[2048,2048]} shadow-camera-left={-46} shadow-camera-right={46} shadow-camera-top={46} shadow-camera-bottom={-46} shadow-camera-far={130} shadow-normalBias={.05} />
     <VillageNight night={night} />
     <VillageLife mode={effective} paused={paused} />
     <AssetBoundary><HouseholdPlacements mode={effective}/></AssetBoundary>
-    <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><circleGeometry args={[65,64]} /><meshStandardMaterial color="#89905c" roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><circleGeometry args={[95,64]} /><meshStandardMaterial color="#89905c" roughness={1} /></mesh>
     <AssetBoundary key={effective}><Suspense fallback={<Html center><div role="status" className="village-loading">Loading village…</div></Html>}><VillageAssets mode={effective} /></Suspense></AssetBoundary>
     <XROrigin position={[0,0,-1]} />
-    {!inXR && <OrbitControls key={view} makeDefault target={[...VIEWS[view].target]} minDistance={(view==='inside'||view==='veranda')?.3:3} maxDistance={view==='inside'?2:65} maxPolarAngle={Math.PI/2.06} enableDamping />}
+    {!inXR && <OrbitControls key={view} makeDefault target={[...VIEWS[view].target]} minDistance={(view==='inside'||view==='veranda')?.3:3} maxDistance={view==='inside'?4:95} maxPolarAngle={Math.PI/2.06} enableDamping />}
   </>;
 }
 export function VillageView({ onBackToMap }: { onBackToMap: () => void }) {
@@ -63,6 +66,14 @@ export function VillageView({ onBackToMap }: { onBackToMap: () => void }) {
   const [vrError,setVrError] = useState('');
   const [night,setNight] = useState(false);
   const [household,setHousehold] = useState(false);
+  // The guide can be tucked away to see the village; remembered between visits.
+  const [guideOpen,setGuideOpen] = useState(() => { try { return localStorage.getItem('village-guide') !== 'hidden'; } catch { return true; } });
+  const guideShow = useRef<HTMLButtonElement>(null);
+  const guideHide = useRef<HTMLButtonElement>(null);
+  const guideToggled = useRef(false);
+  const toggleGuide = (open: boolean) => { guideToggled.current = true; setGuideOpen(open); try { localStorage.setItem('village-guide', open ? 'shown' : 'hidden'); } catch { /* private mode */ } };
+  // Keep keyboard focus on the control that replaced the one just pressed.
+  useEffect(() => { if (guideToggled.current) (guideOpen ? guideHide : guideShow).current?.focus(); }, [guideOpen]);
   const [paused,setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     let alive = true;
@@ -86,7 +97,11 @@ export function VillageView({ onBackToMap }: { onBackToMap: () => void }) {
       </div>
       {vrSupported && <button onClick={() => { setVrError(''); store.enterVR().catch(() => setVrError('VR could not start. Please try again.')); }}>Enter VR</button>}
     </header>
-    <section className="village-guide" aria-label="Explore village">
+    {!guideOpen && <button ref={guideShow} className="village-guide-show" aria-expanded={false} aria-controls="village-guide" onClick={() => toggleGuide(true)}>
+      <span aria-hidden="true">☰</span> Views
+    </button>}
+    <section id="village-guide" className="village-guide" aria-label="Explore village" hidden={!guideOpen}>
+      <button ref={guideHide} className="village-guide-hide" aria-expanded={true} aria-controls="village-guide" aria-label="Hide the guide" onClick={() => toggleGuide(false)}>Hide <span aria-hidden="true">↙</span></button>
       <span className="village-eyebrow">EXPLORE EVERYDAY SPACES</span>
       <h1>{view === 'inside' ? 'Inside the household.' : view === 'veranda' ? 'On the veranda.' : view === 'house' ? 'A house, a courtyard, a home.' : view === 'wat' ? 'The village gathering place.' : view === 'fields' ? 'At the edge of the village.' : 'Follow the road home.'}</h1>
       <p>Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan.</p>

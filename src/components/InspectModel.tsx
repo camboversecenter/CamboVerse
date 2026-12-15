@@ -23,6 +23,8 @@ export interface Inspect {
   closeUp?: boolean;
   /** Objects with the headset layer (`lifeVR.ts`): true size, and held if light. */
   vr?: { size: VRSize; grab: boolean; resetKey: number };
+  /** Reports where the fitted object really sits, so the camera can aim at its middle. */
+  onFit?: (fit: { closeUp: boolean; bottom: number; height: number }) => void;
 }
 
 /** Split a merged builder mesh into one mesh per piece, named by its index. */
@@ -51,7 +53,7 @@ const meshName = (o: Object3D) => (o.name.startsWith('KI3D_') || /^\d+$/.test(o.
 /** One object standing in its setting, lighting up the chosen part. */
 export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }) {
   const { scene } = useGLTF(url, false, true);
-  const { artifactId, parts, partId, onPick, closeUp } = inspect;
+  const { artifactId, parts, partId, onPick, closeUp, onFit } = inspect;
   const inVR = useXR(s => s.session != null && s.mode === 'immersive-vr');
   const vr = inVR ? inspect.vr : undefined;
   const root = useRef<Group>(null);
@@ -72,12 +74,12 @@ export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }
     holder.updateMatrixWorld(true);
     return { object: holder, box: new Box3().setFromObject(holder) };
   }, [scene, artifactId]);
-  const { scale, position } = useMemo(() => {
-    if (vr) return vrPlacement(box, vr.size, inspect.lift);
+  const { scale, position, height } = useMemo(() => {
+    if (vr) return { ...vrPlacement(box, vr.size, inspect.lift), height: null };
     const size = box.getSize(new Vector3());
     const centre = box.getCenter(new Vector3());
     const scale = Math.min(display / Math.max(size.x, size.y, size.z), 6.2 / size.y);
-    return { scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
+    return { scale, height: size.y * scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
   }, [box, display, lift, inspect.lift, vr?.size]);
 
   // Pick it up with a grip; it stays where it is let go until Reset.
@@ -87,6 +89,9 @@ export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }
     root.current?.quaternion.identity();
     root.current?.scale.setScalar(scale);
   }, [position, scale, vr?.resetKey]);
+
+  // In a headset the visitor is the camera, so only the screen view needs aiming.
+  useEffect(() => { if (height !== null) onFit?.({ closeUp: !!closeUp, bottom: position[1], height }); }, [onFit, closeUp, position, height]);
 
   useEffect(() => {
     const chosen = parts.find(p => p.id === partId);

@@ -11,6 +11,3 @@
 .explore-camera-modes button, .explore-camera-directions button { flex:1; }
 .explore-camera-hide { width:100%; }
 canvas:focus-visible { outline:3px solid #e6c96e; outline-offset:-3px; }
-/* Object pages keep Normal/Ultra in this corner: sit below them. */
-.object-viewer .explore-camera { top:116px !important; }
-.object-viewer .explore-camera-panel { max-height:max(90px,calc(60dvh - 184px)) !important; }

@@ -1,11 +1,11 @@
 .kl-stage { background: #bfc1be; }
 .kl-stage .kk-segment button, .kl-speed button { min-height: 44px; }
-.kl-key { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: #17242be8; color: #e6e8e0; font-size: 12px; pointer-events: none; }
+.kl-key { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: var(--cv-glass, #0f231de8); color: #e6e8e0; font-size: 12px; pointer-events: none; }
 .kl-key span { display: flex; align-items: center; gap: 6px; }
 .kl-key i { width: 11px; height: 11px; border-radius: 50%; }
 .kl-right { background: #dc5f52; }
 .kl-left { background: #6490dd; }
-.kl-key b { padding-left: 14px; border-left: 1px solid #53615f; color: #f0dcae; font-weight: 650; }
+.kl-key b { padding-left: 14px; border-left: 1px solid var(--cv-line-strong, #4f6f5c); color: #f0dcae; font-weight: 650; }
 
 .kl-panel .kk-eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .kl-panel h2 { margin: 8px 0 4px; font-size: 27px; line-height: 1.5; color: #f0dcae; }
@@ -18,15 +18,15 @@
 .kl-speed button { padding-inline: 6px; white-space: nowrap; }
 
 .kl-sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 22px; }
-.kl-sets button { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 58px; padding: 7px 9px; border: 1px solid #445b5e; border-radius: 10px; background: #253940; color: #c3cec9; font-size: 12px; text-align: left; }
+.kl-sets button { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 58px; padding: 7px 9px; border: 1px solid var(--cv-line, #2f5546); border-radius: 10px; background: var(--cv-raised, #1d3d31); color: var(--cv-muted, #b5c8b8); font-size: 12px; text-align: left; }
 .kl-sets .khmer { color: #e3cc9c; font-size: 14px; line-height: 1.5; }
-.kl-sets button[aria-pressed="true"], .kl-moves button[aria-pressed="true"] { border-color: #d6be88; background: #40504c; color: #fff; }
+.kl-sets button[aria-pressed="true"], .kl-moves button[aria-pressed="true"] { border-color: #d6be88; background: #355b49; color: #fff; }
 .kl-moves { display: grid; gap: 5px; margin: 12px 0 0; padding: 0; list-style: none; }
-.kl-moves button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 7px 12px; border: 1px solid transparent; border-radius: 10px; background: #22343b; color: #c3cec9; font-size: 12.5px; line-height: 1.4; text-align: left; }
-.kl-moves button:hover { background: #2c434a; }
-.kl-moves b { width: 14px; flex: none; color: #97a9ac; font-size: 13px; text-align: center; }
+.kl-moves button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 7px 12px; border: 1px solid transparent; border-radius: 10px; background: var(--cv-raised, #1d3d31); color: var(--cv-muted, #b5c8b8); font-size: 12.5px; line-height: 1.4; text-align: left; }
+.kl-moves button:hover { background: #26493b; }
+.kl-moves b { width: 14px; flex: none; color: var(--cv-faint, #8aa592); font-size: 13px; text-align: center; }
 .kl-moves .khmer { display: block; color: #e3cc9c; font-size: 15px; line-height: 1.6; }
-.kl-draft { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid #d6be88; background: #2a3a3a; color: #dbe2dc; font-size: 13px; line-height: 1.6; }
+.kl-draft { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid #d6be88; background: var(--cv-raised, #1d3d31); color: #dbe2dc; font-size: 13px; line-height: 1.6; }
 
 @media (max-width: 800px) {
   .kl-stage .kk-stage-tools { top: 4px; }

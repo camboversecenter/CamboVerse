@@ -1,7 +1,7 @@
 /* ── In-room detail overlay ─────────────────────────────── */
 .bio-detail-overlay {
   position: fixed; inset: 0;
-  background: rgba(6,16,22,.96);
+  background: rgba(15,35,29,.96);
   z-index: 80;
   animation: bio-fadein-flat .25s ease-out;
 }
@@ -23,23 +23,23 @@
 .bio-detail-panel {
   flex: 0 0 340px; width: 340px;
   display: flex; flex-direction: column;
-  background: rgba(10,24,32,.98);
-  border-left: 1px solid rgba(80,200,170,.15);
+  background: rgba(15,35,29,.98);
+  border-left: 1px solid rgba(111,179,95,.15);
   overflow: hidden;
 }
 .bio-detail-header {
   padding: 16px 20px 10px;
-  border-bottom: 1px solid rgba(80,200,170,.1);
+  border-bottom: 1px solid rgba(111,179,95,.1);
 }
 .bio-detail-header h2 { font-size: 16px; margin: 8px 0 0; }
 .bio-detail-back {
   font-size: 12px; padding: 6px 12px;
   background: rgba(40,90,80,.6);
-  border-color: rgba(80,200,170,.3);
+  border-color: rgba(111,179,95,.3);
 }
-.bio-detail-back:hover { background: #266b61; }
+.bio-detail-back:hover { background: #2f5546; }
 .bio-detail-tabs {
-  display: flex; gap: 0; border-bottom: 1px solid rgba(80,200,170,.1);
+  display: flex; gap: 0; border-bottom: 1px solid rgba(111,179,95,.1);
 }
 .bio-detail-tabs button {
   flex: 1; border: none; border-radius: 0;
@@ -51,13 +51,13 @@
 }
 .bio-detail-tabs button:hover { color: #b0d4cc; }
 .bio-detail-tabs button.active {
-  color: #7ff0c4; border-bottom-color: #7ff0c4;
+  color: #9fc58f; border-bottom-color: #9fc58f;
 }
 .bio-detail-scroll {
   flex: 1; overflow-y: auto; padding: 14px 18px;
 }
 .bio-detail-scroll::-webkit-scrollbar { width: 5px; }
-.bio-detail-scroll::-webkit-scrollbar-thumb { background: rgba(80,220,170,.3); border-radius: 3px; }
+.bio-detail-scroll::-webkit-scrollbar-thumb { background: rgba(111,179,95,.3); border-radius: 3px; }
 .bio-detail-layers {
   display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px;
 }
@@ -65,7 +65,7 @@
   font-size: 11px; padding: 5px 10px; min-height: 30px;
 }
 .bio-detail-layers button.active {
-  background: #266b61; border-color: #75c6b1;
+  background: #2f5546; border-color: #9fc58f;
 }
 .bio-detail-part-name {
   font-size: 15px; margin-bottom: 6px;
@@ -74,7 +74,7 @@
   font-size: 10px; color: #6a7a7a; font-style: italic;
 }
 .bio-detail-blurb {
-  font-size: 12px; line-height: 1.55; color: #b0cdd8; margin: 0 0 10px;
+  font-size: 12px; line-height: 1.55; color: #b5c8b8; margin: 0 0 10px;
 }
 .bio-detail-scale {
   font-size: 12px; color: #8eb8b0; margin: 0 0 10px;
@@ -85,21 +85,21 @@
 .bio-detail-actions button {
   font-size: 11px; padding: 6px 10px; min-height: 32px;
 }
-.bio-detail-actions button.active { background: #266b61; border-color: #75c6b1; }
+.bio-detail-actions button.active { background: #2f5546; border-color: #9fc58f; }
 .bio-detail-chips {
   display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px;
 }
 .bio-detail-chips button {
   font-size: 10px; padding: 4px 8px; min-height: 28px;
 }
-.bio-detail-chips button.active { background: #266b61; border-color: #75c6b1; }
+.bio-detail-chips button.active { background: #2f5546; border-color: #9fc58f; }
 .bio-detail-hint {
   font-size: 12px; color: #7aa8a0; font-style: italic;
   margin: 10px 0 0; line-height: 1.5;
 }
 .bio-detail-disclaimer {
   font-size: 10px; color: #5a7a7a; padding: 10px 18px;
-  border-top: 1px solid rgba(80,200,170,.08);
+  border-top: 1px solid rgba(111,179,95,.08);
   margin: 0;
 }
 
@@ -115,7 +115,7 @@
 .bio-detail-why {
   font-size: 11px; color: #8eb8b0; margin: 6px 0 0;
   padding: 8px; border-radius: 8px;
-  background: rgba(80,200,170,.06);
+  background: rgba(111,179,95,.06);
   line-height: 1.5;
 }
 
@@ -123,5 +123,5 @@
 @media (max-width: 760px) {
   .bio-detail-layout { flex-direction: column; }
   .bio-detail-viewport { flex: 1 1 45%; min-height: 35vh; }
-  .bio-detail-panel { flex: 1 1 55%; width: 100%; border-left: none; border-top: 1px solid rgba(80,200,170,.15); }
+  .bio-detail-panel { flex: 1 1 55%; width: 100%; border-left: none; border-top: 1px solid rgba(111,179,95,.15); }
 }

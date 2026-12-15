@@ -2,7 +2,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNo
 import { Canvas } from '@react-three/fiber';
 import { ExploreControls as OrbitControls } from '../ExploreControls';
 import { useGLTF, Center, Html } from '@react-three/drei';
-import type { VillageMode } from './layout';
+import { inVisitHouse, VISIT_HOUSE, type VillageMode } from './layout';
 export const HOUSEHOLD = [
  ['water-jar','Water jar','A vessel for storing water. Think about where a household obtains water and how it carries it home.'],
  ['basket-study','Basket','A container for carrying or storing goods. This plain shape is a placeholder for a locally reviewed weaving pattern.'],
@@ -20,10 +20,12 @@ function ObjectModel({id,mode}:{id:string;mode:VillageMode}){
  const copy=useMemo(()=>scene.clone(true),[scene]);
  return <primitive object={copy} dispose={null}/>;
 }
+/** The five objects stand on the hall floor of the visited house, in a row along its north wall. */
 export function HouseholdPlacements({mode}:{mode:VillageMode}){
- return <Suspense fallback={null}><group position={[-8,1.84,-7.5]}>
- {HOUSEHOLD.map(([id],i)=><group key={id} position={[-1+i*.48,0,0]} scale={.45}><ObjectModel id={id} mode={mode}/></group>)}
- </group></Suspense>;
+ const rotation=VISIT_HOUSE.placement.rotation??0;
+ return <Suspense fallback={null}>
+ {HOUSEHOLD.map(([id],i)=><group key={id} position={inVisitHouse(.05+i*.48,0,-2.25)} rotation={[0,rotation,0]} scale={.45}><ObjectModel id={id} mode={mode}/></group>)}
+ </Suspense>;
 }
 export function VillageHousehold({mode,onClose}:{mode:VillageMode;onClose:()=>void}){
  const [item,setItem]=useState(0);const [tab,setTab]=useState<'objects'|'story'|'activity'>('objects');

@@ -1,24 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { drawYantra, YANTRAS } from "../sakyant";
+import { useEffect, useRef, useState } from "react";
 import { claimCredential } from "../lib/identity";
 import { makePostcard } from "../lib/postcard";
-import { useYantraArtwork } from "./useYantraArtwork";
 
 /**
  * Preview a yant on your own skin. The front camera runs a live feed and the
- * chosen yant is composited on top as "ink" (multiply blend) drag to place it,
+ * chosen yantra's traced lines are composited on top as black ink (multiply
+ * blend): drag to place it,
  * and use the sliders to size and rotate. No camera? A faux-skin panel stands in
  * so the preview still works. Everything runs on-device: nothing is uploaded,
  * and the snapshot is yours to keep. A preview is not a real Sak Yant the hub
  * points you to a genuine master to receive a blessed one.
  */
-const INKS = [
-  { id: "black", label: "Black", color: "#1a1512" },
-  { id: "red", label: "Red", color: "#7c1f16" },
-];
+/** A yantra to preview: `key` names it in the try-on stamp, `src` is its black-on-white line image. */
+export interface TryOnYantra { key: string; name: string; src: string }
 
-export function SakYantTryOn({ yantraId, onClose, initialInk = 0 }: { yantraId: string; onClose: () => void; initialInk?: number }) {
-  const [inkI, setInkI] = useState(initialInk);
+export function SakYantTryOn({ yantra, onClose }: { yantra: TryOnYantra; onClose: () => void }) {
   const [scale, setScale] = useState(0.5);
   const [rot, setRot] = useState(0);
   const [hasCam, setHasCam] = useState<boolean | null>(false);
@@ -37,23 +33,35 @@ export function SakYantTryOn({ yantraId, onClose, initialInk = 0 }: { yantraId: 
   scaleRef.current = scale;
   rotRef.current = rot;
 
-  const ink = INKS[inkI].color;
-  const {ready:artReady,error:artError,retry:retryArt}=useYantraArtwork(yantraId);
-
-  // Pre-render the yant to a transparent decal canvas (re-made when it changes).
-  const decal = useMemo(() => {
-    const d = document.createElement("canvas");
-    d.width = 512;
-    d.height = 512;
-    const ctx = d.getContext("2d");
-    if (ctx && artReady) {
-      ctx.translate(256, 256);
-      drawYantra(ctx, yantraId, 470, ink);
-    }
-    return d;
-  }, [yantraId, ink, artReady]);
-  const decalRef = useRef(decal);
-  decalRef.current = decal;
+  // Load the line image into a square decal canvas. White paper is neutral
+  // under the multiply blend below, so only the black lines show as ink.
+  const decalRef = useRef<HTMLCanvasElement>(document.createElement("canvas"));
+  const [artReady, setArtReady] = useState(false);
+  const [artError, setArtError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setArtReady(false); setArtError(false);
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      if (!live) return;
+      const d = document.createElement("canvas");
+      d.width = d.height = 768;
+      const ctx = d.getContext("2d");
+      if (ctx) {
+        const k = 740 / Math.max(img.naturalWidth, img.naturalHeight);
+        const w = img.naturalWidth * k, h = img.naturalHeight * k;
+        ctx.drawImage(img, (768 - w) / 2, (768 - h) / 2, w, h);
+      }
+      decalRef.current = d;
+      setArtReady(true);
+    };
+    img.onerror = () => { if (live) setArtError(true); };
+    img.src = yantra.src;
+    return () => { live = false; };
+  }, [yantra.src, attempt]);
+  const retryArt = () => setAttempt((a) => a + 1);
 
   // Camera is opt-in. Stop tracks on close, denial, or switching back to swatch.
   useEffect(() => {
@@ -175,14 +183,14 @@ export function SakYantTryOn({ yantraId, onClose, initialInk = 0 }: { yantraId: 
   const snap = () => {
     const src = canvasRef.current;
     if (!src) return;
-    setPostcard(makePostcard(src, "សាក់យ័ន្ត", "Illustrative study · inscriptions omitted · CamboVerse"));
+    setPostcard(makePostcard(src, "សាក់យ័ន្ត", "Preview only, not a real Sak Yant · CamboVerse"));
     if (!claimedRef.current) {
       claimedRef.current = true;
-      claimCredential("sakyant:tried-it-on", `yant:${yantraId}`).catch(() => {});
+      claimCredential("sakyant:tried-it-on", `yant:${yantra.key}`).catch(() => {});
     }
   };
 
-  const name = YANTRAS.find((y) => y.id === yantraId)?.name ?? "yant";
+  const name = yantra.name;
 
   return (
     <div className="sy-tryon">
@@ -213,19 +221,6 @@ export function SakYantTryOn({ yantraId, onClose, initialInk = 0 }: { yantraId: 
 
       <div className="tryon-controls">
         {!artReady && <p role="status" className="tryon-note">{artError ? <button className="pc-close" onClick={retryArt}>Retry loading drawing</button> : 'Loading drawing…'}</p>}
-        <div className="sy-inks">
-          {INKS.map((k, i) => (
-            <button
-              key={k.id}
-              className={`sy-ink${i === inkI ? " on" : ""}`}
-              style={{ background: k.color }}
-              onClick={() => setInkI(i)}
-              aria-label={`${k.label} ink`}
-              aria-pressed={i === inkI}
-              title={`${k.label} ink`}
-            />
-          ))}
-        </div>
         <label className="sy-slider">
           <span>Size</span>
           <input type="range" min={0.2} max={1.1} step={0.01} value={scale} onChange={(e) => setScale(+e.target.value)} />
@@ -240,7 +235,7 @@ export function SakYantTryOn({ yantraId, onClose, initialInk = 0 }: { yantraId: 
           <button className="tryon-snap" disabled={!artReady} onClick={snap}>📸 Snapshot</button>
         </div>
         <p className="tryon-note">
-          Original illustration with sacred inscriptions omitted. This flat preview does not track your body.
+          Lines traced from the book. A preview is not a real Sak Yant, and this flat preview does not track your body.
         </p>
       </div>
 
