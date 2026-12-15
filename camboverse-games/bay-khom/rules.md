@@ -47,8 +47,9 @@ pebbles. A footnote says some places call these seeds **ជៀប** (our reading
 - A player loses when the other has eaten so many of his seeds that he **cannot fill his holes** any more.
 - The winner then puts **21 seeds** into one hole, a few at a time, and the loser must **blow them out** of the hole;
   or he puts them on the rim and the loser must **blow them in**, until all 21 are done.
-- If the loser cannot blow them all out or in, he takes a forfeit: our reading is 21 light taps on the head (please
-  check). Then they play again.
+- If the loser cannot blow them all out or in, he takes a forfeit: our reading is that his knee is knocked with the
+  knuckles 21 times, as in game 21 (ល្បែងប៉ក់ចាប, p.83), which names this forfeit clearly (please check). Then they
+  play again.
 
 ## What the game teaches (p.72)
 It trains the mind in counting, and in clever, quick thinking: how to gain, and how to look far ahead.
