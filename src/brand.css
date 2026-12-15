@@ -1,0 +1,263 @@
+/* CamboVerse brand layer — "Forest & Cream".
+   One set of tokens and one look for the chrome of every tab: the back pill,
+   headers, tab pills, Normal/Ultra toggles, cards and panels. Scene backdrops
+   (sky, ring, field) stay free; everything a visitor reads or presses is shared.
+   Loaded last (see main.tsx) so it wins ties against per-view stylesheets. */
+
+:root {
+  --cv-bg: #0f231d;          /* page */
+  --cv-surface: #163128;     /* header bars, panels */
+  --cv-raised: #1d3d31;      /* cards, idle pills */
+  --cv-line: #2f5546;        /* hairlines */
+  --cv-line-strong: #4f6f5c; /* control borders */
+  --cv-ink: #f1eee0;         /* body text */
+  --cv-muted: #b5c8b8;       /* secondary text */
+  --cv-faint: #8aa592;
+  --cv-green: #4c8a3f;       /* brand green */
+  --cv-cream: #e7e6cf;       /* selected state */
+  --cv-cream-ink: #1f3a2c;
+  --cv-gold: #e5c77d;        /* focus, badges */
+  --cv-glass: rgba(15, 35, 29, 0.82);
+  --cv-font: system-ui, -apple-system, "Segoe UI", Roboto, "Siemreap", sans-serif;
+  --cv-r-ctl: 12px;
+  --cv-r-card: 16px;
+  --cv-r-panel: 20px;
+
+  --bg: var(--cv-bg);
+  --ink: var(--cv-ink);
+  --accent: var(--cv-green);
+  --muted: var(--cv-muted);
+  --line: var(--cv-line);
+}
+
+html, body, #root { font-family: var(--cv-font); }
+
+/* ---------- Back pill: the same everywhere ---------- */
+.backbtn,
+.kg-header > .kg-secondary,
+.kk-header > .kk-secondary,
+.village-toolbar > button:first-child,
+.es-back,
+.phys-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 999px;
+  background: var(--cv-glass);
+  color: var(--cv-ink);
+  font: 600 13px/1 var(--cv-font);
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+.backbtn:hover,
+.kg-header > .kg-secondary:hover,
+.kk-header > .kk-secondary:hover,
+.village-toolbar > button:first-child:hover,
+.es-back:hover,
+.phys-back:hover { background: var(--cv-raised); border-color: var(--cv-green); }
+
+/* ---------- Header bars ---------- */
+.bhome-top,
+.kg-header,
+.kk-header,
+.province-songs-header {
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-line);
+  backdrop-filter: none;
+}
+.kg-eyebrow, .kk-eyebrow, .province-eyebrow, .bhome-head .tag {
+  color: #9fc58f;
+  font: 700 11px/1.6 var(--cv-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.kg-header h1, .kk-header h1, .province-songs h1, .bhome-head h1, .robam-view h1 {
+  font: 800 clamp(1.6rem, 4vw, 2.2rem)/1.15 var(--cv-font);
+  letter-spacing: -0.01em;
+}
+.kg-info h2, .kk-panel h2, .kg-dialog-head h2, .kg-result-heading strong, .kg-game-number { font-family: var(--cv-font); font-weight: 800; }
+.kk-header h1 .khmer { font-weight: 500; }
+
+/* ---------- Tab pills and segmented controls ---------- */
+.cls-tab, .cls-seg,
+.kg-tabs button,
+.kk-segment button {
+  border: 1px solid var(--cv-line-strong);
+  background: var(--cv-raised);
+  color: var(--cv-muted);
+  font-family: var(--cv-font);
+}
+.cls-tab.on, .cls-seg.on,
+.kg-tabs button[aria-pressed=true],
+.kk-segment button[aria-pressed=true] {
+  background: var(--cv-cream);
+  border-color: var(--cv-cream);
+  color: var(--cv-cream-ink);
+  font-weight: 800;
+}
+.kk-segment, .kg-level { border-color: var(--cv-line-strong); }
+
+/* ---------- Primary / secondary buttons ---------- */
+.kg-primary, .kk-primary { background: var(--cv-cream); color: var(--cv-cream-ink); border-radius: var(--cv-r-ctl); font-weight: 800; }
+.kg-primary:hover, .kk-primary:hover { background: #f2f1de; }
+.kg-secondary, .kk-secondary { background: var(--cv-raised); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: var(--cv-r-ctl); }
+
+/* ---------- Surfaces ---------- */
+.kg-hub { background: var(--cv-bg); }
+.kk-studio { background: var(--cv-bg); }
+.kk-panel, .kg-info { background: var(--cv-surface); }
+.kk-caption { background: rgba(15, 35, 29, 0.9); }
+.kg-dialog, .kg-dialog-head { background: var(--cv-surface); }
+.province-songs { background: radial-gradient(ellipse at 15% 0%, #1f4637 0, transparent 55%), var(--cv-bg); }
+.province-songs-header button { background: var(--cv-glass); border-color: var(--cv-line-strong); }
+
+/* ---------- Focus ring ---------- */
+.kg-hub button:focus-visible, .kk-studio button:focus-visible, .province-songs button:focus-visible { outline-color: var(--cv-gold); }
+
+/* ---------- Khmer Life directory + Learning Lab / Ceremonies cards ---------- */
+.tool-card, .bhome-card, .tools-jump a { background: var(--cv-raised); border-color: var(--cv-line); }
+.tool-card:hover, .bhome-card:hover, .tools-jump a:hover { border-color: var(--cv-green); }
+.tools-btn { border-color: var(--cv-line-strong); }
+.tools-title { font: 800 1.1rem var(--cv-font); }
+.tool-card-cta, .tools-jump b { color: #9fc58f; }
+
+/* ---------- Floating-over-scene chrome: titles and toggles ----------
+   Over a bright sky or a dark ring the same forest glass stays legible. */
+.cls-title {
+  padding: 8px 14px;
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 999px;
+  background: var(--cv-glass);
+  color: var(--cv-ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sy-top .cls-title, .sakyant .cls-title { color: var(--cv-ink); }
+.grove-quality, .farm-quality, .capture-quality {
+  border: 1px solid var(--cv-line-strong);
+  background: var(--cv-glass);
+  color: var(--cv-ink);
+  font-family: var(--cv-font);
+}
+.grove-quality:hover, .farm-quality:hover, .capture-quality:hover { background: var(--cv-raised); }
+
+/* Normal / Ultra segmented toggles */
+.fash-quality, .kg-quality {
+  background: var(--cv-glass);
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.fash-quality button, .kg-quality button { color: var(--cv-muted); background: transparent; font-family: var(--cv-font); }
+.fash-quality button[aria-pressed=true], .kg-quality button[aria-pressed=true] { background: var(--cv-cream); color: var(--cv-cream-ink); }
+
+/* ---------- Khmer Games stage ---------- */
+.kg-stage { background: #1d3d31; }
+.kg-stage-top .kg-secondary { background: var(--cv-glass); color: var(--cv-ink); border-color: var(--cv-line-strong); }
+.kg-scene-caption { color: var(--cv-ink); text-shadow: 0 1px 10px #000a; }
+
+/* ---------- Khmer Fashion ---------- */
+.fashion, .fashion-day { background: var(--cv-bg); color: var(--cv-ink); }
+.fashion-day > .fash-day-panel { background: var(--cv-surface); border-left: 1px solid var(--cv-line); color: var(--cv-ink); }
+.fash-eyebrow, .fash-attire-head { color: #9fc58f; }
+.fash-day-panel h1, .fash-stage-caption b { font-family: var(--cv-font); font-weight: 800; }
+.fash-intro, .fashion-day .fash-desc, .fash-garment-details, .fashion-day .fash-daycolor { color: var(--cv-muted); }
+.fashion-day .fash-note { color: var(--cv-faint); }
+.fash-stage-caption { color: var(--cv-ink); }
+.fash-garment-details { border-color: var(--cv-line); }
+.fash-day-panel .fash-swatch { color: var(--cv-muted); }
+.fash-day-panel .fash-swatch.on { background: var(--cv-raised); border-color: var(--cv-cream); color: var(--cv-ink); box-shadow: none; }
+.fash-day-panel .fash-swatch.today:not(.on) { border-bottom-color: var(--cv-line-strong); }
+.fashion-day .fash-try { background: var(--cv-cream); border-color: var(--cv-cream); color: var(--cv-cream-ink); font-weight: 800; }
+.fash-view-controls { background: var(--cv-glass); border-color: var(--cv-line-strong); }
+.fash-view-controls button { color: var(--cv-muted); }
+.fash-view-controls button[aria-pressed=true] { background: var(--cv-cream); color: var(--cv-cream-ink); }
+.fash-timeline { border-left-color: var(--cv-line-strong); }
+.fash-timeline button { color: var(--cv-muted); }
+.fash-timeline button::before { background: var(--cv-surface); border-color: var(--cv-line-strong); }
+.fash-timeline button.on { background: var(--cv-raised); color: var(--cv-ink); box-shadow: none; }
+.fash-timeline button.on::before { background: var(--cv-cream); border-color: var(--cv-cream); }
+.fash-load { background: var(--cv-surface); border-color: var(--cv-line); color: var(--cv-ink); }
+.fashion button:focus-visible, .fashion summary:focus-visible { outline-color: var(--cv-gold); }
+
+/* ---------- Sak Yant ---------- */
+.sakyant { background: var(--cv-bg); color: var(--cv-ink); }
+.sy-top { background: linear-gradient(var(--cv-bg), rgba(15, 35, 29, 0.88)); }
+.sy-tabs { background: rgba(15, 35, 29, 0.88); }
+.sy-tab { border-color: var(--cv-line-strong); background: var(--cv-raised); color: var(--cv-muted); }
+.sy-tab.on { background: var(--cv-cream); border-color: var(--cv-cream); color: var(--cv-cream-ink); }
+.sy-card, .sy-studio { background: var(--cv-raised); border-color: var(--cv-line); color: var(--cv-ink); }
+.sy-en, .sy-place, .sy-city, .sy-note { color: var(--cv-muted); }
+.sy-cta { border-color: var(--cv-green); }
+.sy-try, .sy-cta-btn { background: var(--cv-cream); color: var(--cv-cream-ink); }
+.sy-thumb { background: var(--cv-raised); }
+.sy-thumb.on { border-color: var(--cv-cream); box-shadow: 0 0 0 2px rgba(231, 230, 207, 0.3); }
+
+/* ---------- Khmer Village ---------- */
+.village-refined button { background: var(--cv-glass); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); font-family: var(--cv-font); }
+.village-refined button[aria-pressed=true] { background: var(--cv-cream); color: var(--cv-cream-ink); border-color: var(--cv-cream); }
+.village-refined button:focus-visible { outline-color: var(--cv-gold); }
+.village-heading { background: var(--cv-glass); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); }
+.village-heading strong, .village-guide h1, .village-study h2 { font-family: var(--cv-font); font-weight: 800; }
+.village-guide { background: rgba(22, 49, 40, 0.95); color: var(--cv-ink); border-color: var(--cv-line-strong); box-shadow: 0 8px 30px #0006; }
+.village-eyebrow { color: #9fc58f; }
+.village-guide small { color: var(--cv-muted); }
+.village-refined .village-guide-hide { color: var(--cv-muted); background: transparent; border-color: var(--cv-line); }
+.village-refined .village-guide-hide:hover { background: var(--cv-raised); color: var(--cv-ink); }
+.village-loading { background: var(--cv-surface); color: var(--cv-ink); }
+.village-study { background: var(--cv-surface); border: 1px solid var(--cv-line-strong); }
+
+/* ---------- Fashion mode pills (share the .cls-tab look) ---------- */
+.fash-seg {
+  border: 1px solid var(--cv-line-strong);
+  background: var(--cv-raised);
+  color: var(--cv-muted);
+  font-family: var(--cv-font);
+}
+.fash-seg.on { background: var(--cv-cream); border-color: var(--cv-cream); color: var(--cv-cream-ink); font-weight: 800; }
+
+/* ---------- Sak Yant book: forest chrome around the paper drawings ---------- */
+.syb-chip { border-color: var(--cv-line-strong); background: var(--cv-raised); color: var(--cv-muted); font-family: var(--cv-font); }
+.syb-chip b { color: var(--cv-faint); }
+.syb-chip.on { background: var(--cv-cream); border-color: var(--cv-cream); color: var(--cv-cream-ink); }
+.syb-chip.on b { color: #5c7a62; }
+.syb-blurb, .syb2-info p { color: var(--cv-muted); }
+.syb2-info h2 { color: var(--cv-ink); }
+.syb2-page, .syb2-info .syb2-source { color: var(--cv-faint); }
+.syb-draft-note { color: #f1e3b4; background: rgba(229, 199, 125, 0.14); border: 1px solid rgba(229, 199, 125, 0.32); }
+.syb2-thumb.on { border-color: var(--cv-cream); box-shadow: 0 0 0 3px rgba(231, 230, 207, 0.3); }
+.sy3d-seg { background: var(--cv-raised); border: 1px solid var(--cv-line-strong); }
+.sy3d-seg button { color: var(--cv-muted); }
+.sy3d-seg button[aria-pressed="true"] { background: var(--cv-cream); color: var(--cv-cream-ink); box-shadow: none; }
+.sy3d-mode { background: var(--cv-raised); color: var(--cv-ink); border-color: var(--cv-line-strong); }
+.syt3-quality { background: var(--cv-glass); border-color: var(--cv-line-strong); }
+.syt3-quality button { color: var(--cv-muted); }
+.syt2-model, .syt3 { background: #1d3d31; }
+
+/* ---------- Notices, passport ---------- */
+.farm-notice { background: var(--cv-surface); border: 1px solid var(--cv-line-strong); border-left: 4px solid var(--cv-gold); border-radius: var(--cv-r-ctl); color: var(--cv-ink); padding: 10px 14px; }
+.passport { background: var(--cv-bg); color: var(--cv-ink); }
+
+/* ---------- Learning Lab rooms and site views: same back pill and quality toggle ---------- */
+.spot-quality button[aria-pressed=true], .map-detail button[aria-pressed=true] { background: var(--cv-cream); color: var(--cv-cream-ink); }
+
+/* Lab rooms scope their own `button` rules; restate the shared pill with scope. */
+.bio-top .backbtn, .xroom-top .backbtn, .xroom-ui .backbtn { position: static; border-radius: 999px; min-height: 40px; padding: 0 16px; font: 600 13px/1 var(--cv-font); border: 1px solid var(--cv-line-strong); }
+.xroom-top button:not(.xroom-mode-btn), .xroom-top-right button { border-radius: 999px; }
+
+/* ---------- Alphabet: keep the 3D board below the floating controls ---------- */
+.classroom { background: var(--cv-bg); }
+.classroom > div:has(canvas) { position: absolute !important; inset: 132px 0 0 0 !important; width: auto !important; height: auto !important; }
+@media (max-width: 560px) { .classroom > div:has(canvas) { inset: 150px 0 0 0 !important; } }
+
+/* ---------- Chemistry studio: same pill buttons as every other bar ---------- */
+.chem-room header button { min-height: 40px; padding: 0 16px; border: 1px solid var(--cv-line-strong); border-radius: 999px; background: var(--cv-glass); color: var(--cv-ink); font: 600 13px/1 var(--cv-font); cursor: pointer; }
+.chem-room header button:hover { background: var(--cv-raised); border-color: var(--cv-green); }
+.chem-room header { background: var(--cv-surface); }

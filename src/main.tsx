@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./index.css";
+import "./brand.css"; // last: shared brand tokens and chrome win ties against per-view styles
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element #root not found");
