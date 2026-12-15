@@ -12,3 +12,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [ល្បែងស្តេចចង់ ឬ អឿវ Sdach Chang / Aeuv](./sdach-chang/) | game 1, pp.1–4 | done: seat, play area, 4 key moments, rules |
 | [ល្បែងចាប់កូនខ្លែង Chab Kon Khleng](./chab-kon-khleng/) | game 3, pp.10–14 | done: fire, 4 key moments, song, rules |
 | [ល្បែងលាក់កន្សែង Leak Kansaeng](./leak-kansaeng/) | game 5, pp.18–20 | done: kroma, circle, 4 key moments, rules |
+| [ល្បែងទាញព្រ័ត្រ Teanh Prot (tug of war)](./teanh-prot/) | game 14, pp.56–59 | done: rope, gong, 3 key moments, rules |
