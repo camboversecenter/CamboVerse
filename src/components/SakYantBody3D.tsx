@@ -70,7 +70,7 @@ export default function SakYantBody3D({ design, focus, detail: chosen, onDetail,
         camera={{ position: [0, 1.32, -1.9], fov: 38, near: 0.05, far: 30 }}>
         <XR store={store}>
           <SessionQuality onChange={setInVR} />
-          <color attach="background" args={["#e7e3db"]} />
+          <color attach="background" args={["#1d3d31"]} />
           <hemisphereLight args={["#fff9ed", "#89857b", 1.1]} />
           <directionalLight position={[-2.5, 4, -3.5]} intensity={2.2} castShadow={ultra} shadow-mapSize={[1024, 1024]}
             shadow-camera-left={-1.5} shadow-camera-right={1.5} shadow-camera-top={2.5} shadow-camera-bottom={-0.5} shadow-normalBias={0.02} />

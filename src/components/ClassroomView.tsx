@@ -95,7 +95,7 @@ export function ClassroomView({ onBackToMap }: { onBackToMap: () => void }) {
         onPointerMissed={() => setSelected(null)}
       >
         <XR store={store}>
-          <color attach="background" args={["#14181c"]} />
+          <color attach="background" args={["#0f231d"]} />
           <ambientLight intensity={0.85} />
           <directionalLight position={[3, 6, 8]} intensity={1.1} />
           {/* Chalkboard + floor. */}

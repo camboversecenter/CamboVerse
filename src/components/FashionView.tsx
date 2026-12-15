@@ -97,7 +97,7 @@ export function FashionView({ onBackToMap }: { onBackToMap: () => void }) {
       <Canvas dpr={detail === 'normal' ? [1, 1.25] : [1, 2]} camera={{ position: [0, 1.05, 3.2], fov: 40 }} gl={{ antialias: true }} shadows={detail === 'ultra'}>
         <XR store={store}>
           <SessionQuality onChange={setInVR} />
-          <color attach="background" args={[modelled ? '#e7e3db' : '#efe7dc']} />
+          <color attach="background" args={['#1d3d31']} />
           <ambientLight intensity={0.6} />
           <hemisphereLight args={["#fff9ed", "#89857b", 1]} />
           <directionalLight position={[-3, 5, 4]} intensity={2.1} castShadow={detail === 'ultra'} shadow-mapSize={[1024, 1024]} shadow-camera-left={-2} shadow-camera-right={2} shadow-camera-top={3} shadow-camera-bottom={-2} shadow-normalBias={0.015} />

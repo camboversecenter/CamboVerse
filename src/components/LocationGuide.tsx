@@ -83,7 +83,11 @@ export function LocationGuide({ experienceId, locationId, objectId, openRequest=
     setLoading(false);
     pending.current=null;
   };
-  return <div className={`location-guide-host ${experienceId}${embedded?' location-guide-embedded':''}`}>
+  // "campus" is also the page-level `.campus` layer (fixed, inset 0, opaque sky
+  // background). Reusing it here turned this small host into a second full-screen
+  // layer that hid the 3D canvas, so the campus gets a non-colliding class.
+  const hostClass = experienceId === 'campus' ? 'campus-guide' : experienceId;
+  return <div className={`location-guide-host ${hostClass}${embedded?' location-guide-embedded':''}`}>
     {!open ? <button className="location-guide-launcher" onClick={()=>toggle(true)} aria-label={km?`${KHMER_GUIDE.ask} ${displayName}`:`Ask ${name} about this location`}>
       {isPenh?<img className="penh-avatar" src="/province-thumbnails/01-phnom-penh.webp" alt=""/>:isCampus?<span className="campus-guide-icon" aria-hidden="true">🏛</span>:<GuideMascot size={42} state="idle"/>}<span>{km?KHMER_GUIDE.ask:'Ask'} {displayName}</span>
     </button> : <aside className="location-guide-panel" aria-label={km?`${displayName} · មគ្គុទ្ទេសក៍`:`${name} location guide`} lang={language.bcp}>

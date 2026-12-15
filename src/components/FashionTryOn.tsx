@@ -211,7 +211,7 @@ export function FashionTryOn({
               camera={{ position: [0, 1.15, 3.2], fov: 45 }}
               gl={{ antialias: true, preserveDrawingBuffer: true }}
             >
-              <color attach="background" args={["#efe7dc"]} />
+              <color attach="background" args={["#1d3d31"]} />
               <ambientLight intensity={0.95} />
               <hemisphereLight args={["#fff6e6", "#8a7a5a", 0.5]} />
               <directionalLight position={[3, 6, 4]} intensity={1.1} />

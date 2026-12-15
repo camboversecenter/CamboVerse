@@ -17,6 +17,8 @@ export interface Inspect {
   onPick: (id: string) => void;
   /** Fill the frame on a plain stage instead of standing at real size in its setting. */
   closeUp?: boolean;
+  /** Reports where the fitted object really sits, so the camera can aim at its middle. */
+  onFit?: (fit: { closeUp: boolean; bottom: number; height: number }) => void;
 }
 
 /** Split a merged builder mesh into one mesh per piece, named by its index. */
@@ -45,11 +47,11 @@ const meshName = (o: Object3D) => (o.name.startsWith('KI3D_') || /^\d+$/.test(o.
 /** One object standing in its setting, lighting up the chosen part. */
 export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }) {
   const { scene } = useGLTF(url, false, true);
-  const { artifactId, parts, partId, onPick, closeUp } = inspect;
+  const { artifactId, parts, partId, onPick, closeUp, onFit } = inspect;
   // Close-up: every object is scaled to the same 2 m frame, resting on the stage floor.
   const display = closeUp ? 2 : inspect.size;
   const lift = closeUp ? 0 : inspect.lift;
-  const { object, scale, position } = useMemo(() => {
+  const { object, scale, position, height } = useMemo(() => {
     let merged: Mesh | undefined;
     scene.traverse(o => { const m = o as Mesh; if (m.isMesh && !m.name.startsWith('KI3D_') && m.geometry.attributes.color && !m.geometry.index) merged = m; });
     const object: Object3D = merged ? split(artifactId, merged) : scene.clone(true);
@@ -65,8 +67,10 @@ export function InspectModel({ url, inspect }: { url: string; inspect: Inspect }
     const size = box.getSize(new Vector3());
     const centre = box.getCenter(new Vector3());
     const scale = Math.min(display / Math.max(size.x, size.y, size.z), 6.2 / size.y);
-    return { object: holder, scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
+    return { object: holder, scale, height: size.y * scale, position: [-centre.x * scale, -box.min.y * scale + .05 + lift, -centre.z * scale] as [number, number, number] };
   }, [scene, artifactId, display, lift]);
+
+  useEffect(() => { onFit?.({ closeUp: !!closeUp, bottom: position[1], height }); }, [onFit, closeUp, position, height]);
 
   useEffect(() => {
     const chosen = parts.find(p => p.id === partId);

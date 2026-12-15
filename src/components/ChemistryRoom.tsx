@@ -67,7 +67,7 @@ export function ChemistryRoom({onBack,onOpenSpecimen}: {onBack:()=>void;onOpenSp
     <div className="chem-layout"><section className="chem-scene" aria-label="Interactive chemistry room">
       <Canvas shadows={ultra} dpr={ultra?[1,1.5]:1} camera={{position:[5,4,8],fov:45}}>
         <RoomCamera focused={station==='bench'} revision={viewRevision}/>
-        <color attach="background" args={['#132c37']}/><ambientLight intensity={1.5}/><directionalLight position={[3,7,5]} intensity={2} castShadow={ultra} shadow-mapSize={[1024,1024]}/>
+        <color attach="background" args={['#0f231d']}/><ambientLight intensity={1.5}/><directionalLight position={[3,7,5]} intensity={2} castShadow={ultra} shadow-mapSize={[1024,1024]}/>
         <OrbitControls key={`${station}-${viewRevision}`} target={station==='bench'?[0,1.9,0]:[0,1,-1]} minDistance={3} maxDistance={13} maxPolarAngle={Math.PI*.48}/>
         <Block at={[0,-.12,0]} size={[12,.2,10]} color="#264955" ultra={ultra}/>
         <Block at={[0,2,-4]} size={[12,4.2,.15]} color="#315967"/>
