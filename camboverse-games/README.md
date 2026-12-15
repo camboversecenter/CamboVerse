@@ -9,3 +9,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | Game | Book | Status |
 |---|---|---|
 | [អង្គញ់ Angkunh](./angkunh/) | ch.10, pp.34–43 | done: seed, field, 6 poses, rules |
+| [ល្បែងស្តេចចង់ ឬ អឿវ Sdach Chang / Aeuv](./sdach-chang/) | game 1, pp.1–4 | done: seat, play area, 4 key moments, rules |
