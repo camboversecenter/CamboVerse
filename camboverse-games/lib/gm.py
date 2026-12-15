@@ -179,3 +179,23 @@ def contact_sheet(files, out, cols=3, w=640, h=400):
         for c, f in enumerate(fs):
             o.paste(Image.open(f).convert("RGB").resize((w, h)), (c * w, r * h))
     o.save(out, quality=88); return True
+
+def kroma_mat(name="kroma", scale=8.0, c1=(0.62, 0.08, 0.07), c2=(0.92, 0.90, 0.85)):
+    """a Khmer kroma look: two-colour checks (a simple procedural pattern, not a real kroma design)"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.85
+    ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = scale
+    ck.inputs["Color1"].default_value = (*c1, 1); ck.inputs["Color2"].default_value = (*c2, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Generated"], ck.inputs["Vector"])
+    nt.links.new(ck.outputs["Color"], b.inputs["Base Color"]); m.diffuse_color = (0.7, 0.3, 0.28, 1); return m
+
+def arc_path(name, a, b, h, m, r=0.008, n=40):
+    """a thin dotted-free tube along a throw arc from a to b, peak height h above the higher end (a motion guide)"""
+    pts = []
+    for i in range(n + 1):
+        t = i / n; p = a.lerp(b, t); p.z += 4 * h * t * (1 - t); pts.append(p)
+    for i in range(0, n, 2):
+        s = cyl("%s%d" % (name, i), m); put_seg(s, pts[i], pts[i + 1], r)
+    return pts
