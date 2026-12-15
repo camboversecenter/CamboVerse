@@ -3,7 +3,7 @@ import { Html } from "@react-three/drei";
 import { projectLatLng } from "../cambodia-outline";
 import { LandmarkArt } from "./LandmarkArt";
 
-/** One named province group on the national map; individual sites are in Places. */
+/** One named province group on the national map; individual sites are in Heritage Sites. */
 export function Pin({ province, siteId, lat, lng, offset = [0, 0], labelOffset = [0, 0], count, selected, onSelect }: {
   province: string;
   siteId: string;

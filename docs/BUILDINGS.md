@@ -225,7 +225,7 @@ three times what you think.
 
 ## 5. Put it somewhere
 
-Everything lives behind the single **🏛 Buildings** button on the map. That page
+Everything lives behind the single **🏛 Place** button on the map. That page
 ([`BuildingsHome`](../src/components/BuildingsHome.tsx)) lists walkable **sites**
 and individual **buildings**; the map itself carries no per-building buttons.
 
@@ -281,7 +281,7 @@ Fields that are easy to get wrong:
 ```bash
 npm run typecheck     # must pass
 npm run build         # must succeed
-npm run dev           # then open it from 🏛 Buildings
+npm run dev           # then open it from 🏛 Place
 ```
 
 **Look at it in both view modes.** Normal is the ~$150-Android baseline and is
@@ -334,7 +334,7 @@ You are the contributor, not the model. The spec goes in under your name.
   generator, and a long comment on why it works this way
 - [`src/buildings.ts`](../src/buildings.ts) the registry of sites and buildings
 - [`src/components/BuildingsHome.tsx`](../src/components/BuildingsHome.tsx) the
-  🏛 Buildings directory, the only way in
+  🏛 Place directory, the only way in
 - [`src/components/BuildingView.tsx`](../src/components/BuildingView.tsx) one
   building's page, which renders your `.glb` or a hand-written component
 - [`src/components/BuildingsView.tsx`](../src/components/BuildingsView.tsx) a

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { MapView } from "./components/MapView";
+import type { MapPage } from "./components/MapMenu";
 import { SpotView } from "./components/SpotView";
 import { PhnomKulenView } from "./components/PhnomKulenView";
 import { ProvinceView } from "./components/ProvinceView";
@@ -42,7 +43,7 @@ export function App() {
   });
   const [provinceName, setProvinceName] = useState<string | null>(null);
   const [provinceSongsOpen, setProvinceSongsOpen] = useState(() => new URLSearchParams(window.location.search).get('view') === 'province-songs');
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(() => new URLSearchParams(window.location.search).has('life'));
   const [classroomOpen, setClassroomOpen] = useState(false);
   const [kunOpen, setKunOpen] = useState(false);
   const [gamesOpen, setGamesOpen] = useState(false);
@@ -111,6 +112,12 @@ export function App() {
     }, 720);
   };
 
+  const openPage: Record<Exclude<MapPage, "passport">, (open: boolean) => void> = {
+    tools: setToolsOpen, village: setVillageOpen, farm: setFarmOpen, grove: setGroveOpen,
+    robam: setRobamOpen, fashion: setFashionOpen, songs: setProvinceSongsOpen,
+    ceremonies: setCeremoniesOpen, games: setGamesOpen, kunKhmer: setKunOpen, sakYant: setSakYantOpen, meditation: setMedOpen,
+    alphabet: setClassroomOpen, lab: setLabOpen, place: setBuildingsOpen,
+  };
   const go = (next: string | null) => warp(() => setSpotId(next));
   const goProvince = (next: string | null) => warp(() => setProvinceName(next));
 
@@ -199,7 +206,7 @@ export function App() {
           onRoomChange={(r) => setRoomId(r)}
           onBack={() => { setBuildingId(null); setRoomId(null); }}
           onBackToMap={closeBuildings}
-          backLabel={siteId ? "← Site" : "← Buildings"}
+          backLabel={siteId ? "← Site" : "← Place"}
         />
       ) : site ? (
         <BuildingsView
@@ -217,22 +224,7 @@ export function App() {
         <MapView
           onEnter={(id) => go(id)}
           onEnterProvince={(name) => goProvince(name)}
-          onOpenTools={() => setToolsOpen(true)}
-          onOpenClassroom={() => setClassroomOpen(true)}
-          onOpenKunKhmer={() => setKunOpen(true)}
-          onOpenGames={() => setGamesOpen(true)}
-          onOpenFarm={() => setFarmOpen(true)}
-          onOpenMeditation={() => setMedOpen(true)}
-          onOpenVillage={() => setVillageOpen(true)}
-          onOpenFashion={() => setFashionOpen(true)}
-          onOpenRobam={() => setRobamOpen(true)}
-          onOpenSakYant={() => setSakYantOpen(true)}
-          onOpenGrove={() => setGroveOpen(true)}
-          onOpenLab={() => setLabOpen(true)}
-          onOpenCeremonies={() => setCeremoniesOpen(true)}
-          onOpenBuildings={() => setBuildingsOpen(true)}
-          onOpenProvinceSongs={() => setProvinceSongsOpen(true)}
-          onOpenPanorama={import.meta.env.DEV ? () => setPanoramaOpen(true) : undefined}
+          onOpenPage={(page) => openPage[page](true)}
         />
       )}
 

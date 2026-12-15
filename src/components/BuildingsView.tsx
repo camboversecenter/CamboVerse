@@ -291,7 +291,7 @@ export function BuildingsView({
       </Canvas>
 
       <div className="cls-top">
-        <button className="backbtn" onClick={onBack}>← Buildings</button>
+        <button className="backbtn" onClick={onBack}>← Place</button>
         <span className="cls-title">🏛 {site.name}</span>
         <button
           className="grove-quality"

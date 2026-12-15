@@ -4,6 +4,7 @@ import { ExploreControls as OrbitControls } from './ExploreControls';
 import { CambodiaMap } from "./CambodiaMap";
 import { Pin } from "./Pin";
 import { Passport } from "./Passport";
+import { MapMenu, type MapPage } from "./MapMenu";
 import { SPOTS } from "../spots";
 import { LandmarkArt } from "./LandmarkArt";
 
@@ -40,41 +41,11 @@ function detectMapDetail(): "normal" | "ultra" {
 export function MapView({
   onEnter,
   onEnterProvince,
-  onOpenTools,
-  onOpenClassroom,
-  onOpenKunKhmer,
-  onOpenGames,
-  onOpenFarm,
-  onOpenMeditation,
-  onOpenVillage,
-  onOpenFashion,
-  onOpenRobam,
-  onOpenSakYant,
-  onOpenGrove,
-  onOpenBuildings,
-  onOpenLab,
-  onOpenCeremonies,
-  onOpenProvinceSongs,
-  onOpenPanorama,
+  onOpenPage,
 }: {
   onEnter: (id: string) => void;
   onEnterProvince: (name: string) => void;
-  onOpenTools: () => void;
-  onOpenClassroom: () => void;
-  onOpenKunKhmer: () => void;
-  onOpenGames: () => void;
-  onOpenFarm: () => void;
-  onOpenMeditation: () => void;
-  onOpenVillage: () => void;
-  onOpenFashion: () => void;
-  onOpenRobam: () => void;
-  onOpenSakYant: () => void;
-  onOpenGrove: () => void;
-  onOpenBuildings: () => void;
-  onOpenLab: () => void;
-  onOpenCeremonies: () => void;
-  onOpenProvinceSongs: () => void;
-  onOpenPanorama?: () => void;
+  onOpenPage: (page: Exclude<MapPage, "passport">) => void;
 }) {
   const [passportOpen, setPassportOpen] = useState(false);
   const [detail, setDetail] = useState<"normal" | "ultra">(detectMapDetail);
@@ -159,7 +130,7 @@ export function MapView({
           <>
             <span className="tag">Explore Cambodia · Prototype</span>
             <h1>Choose a province or place</h1>
-            <p>Tap a province marker to browse its places, or open Places to find a specific site.</p>
+            <p>Tap a province marker to browse its places, or open Heritage Sites to find a specific one.</p>
             <p className="map-relief-note">Illustrative relief · generalized waterways. Tonlé Sap’s shoreline changes with the seasons.</p>
           </>
         )}
@@ -172,9 +143,8 @@ export function MapView({
         aria-controls="map-sites-list"
         onClick={() => { setSitesOpen((open) => !open); setSelectedProvince(null); setSiteQuery(""); setFeaturesOpen(false); }}
       >
-        Places <span>{SPOTS.length}</span>
+        Heritage Sites <span>{SPOTS.length}</span>
       </button>
-      <a className="map-vr-shortcut" href="?site=wat-phnom">🥽 Wat Phnom VR</a>
       {sitesOpen && (
         <nav id="map-sites-list" className="map-sites-list" aria-label="Heritage places">
           <div className="map-sites-heading">{selectedProvince ? "Places in this province" : "Province · featured places"}</div>
@@ -220,27 +190,8 @@ export function MapView({
         <button type="button" className={detail === "ultra" ? "active" : ""} aria-pressed={detail === "ultra"} onClick={() => setDetail("ultra")}>Ultra</button>
       </div>
 
-      <nav id="map-feature-nav" className={`map-nav${featuresOpen ? " open" : ""}`} aria-label="CamboVerse features">
-        {onOpenPanorama && <button className="tools-btn" onClick={onOpenPanorama}>◉ 360° Photo Test</button>}
-        <button className="tools-btn" onClick={onOpenProvinceSongs}>♫ Province Songs &amp; Characters</button>
-        <button className="tools-btn" onClick={onOpenTools}>🏺 Khmer Life</button>
-        <button className="alphabet-btn" onClick={onOpenClassroom}>🔤 Khmer Alphabet</button>
-        <button className="kun-btn" onClick={onOpenKunKhmer}>🥊 Kun Khmer</button>
-        <button className="games-btn" onClick={onOpenGames}>🎪 Khmer Games</button>
-        <button className="farm-btn" onClick={onOpenFarm}>🌾 Virtual Farm</button>
-        <button className="village-btn" onClick={onOpenVillage}>🏡 Khmer Village</button>
-        <button className="fashion-btn" onClick={onOpenFashion}>👗 Khmer Fashion</button>
-        <button className="fashion-btn" onClick={onOpenRobam}>💃 Robam · Khmer Dance</button>
-        <button className="sakyant-btn" onClick={onOpenSakYant}>🪷 Sak Yant</button>
-        <button className="grove-btn" onClick={onOpenGrove}>🌱 Grove Garden</button>
-        {/* One button, not one per building. Sites and buildings are listed on
-            the Buildings page itself (BuildingsHome). */}
-        <button className="campus-btn" onClick={onOpenBuildings}>🏛 Buildings</button>
-        <button className="lab-btn" onClick={onOpenLab}>🔬 Learning Lab</button>
-        <button className="cer-btn" onClick={onOpenCeremonies}>🎊 Ceremonies</button>
-        <button className="med-btn" onClick={onOpenMeditation}>🧘 Meditation</button>
-        <button className="passport-btn" onClick={() => setPassportOpen(true)}>🛂 Passport</button>
-      </nav>
+      <MapMenu open={featuresOpen} onUnfold={() => setSitesOpen(false)}
+        onOpen={(page) => { if (page === "passport") { setFeaturesOpen(false); setPassportOpen(true); } else onOpenPage(page); }} />
 
       {passportOpen && <Passport onClose={() => setPassportOpen(false)} />}
     </>

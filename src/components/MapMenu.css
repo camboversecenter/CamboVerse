@@ -1,0 +1,96 @@
+/* Gaps between the buttons let taps fall through to the map. */
+.map-menu {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: calc(env(safe-area-inset-left, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  z-index: 27;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.map-menu button { cursor: pointer; pointer-events: auto; }
+.map-menu button:focus-visible { outline: 2px solid #f1de9b; outline-offset: 2px; }
+.map-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
+  border-radius: 999px;
+  background: rgba(20, 16, 10, 0.86);
+  color: var(--ink);
+  font: 700 13px system-ui, sans-serif;
+}
+.map-menu-button:hover,
+.map-menu-button[aria-expanded="true"] { background: color-mix(in srgb, var(--tone) 38%, #14100a); }
+.map-menu-button i { font-style: normal; opacity: .75; transition: transform .15s; }
+.map-menu-button[aria-expanded="true"] i { transform: rotate(180deg); }
+.map-menu-button.small { justify-content: center; width: 44px; padding: 0; font-size: 18px; }
+.map-menu-button.small .map-menu-label { display: none; }
+
+.map-menu-group { position: relative; }
+.map-menu-items:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  width: 290px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+  border-radius: 16px;
+  background: rgba(18, 31, 33, 0.98);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .45);
+  pointer-events: auto;
+}
+.map-menu-items button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 52px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #f4f5ec;
+  font: 700 14px system-ui, sans-serif;
+  text-align: left;
+}
+.map-menu-items button:hover { background: color-mix(in srgb, var(--tone) 30%, transparent); }
+.map-menu-items button > span:first-child { width: 24px; flex: none; font-size: 19px; text-align: center; }
+.map-menu-items small { display: block; margin-top: 2px; color: #b6c5bd; font: 500 12px system-ui, sans-serif; }
+
+/* One row on a small window; the last group would otherwise run off the edge. */
+@media (max-width: 900px) {
+  .map-menu { gap: 6px; }
+  .map-menu-button { gap: 6px; padding: 8px 11px; }
+  .map-menu-group:last-of-type .map-menu-items:not([hidden]) { left: auto; right: 0; }
+}
+
+@media (max-width: 600px) {
+  .map-menu {
+    display: none;
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    left: 10px;
+    right: 10px;
+    max-height: 62vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    border: 1px solid rgba(207, 224, 209, .28);
+    border-radius: 16px;
+    background: rgba(18, 31, 33, .98);
+    pointer-events: auto;
+  }
+  .map-menu.open { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .map-menu-button, .map-menu-button.small { justify-content: flex-start; width: 100%; padding: 8px 14px; border-radius: 12px; font-size: 14px; }
+  .map-menu-button.small .map-menu-label { display: inline; }
+  .map-menu-button i { margin-left: auto; }
+  .map-menu-items:not([hidden]) { position: static; width: auto; margin-top: 4px; border: 0; border-left: 2px solid var(--tone); border-radius: 0; background: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .map-menu-button i { transition: none; } }
