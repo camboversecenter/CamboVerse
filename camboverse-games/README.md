@@ -11,3 +11,4 @@ Institut Bouddhique, Phnom Penh 1964. The owner confirmed this official book as 
 | [អង្គញ់ Angkunh](./angkunh/) | ch.10, pp.34–43 | done: seed, field, 6 poses, rules |
 | [ល្បែងស្តេចចង់ ឬ អឿវ Sdach Chang / Aeuv](./sdach-chang/) | game 1, pp.1–4 | done: seat, play area, 4 key moments, rules |
 | [ល្បែងចាប់កូនខ្លែង Chab Kon Khleng](./chab-kon-khleng/) | game 3, pp.10–14 | done: fire, 4 key moments, song, rules |
+| [ល្បែងលាក់កន្សែង Leak Kansaeng](./leak-kansaeng/) | game 5, pp.18–20 | done: kroma, circle, 4 key moments, rules |
