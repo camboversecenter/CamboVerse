@@ -1,6 +1,6 @@
 ---
 name: camboverse-video
-description: Make short vertical videos (9:16, 31-58 s) with a thumbnail and caption for Facebook, YouTube Shorts and TikTok from the CamboVerse open repository - provinces, avatars, songs, houses, instruments, games, attire, yantras, carts, boats, Kun Khmer. Use when CamboVerse or NUM staff ask for a CamboVerse video, reel, short, TikTok, teaser, quiz video or thumbnail, or when they do not know what to make: it proposes ideas with reasons and coaches staff to a stronger video. Renders on this computer with a browser and ffmpeg; no video API, no GPU, no voice-over.
+description: Make short vertical videos (9:16, 31-50 s) with a thumbnail and caption for Facebook, YouTube Shorts and TikTok from the CamboVerse open repository - provinces, avatars, songs, houses, instruments, games, attire, yantras, carts, boats, Kun Khmer. Use when CamboVerse or NUM staff ask for a CamboVerse video, reel, short, TikTok, teaser, quiz video or thumbnail, or when they do not know what to make: it proposes ideas with reasons and coaches staff to a stronger video. Renders on this computer with a browser and ffmpeg; no video API, no GPU, no voice-over.
 ---
 
 # CamboVerse micro videos

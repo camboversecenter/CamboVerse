@@ -10,7 +10,7 @@
 - Words hit in the middle or the lower part of the screen, then clear. Nothing is parked at the top. Where there is a face, words stay below it.
 - **No notices inside the scenes.** AI, draft, mock-up, licence, credit and GitHub lines are written on the end card, below the logos, by the engine. The end card needs 5 s.
 - Everything sits on one centre line with equal margins; the check fails if it does not.
-- `*word*` = gold. Total 31-58 s.
+- `*word*` = gold. Total 31-50 s, never longer (staff rule, 2026-12-28).
 
 | type | fields | use |
 |---|---|---|
@@ -33,7 +33,7 @@
 | `get` | km?, en? | required: "not finished, continue it, find it on GitHub" in three hits, 5 s |
 | `end` | | required, last: logos, then all notices below them. 5 s |
 
-`app` values, full screen: `print` (3D printer), `film` (morning, evening, night; `floor` = where a flat item ends in % of its picture, so that it stands on the ground, basket 57), `repaint` (colours), `puzzle`, `spots` (tap to learn: spots: [{x, y, km, en}], x and y in % of the picture; look at the review sheet and move them). On a phone: `web` (code and a turning model), `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
+`app` values, full screen: `print` (3D printer), `film` (morning, evening, night; `floor` = where a flat item ends in % of its picture, so that it stands on the ground, basket 57; optional `hold` (km) + `holdEn`: simple 3D vegetables drop into the thing and one short line says what it is for. Only for baskets and trays that keep food, not for every tool, and no more detail than that), `repaint` (colours), `puzzle`, `spots` (tap to learn: spots: [{x, y, km, en}], x and y in % of the picture; look at the review sheet and move them). On a phone: `web` (code and a turning model), `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
 
 `thumb`: `{subject, km, mystery?}`. 2-4 syllables, a question or a command, not the video title.
 
