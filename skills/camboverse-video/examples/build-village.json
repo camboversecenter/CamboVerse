@@ -15,9 +15,21 @@
    "en": "Want a Khmer village in your game?"
   },
   {
+   "type": "why",
+   "dur": 6,
+   "subject": "houses/koh-dach-v3",
+   "what": "ផ្ទះ​ខ្មែរ 3D​ *៨ ខ្នង*",
+   "who": "អ្នក​បង្កើត​ហ្គេម",
+   "en": [
+    "8 Khmer houses in 3D",
+    "Free to use",
+    "For game makers"
+   ]
+  },
+  {
    "type": "reel",
-   "dur": 10.5,
-   "km": "ផ្ទះ​ណា *ស្អាត​ជាង?*",
+   "dur": 8.5,
+   "km": "ផ្ទះ​ណា\n*ស្អាត​ជាង?*",
    "en": "Tap to pause. Pick your house.",
    "step": 0.9,
    "items": [
@@ -33,7 +45,7 @@
   },
   {
    "type": "app",
-   "dur": 10.5,
+   "dur": 8,
    "subject": "houses/keng-v1",
    "app": "build",
    "items": [
@@ -41,16 +53,16 @@
     "houses/pet-v1",
     "houses/rong-v1"
    ],
-   "km": "ដាក់ ដាក់ *រួចរាល់!*",
-   "en": "8 free 3D houses, ready to place"
+   "km": "ដាក់!\nដាក់!\n*ភូមិ​រួច​រាល់!*",
+   "en": "Place them. Your village is ready."
   },
   {
    "type": "get",
-   "dur": 5.5
+   "dur": 6.5
   },
   {
    "type": "end",
-   "dur": 3
+   "dur": 2.5
   }
  ],
  "caption": {

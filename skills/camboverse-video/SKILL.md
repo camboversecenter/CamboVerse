@@ -5,6 +5,8 @@ description: Make short vertical videos (9:16, 31-58 s) with a thumbnail and cap
 
 # CamboVerse micro videos
 
+This is video, not a slide: text jumps in, hits and leaves, and pictures carry the scene.
+
 One video = one small idea, fun first, then one thing a developer or startup could build with it. Make many small videos about a subject, not one that explains everything.
 
 ## Before the first video
@@ -24,7 +26,8 @@ Run `node scripts/check.mjs`. Tell staff in simple words what is missing:
 | Part | Time | Job |
 |---|---|---|
 | Hook | 0-4 s | A question or a mystery. No logo, no greeting, no "welcome". |
-| Play | 8-17 s | Guess, pause, vote, take apart, draw. The viewer does something. |
+| **Purpose** | 5-6 s, before second 13 | The `why` scene: what we made, that it is free, who it is for. A stranger must be able to say what the video is for. |
+| Play | 8-12 s | Guess, pause, vote, take apart, draw. The viewer does something. |
 | Use | 7-10 s | One phone mock-up: chat, player, game, AR, build or lesson. |
 | Get | 5-6 s | Not finished, continue it. GitHub, licence, credit. |
 | End | 3 s | NUM logo and CamboVerse logo only. |

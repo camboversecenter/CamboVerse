@@ -19,6 +19,8 @@ Then say **which one you would choose and why**, in one sentence. Always include
 Reasons must be about this idea. "It is interesting" or "it promotes culture" is not a reason. Never promise views or invent statistics.
 
 ## 2. Challenge, before making it
+First the **purpose**, always. Finish this sentence together: "After this video, a ___ knows that CamboVerse made ___, and can use it to ___." One audience, one thing, one use. If it needs the word "and" twice, it is two videos. This sentence becomes the `why` scene (`what`, `who`).
+
 When staff choose, do not start at once. Ask **two** questions from this list, the ones that matter most for this idea, and offer your own answer to each so that nobody gets stuck:
 
 - "Cover the title. Would your friend still stop in the first second? What would they see?"
