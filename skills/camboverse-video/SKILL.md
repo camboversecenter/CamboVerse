@@ -17,7 +17,7 @@ This is video, not a slide: text jumps in, hits and leaves, and pictures carry t
 
 ## Before the first video
 Run `node scripts/check.mjs`. Tell staff in simple words what is missing:
-- **NUM logo**: ask for the official file. Never draw, download or generate one. Without it only `--draft` works, and a draft is never posted.
+- **NUM logo**: `assets/logos/num-logo.png` is used by itself. Never change, redraw or generate it, or swap it for another copy; a new file comes only from staff. The logo being there does not mean a video may be posted: a Khmer speaker checks the words and staff decide.
 - **Sound effects**: videos without a song use the skill's own effects (`assets/sound/`, made by `scripts/sfx.py`). A file with the same name in `./sfx/` replaces one. Those may come from Pixabay: staff download them, because the site blocks scripts. Do not commit Pixabay files.
 
 ## Make a video
