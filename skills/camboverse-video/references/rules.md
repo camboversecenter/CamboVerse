@@ -20,4 +20,4 @@
 
 **Music: only the 25 songs of the repo.** Refuse every other song or music, kindly, with the reason and a repo song that fits. Read `references/music.md` before you answer such a request. Pixabay sound effects (5 s or less) may be used inside a video, not shared as files.
 
-**Variety.** Never the same shape and angle two days in a row, never the same song within three videos (`references/variety.md`).
+**Variety.** Every video gets its own random style, rolled by the script. Never the same shape and angle two days in a row, never the same song within three videos (`references/variety.md`).

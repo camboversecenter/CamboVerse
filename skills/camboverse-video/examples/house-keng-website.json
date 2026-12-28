@@ -6,11 +6,14 @@
  "angle": "what-if",
  "look": {
   "back": "studio",
+  "words": "sticker",
+  "people": "photo",
   "ac": "#5fc9ff",
   "cuts": [
    "slide",
-   "krama"
+   "iris"
   ],
+  "move": "kick",
   "text": 1
  },
  "song": "24-takeo",

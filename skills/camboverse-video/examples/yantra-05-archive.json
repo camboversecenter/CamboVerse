@@ -5,12 +5,15 @@
  "shape": "question",
  "angle": "keep",
  "look": {
-  "back": "rays",
+  "back": "rings",
+  "words": "moul",
+  "people": "photo",
   "ac": "#ffc94a",
   "cuts": [
    "krama",
-   "rise"
+   "iris"
   ],
+  "move": "still",
   "text": 0
  },
  "song": "02-banteay-meanchey",

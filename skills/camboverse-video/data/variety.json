@@ -67,6 +67,29 @@
     "get"
    ],
    "needs": "meet"
+  },
+  {
+   "id": "show-then-tell",
+   "does": "Short hook, the demo at once, and only then why",
+   "order": [
+    "hook3",
+    "demo",
+    "why",
+    "ask",
+    "get"
+   ]
+  },
+  {
+   "id": "fact-first",
+   "does": "Opens on the item with two surprising facts, then the question",
+   "order": [
+    "spin",
+    "hook",
+    "why",
+    "demo",
+    "get"
+   ],
+   "needs": "glb"
   }
  ],
  "angles": [
@@ -129,6 +152,42 @@
    "en": "Point at one detail people miss",
    "like": "Look at the roof. See it?",
    "calm": true
+  },
+  {
+   "id": "not-this",
+   "en": "Rule out funny wrong answers first",
+   "like": "Not a hat. Not a boat.",
+   "calm": false
+  },
+  {
+   "id": "two-worlds",
+   "en": "Join old and new",
+   "like": "Grandfather's cart, in a racing game?",
+   "calm": false
+  },
+  {
+   "id": "mission",
+   "en": "Give a small mission with an end",
+   "like": "Tonight: one house, one web page",
+   "calm": false
+  },
+  {
+   "id": "first-time",
+   "en": "A first time",
+   "like": "Your first 3D print?",
+   "calm": false
+  },
+  {
+   "id": "listen",
+   "en": "Ask for ears, not eyes",
+   "like": "Close your eyes. Which province?",
+   "calm": false
+  },
+  {
+   "id": "for-whom",
+   "en": "Think of someone the viewer loves",
+   "like": "A puzzle for your little sister?",
+   "calm": true
   }
  ],
  "feelings": [
@@ -159,7 +218,14 @@
   "studio",
   "krama",
   "rings",
-  "dusk"
+  "dusk",
+  "halftone",
+  "stripes",
+  "paper",
+  "blocks",
+  "grid",
+  "waves",
+  "lotus"
  ],
  "colours": [
   "#ff8f5e",
@@ -167,28 +233,63 @@
   "#7fe08a",
   "#5fc9ff",
   "#ff9ec4",
-  "#c9a2ff"
+  "#c9a2ff",
+  "#ff6b5e",
+  "#3fd6c0",
+  "#d6e85a",
+  "#8fa8ff"
  ],
  "cuts": [
-  [
+  "krama",
+  "zoom",
+  "slide",
+  "rise",
+  "iris",
+  "door",
+  "blind",
+  "tip"
+ ],
+ "words": [
+  "outline",
+  "moul",
+  "modern",
+  "cutout",
+  "sticker",
+  "ribbon",
+  "neon",
+  "block"
+ ],
+ "people": [
+  "photo",
+  "colour",
+  "duo",
+  "night",
+  "window"
+ ],
+ "moves": [
+  "still",
+  "kick",
+  "sway"
+ ],
+ "calm": {
+  "backs": [
+   "rays",
+   "rings",
+   "dusk",
+   "waves"
+  ],
+  "words": [
+   "outline",
+   "moul",
+   "modern"
+  ],
+  "cuts": [
    "krama",
-   "zoom"
-  ],
-  [
-   "slide",
-   "krama"
-  ],
-  [
    "rise",
-   "zoom"
+   "iris"
   ],
-  [
-   "zoom",
-   "slide"
-  ],
-  [
-   "krama",
-   "rise"
+  "colours": [
+   "#ffc94a"
   ]
- ]
+ }
 }

@@ -5,15 +5,27 @@ A page becomes boring when viewers know the next second before it comes. So the 
 **Random means the treatment, not the facts.** Facts, purpose, licence, notices, end card, fonts, the gold words and respect never change. That is how people recognise us. The rest should surprise.
 
 ## The dice
-- **Shape** (order of the story): `question`, `result-first`, `mystery`, `quiz`, `builder`, `close-up`.
-- **Angle** (how the first line speaks): `what-if`, `dare`, `number`, `memory`, `i-cant`, `keep`, `job`, `choice`, `child`, `look-close`.
+- **Shape** (order of the story): `question`, `result-first`, `mystery`, `quiz`, `builder`, `close-up`, `show-then-tell`, `fact-first`.
+- **Angle** (how the first line speaks): `what-if`, `dare`, `number`, `memory`, `i-cant`, `keep`, `job`, `choice`, `child`, `look-close`, `not-this`, `two-worlds`, `mission`, `first-time`, `listen`, `for-whom`.
 - **Feeling**: write it on paper before the hook. A video with no feeling is an advertisement.
 - **Twist**: one small limit, such as "no adjective". Limits make better ideas than freedom.
-- **Look**: `look: {back, ac, cuts, text}` in the file. Backgrounds: rays, studio, krama, rings, dusk.
+- **Style** (`look` in the file), rolled for **every** video. Never choose it by hand, never copy it from an example or from yesterday:
+
+| Part | Choices |
+|---|---|
+| `back`, behind an item | rays, studio, krama, rings, dusk, halftone, stripes, paper, blocks, grid, waves, lotus |
+| `words`, how text looks | outline, moul, modern, cutout, sticker, ribbon, neon, block |
+| `people`, how a character stands | photo, colour, duo, night, window |
+| `cuts`, two of | krama, zoom, slide, rise, iris, door, blind, tip |
+| `move`, camera | still, kick (on the beat), sway |
+| `ac`, colour | 10 colours |
+| `text`, how words fly | 9 ways in, 7 ways out |
+
+The roll avoids what the last videos used. `render.mjs` refuses a background or a word style that one of the last two videos had. If a style looks bad with this item (look at the review sheet), do not repair it by hand: `node scripts/plan.mjs restyle <video.json>` rolls a new one.
 
 If a roll does not fit, roll again or change **one** die and say why. Do not go back to `question` because it is easy.
 
-Sacred things (yantras) get only calm shapes and angles, never a dare or a joke.
+Sacred things (yantras) get only calm shapes, angles and styles, never a dare or a joke.
 
 ## The boring test, before rendering
 Show staff the last three videos and the new one. If two answers are yes, change the shape or angle:
@@ -40,4 +52,4 @@ Show this to staff who say "I have no idea". Khmer must sound spoken, not writte
 | look-close | Two-tier roof | The roof. Count again. |
 
 ## A good week
-Seven posts: at least five topics, four shapes, five songs. One is only for fun, one is only for developers, one is brave. After a video does well, make its **second part with another use**, not a copy.
+Seven posts: at least five topics, four shapes, five songs, and seven different styles. One is only for fun, one is only for developers, one is brave. After a video does well, make its **second part with another use**, not a copy.

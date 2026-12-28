@@ -5,12 +5,15 @@
  "shape": "quiz",
  "angle": "number",
  "look": {
-  "back": "krama",
+  "back": "paper",
+  "words": "block",
+  "people": "photo",
   "ac": "#7fe08a",
   "cuts": [
-   "zoom",
+   "tip",
    "slide"
   ],
+  "move": "kick",
   "text": 5
  },
  "song": "24-takeo",

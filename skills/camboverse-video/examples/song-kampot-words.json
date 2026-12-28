@@ -5,13 +5,16 @@
  "shape": "question",
  "angle": "dare",
  "look": {
-  "back": "rays",
-  "ac": "#7fe08a",
+  "back": "blocks",
+  "words": "modern",
+  "people": "duo",
+  "ac": "#d6e85a",
   "cuts": [
-   "zoom",
-   "slide"
+   "door",
+   "tip"
   ],
-  "text": 2
+  "move": "kick",
+  "text": 7
  },
  "song": "08-kampot",
  "thumb": {

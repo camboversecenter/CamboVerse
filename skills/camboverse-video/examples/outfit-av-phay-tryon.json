@@ -6,11 +6,14 @@
  "angle": "job",
  "look": {
   "back": "dusk",
+  "words": "ribbon",
+  "people": "photo",
   "ac": "#ff9ec4",
   "cuts": [
-   "zoom",
+   "door",
    "slide"
   ],
+  "move": "still",
   "text": 3
  },
  "song": "08-kampot",

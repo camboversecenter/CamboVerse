@@ -5,12 +5,15 @@
  "shape": "result-first",
  "angle": "choice",
  "look": {
-  "back": "rays",
-  "ac": "#ffc94a",
+  "back": "halftone",
+  "words": "cutout",
+  "people": "window",
+  "ac": "#ff6b5e",
   "cuts": [
    "rise",
    "zoom"
   ],
+  "move": "sway",
   "text": 2
  },
  "song": "21-siem-reap",

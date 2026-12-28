@@ -5,12 +5,15 @@
  "shape": "mystery",
  "angle": "number",
  "look": {
-  "back": "rings",
-  "ac": "#ffc94a",
+  "back": "grid",
+  "words": "neon",
+  "people": "photo",
+  "ac": "#8fa8ff",
   "cuts": [
-   "krama",
-   "rise"
+   "blind",
+   "zoom"
   ],
+  "move": "kick",
   "text": 4
  },
  "song": "24-takeo",

@@ -5,13 +5,16 @@
  "shape": "close-up",
  "angle": "job",
  "look": {
-  "back": "rays",
-  "ac": "#5fc9ff",
+  "back": "waves",
+  "words": "sticker",
+  "people": "colour",
+  "ac": "#3fd6c0",
   "cuts": [
-   "slide",
+   "iris",
    "krama"
   ],
-  "text": 1
+  "move": "sway",
+  "text": 6
  },
  "song": "08-kampot",
  "thumb": {

@@ -11,7 +11,7 @@ The plan is one post a day for years, so save ideas: if a second use appears whi
 
 **Two hard rules, for everyone:**
 1. **Music: only the 25 songs of the CamboVerse repo.** If staff ask for any other song or music (a trending sound, a famous song, a cover, a few seconds, "with credit"), refuse, explain why in friendly words, and offer a repo song with the same feeling. Read `references/music.md` first. Never work around it.
-2. **Never the same video twice.** Shape, angle, feeling, look and song are rolled at random for each video, and a repeat is refused. Read `references/variety.md` once per session.
+2. **A random style for every video.** Story shape, angle, feeling, song and the whole visual style (background, text style, character style, colour, cuts, camera) are rolled by the script for each video. Never pick a style by hand, never reuse one because it worked or because staff like it; a repeat is refused. `node scripts/plan.mjs restyle <video.json>` rolls again. Read `references/variety.md` once per session.
 
 This is video, not a slide: text jumps in, hits and leaves, and pictures carry the scene.
 
@@ -56,5 +56,7 @@ The **order changes** with the shape:
 | quiz | guess with countdown, why, demo, get |
 | builder | dare, steps, why, demo, get |
 | close-up | hook, meet the item or character, why, demo, get |
+| show-then-tell | short hook, demo, why, question to the viewer, get |
+| fact-first | item with two facts, hook, why, demo, get |
 
-`render.mjs` refuses: outside music, two items, two demos, a repeat of the last video's shape and angle, a song from the last three videos, and lines still marked TODO.
+`render.mjs` refuses: outside music, two items, two demos, a repeat of the last video's shape and angle, a background or text style from the last two videos, a song from the last three videos, and lines still marked TODO.
