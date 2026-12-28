@@ -38,3 +38,6 @@ Copy exact fields from `examples/` when unsure; `engine/engine.js` has one funct
 
 ## Before choosing an item
 Run `node scripts/spin.mjs <item id> still` and look at the picture. A few game models are small figures on a big mat, or one plain stone. They look dull alone: use `lesson` or `spots` for them, or choose another item.
+
+## End card
+Built by itself: both logos side by side, the GitHub name, then a table of notices (licence, credit, AI, song, use). Do not add text to it. Look at `out/<id>/end-card.jpg` after `--check`. A NUM logo with a transparent or white background looks best.
