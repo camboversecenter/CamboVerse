@@ -1,0 +1,61 @@
+{
+ "id": "build-village",
+ "subject": "houses/rong-deung-v3",
+ "song": "24-takeo",
+ "thumb": {
+  "subject": "houses/rong-deung-v3",
+  "km": "សង់ភូមិ!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 4,
+   "subject": "houses/rong-deung-v3",
+   "km": "ចង់​សង់​ភូមិ​ខ្មែរ\n*ក្នុង​ហ្គេម?*",
+   "en": "Want a Khmer village in your game?"
+  },
+  {
+   "type": "reel",
+   "dur": 10.5,
+   "km": "ផ្ទះ​ណា *ស្អាត​ជាង?*",
+   "en": "Tap to pause. Pick your house.",
+   "step": 0.9,
+   "items": [
+    "houses/rong-deung-v3",
+    "houses/koh-dach-v3",
+    "houses/koh-dach-2-v1",
+    "houses/rong-daol-v1",
+    "houses/pet-v1",
+    "houses/keng-v1",
+    "houses/rong-v1",
+    "houses/khmer-v1"
+   ]
+  },
+  {
+   "type": "app",
+   "dur": 10.5,
+   "subject": "houses/keng-v1",
+   "app": "build",
+   "items": [
+    "houses/keng-v1",
+    "houses/pet-v1",
+    "houses/rong-v1"
+   ],
+   "km": "ដាក់ ដាក់ *រួចរាល់!*",
+   "en": "8 free 3D houses, ready to place"
+  },
+  {
+   "type": "get",
+   "dur": 5.5
+  },
+  {
+   "type": "end",
+   "dur": 3
+  }
+ ],
+ "caption": {
+  "km": "ផ្ទះណាស្អាតជាងគេសម្រាប់អ្នក? 🏡 ប្រាប់ក្នុង comment!",
+  "en": "8 Khmer houses in open 3D. Which one would you build with?",
+  "tags": "#CamboVerse #KhmerHouse #GameDev #3D #OpenSource"
+ }
+}

@@ -1,0 +1,17 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from "three"; import { GLTFLoader } from "/vendor/three/loaders/GLTFLoader.js"; import { MeshoptDecoder } from "/vendor/three/libs/meshopt_decoder.module.js"; import { RoomEnvironment } from "/vendor/three/environments/RoomEnvironment.js";
+window.go = async o => { const S = o.size, rd = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); rd.setSize(S, S); rd.toneMapping = THREE.ACESFilmicToneMapping; rd.toneMappingExposure = o.exposure || 1.15;
+  const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(rd).fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .75;
+  const k = new THREE.DirectionalLight(0xfff0d8, 2.6), f = new THREE.DirectionalLight(0xbfe0ff, 1.1); k.position.set(3, 5, 4); f.position.set(-4, 2, -3); sc.add(k, f);
+  const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const g = await L.loadAsync("/model.glb"), m = g.scene; m.rotation.set(...(o.tilt || [0, 0, 0]).map(x => x * Math.PI / 180)); const piv = new THREE.Group(); piv.add(m); sc.add(piv); piv.updateMatrixWorld(true);
+  let mix = null, clip = g.animations[0]; if (o.mode === "anim") { if (!clip) throw Error("This model has no animation"); mix = new THREE.AnimationMixer(m); mix.clipAction(clip).play(); mix.setTime(0); piv.updateMatrixWorld(true); }
+  const box = new THREE.Box3().setFromObject(m, true), c = box.getCenter(new THREE.Vector3()), z = box.getSize(new THREE.Vector3()); m.position.sub(c); piv.updateMatrixWorld(true);
+  const parts = []; if (o.mode === "parts") m.traverse(n => { if (n.isMesh) { const b = new THREE.Box3().setFromObject(n, true).getCenter(new THREE.Vector3()); parts.push({ n, p: n.position.clone(), d: b, inv: n.parent.matrixWorld.clone().invert() }); } });
+  const rad = Math.hypot(z.x, z.z) / 2, el = (o.elev ?? 14) * Math.PI / 180, fov = 24, spread = o.mode === "parts" ? 1.55 : 1; const half = Math.max(rad * spread, (z.y / 2 * spread) * Math.cos(el) + rad * Math.sin(el)) * 1.03, dist = half / Math.sin(fov / 2 * Math.PI / 180);
+  const cam = new THREE.PerspectiveCamera(fov, 1, dist / 50, dist * 4); cam.position.set(0, Math.sin(el) * dist, Math.cos(el) * dist); cam.lookAt(0, 0, 0);
+  window.frame = i => { const u = i / o.frames; piv.rotation.y = (o.start || 0) * Math.PI / 180 + (o.mode === "spin" ? u * 2 * Math.PI : o.mode === "parts" ? u * 1.9 : Math.sin(u * 6.283) * .25);
+    if (mix) mix.setTime(u * Math.min(clip.duration, o.seconds || 6)); parts.forEach((q, j) => { const e = u < .15 ? 0 : 1 - (1 - (u - .15) / .85) ** 3, w = q.d.clone().multiplyScalar(e * 1.0); const a = q.inv.clone(); a.setPosition(0, 0, 0); q.n.position.copy(q.p).add(w.applyMatrix4(a)); });
+    rd.render(sc, cam); return rd.domElement.toDataURL("image/webp", .9); };
+  window.READY = true; };
+</script>

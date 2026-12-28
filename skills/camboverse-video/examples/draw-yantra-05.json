@@ -1,0 +1,52 @@
+{
+ "id": "draw-yantra-05",
+ "subject": "sak-yant/05",
+ "song": "02-banteay-meanchey",
+ "thumb": {
+  "subject": "sak-yant/05",
+  "km": "យ័ន្តខ្មែរ"
+ },
+ "scenes": [
+  {
+   "type": "draw",
+   "dur": 13,
+   "subject": "sak-yant/05",
+   "en": "From the book «វេទមន្តខ្មែរ», p. 45"
+  },
+  {
+   "type": "show",
+   "dur": 7,
+   "image": "camboverse-sak-yant/previews/yantra05-demo-v2.jpg",
+   "fit": "contain",
+   "km": "លើ​ក្រណាត់ និង​*លើ​ខ្នង*",
+   "en": "On cloth and as a tattoo, in 3D"
+  },
+  {
+   "type": "open",
+   "dur": 6.5,
+   "have": [
+    "SVG",
+    "3D GLB",
+    "PNG"
+   ],
+   "add": [
+    "សារមន្ទីរ",
+    "App រៀន",
+    "គំនិត​អ្នក"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 5.5
+  },
+  {
+   "type": "end",
+   "dur": 3
+  }
+ ],
+ "caption": {
+  "km": "យ័ន្តខ្មែរ ពីសៀវភៅ «វេទមន្តខ្មែរ» ឥឡូវជាឯកសារបើកចំហ សម្រាប់ការសិក្សា និងការអភិរក្ស។ សូមប្រើដោយគោរព។",
+  "en": "A Khmer yantra traced from the book, now open data for study and preservation. Please use it with respect.",
+  "tags": "#CamboVerse #SakYant #KhmerHeritage #OpenData"
+ }
+}

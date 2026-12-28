@@ -1,0 +1,7 @@
+{ "id": "guess-siem-reap", "subject": "21-siem-reap", "song": "21-siem-reap",
+  "thumb": { "subject": "21-siem-reap", "km": "គាត់ជានរណា?", "mystery": true },
+  "scenes": [
+    { "type": "guess", "dur": 17, "answer": "21-siem-reap", "km": "គាត់​មក​ពី *ខេត្ត​ណា?*", "clues": ["មាន​បឹង​ធំ", "ត្បាញ​សូត្រ", "ប្រាសាទ​ល្បី"], "options": ["08-kampot", "21-siem-reap", "10-kep"] },
+    { "type": "app", "dur": 9.5, "subject": "21-siem-reap", "app": "chat", "km": "ដាក់​គាត់​ក្នុង *App អ្នក*", "en": "A free tour guide for your app", "lines": [{ "me": true, "km": "ល្ងាច​នេះ ទៅ​ណា​ល្អ?" }, { "km": "ខ្ញុំ​ជា​តួអង្គ AI! តោះ​ទៅ ផ្សារ​រាត្រី" }, { "me": true, "km": "មាន​អ្វី​ខ្លះ?" }, { "km": "ម្ហូប និង​សិប្បកម្ម!" }] },
+    { "type": "get", "dur": 6 }, { "type": "end", "dur": 3 } ],
+  "caption": { "km": "ទាយមើល! គាត់មកពីខេត្តណា? 🤔 សរសេរចម្លើយក្នុង comment!", "en": "Guess the province! Then put this AI guide in your own app.", "tags": "#CamboVerse #Quiz #OpenSource #Startup" } }

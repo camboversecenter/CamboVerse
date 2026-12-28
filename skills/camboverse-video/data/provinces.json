@@ -1,0 +1,652 @@
+[
+ {
+  "id": "01-phnom-penh",
+  "province": "Phnom Penh",
+  "provinceKm": "ភ្នំពេញ",
+  "name": "Penh",
+  "nameKm": "ពេញ",
+  "gender": "f",
+  "songKm": "ភ្នំពេញ រាជធានីកម្ពុជា",
+  "songFile": "camboverse-provinces/01-phnom-penh/song/phnom-penh-capital-of-cambodia.mp3",
+  "accent": "#ffb347",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    307,
+    194,
+    596,
+    1120
+   ],
+   "headTop": 194,
+   "headX": 456
+  },
+  "faceTop": 52,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "02-banteay-meanchey",
+  "province": "Banteay Meanchey",
+  "provinceKm": "បន្ទាយមានជ័យ",
+  "name": "Kosal",
+  "nameKm": "កុសល",
+  "gender": "m",
+  "songKm": "បន្ទាយមានជ័យ ដួងចិត្តបុរាណ",
+  "songFile": "camboverse-provinces/02-banteay-meanchey/song/banteay-meanchey-ancient-heart.mp3",
+  "accent": "#ff7a59",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    318,
+    275,
+    579,
+    1118
+   ],
+   "headTop": 275,
+   "headX": 448
+  },
+  "faceTop": 58,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "03-battambang",
+  "province": "Battambang",
+  "provinceKm": "បាត់ដំបង",
+  "name": "Rachana",
+  "nameKm": "រចនា",
+  "gender": "f",
+  "songKm": "បាត់ដំបងបណ្ដូលចិត្ត",
+  "songFile": "camboverse-provinces/03-battambang/song/battambang-beloved.mp3",
+  "accent": "#ff8fb8",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    334,
+    189,
+    578,
+    1143
+   ],
+   "headTop": 189,
+   "headX": 448
+  },
+  "faceTop": 54,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "04-kampong-cham",
+  "province": "Kampong Cham",
+  "provinceKm": "កំពង់ចាម",
+  "name": "Chey",
+  "nameKm": "ជ័យ",
+  "gender": "m",
+  "songKm": "កំពង់ចាម កំពង់ចិត្ត",
+  "songFile": "camboverse-provinces/04-kampong-cham/song/kampong-cham-port-of-the-heart.mp3",
+  "accent": "#ffd34d",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    317,
+    215,
+    582,
+    1105
+   ],
+   "headTop": 215,
+   "headX": 450
+  },
+  "faceTop": 97,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "05-kampong-chhnang",
+  "province": "Kampong Chhnang",
+  "provinceKm": "កំពង់ឆ្នាំង",
+  "name": "Vichea",
+  "nameKm": "វិជ្ជា",
+  "gender": "m",
+  "songKm": "កំពង់ឆ្នាំង ទឹកដីសិប្បកម្ម",
+  "songFile": "camboverse-provinces/05-kampong-chhnang/song/kampong-chhnang-land-of-crafts.mp3",
+  "accent": "#ff9e5e",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    291,
+    141,
+    601,
+    1132
+   ],
+   "headTop": 141,
+   "headX": 450
+  },
+  "faceTop": 38,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "06-kampong-speu",
+  "province": "Kampong Speu",
+  "provinceKm": "កំពង់ស្ពឺ",
+  "name": "Rithy",
+  "nameKm": "ឫទ្ធិ",
+  "gender": "m",
+  "songKm": "កំពង់ស្ពឺ ដែនដីព្រៃស្រល់",
+  "songFile": "camboverse-provinces/06-kampong-speu/song/kampong-speu-pine-land.mp3",
+  "accent": "#ffb84d",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    297,
+    231,
+    601,
+    1123
+   ],
+   "headTop": 231,
+   "headX": 446
+  },
+  "faceTop": 33,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "07-kampong-thom",
+  "province": "Kampong Thom",
+  "provinceKm": "កំពង់ធំ",
+  "name": "Sambo",
+  "nameKm": "សំបូរ",
+  "gender": "f",
+  "songKm": "កំពង់ធំជម្រំចិត្ត",
+  "songFile": "camboverse-provinces/07-kampong-thom/song/kampong-thom-shelter-of-the-heart.mp3",
+  "accent": "#ff8a73",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    242,
+    249,
+    585,
+    1158
+   ],
+   "headTop": 249,
+   "headX": 435
+  },
+  "faceTop": 39,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "08-kampot",
+  "province": "Kampot",
+  "provinceKm": "កំពត",
+  "name": "Theara",
+  "nameKm": "ធារា",
+  "gender": "m",
+  "songKm": "កំពតកំពូលដួងចិត្ត",
+  "songFile": "camboverse-provinces/08-kampot/song/kampot-heart-of-hearts.mp3",
+  "accent": "#8fdc6b",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    304,
+    162,
+    613,
+    1123
+   ],
+   "headTop": 162,
+   "headX": 451
+  },
+  "faceTop": 37,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "09-kandal",
+  "province": "Kandal",
+  "provinceKm": "កណ្ដាល",
+  "name": "Kanha",
+  "nameKm": "កញ្ញា",
+  "gender": "f",
+  "songKm": "កណ្ដាល ដែនដីកេរមរតក",
+  "songFile": "camboverse-provinces/09-kandal/song/kandal-land-of-heritage.mp3",
+  "accent": "#d9a6ff",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    322,
+    195,
+    577,
+    1142
+   ],
+   "headTop": 195,
+   "headX": 449
+  },
+  "faceTop": 41,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "10-kep",
+  "province": "Kep",
+  "provinceKm": "កែប",
+  "name": "Malis",
+  "nameKm": "មាលីស",
+  "gender": "f",
+  "songKm": "កែប ក្ដាមឆ្ងាញ់",
+  "songFile": "camboverse-provinces/10-kep/song/kep-delicious-crab.mp3",
+  "accent": "#5fc9ff",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    305,
+    106,
+    591,
+    1152
+   ],
+   "headTop": 106,
+   "headX": 428
+  },
+  "faceTop": 21,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "11-koh-kong",
+  "province": "Koh Kong",
+  "provinceKm": "កោះកុង",
+  "name": "Samuth",
+  "nameKm": "សមុទ្រ",
+  "gender": "m",
+  "songKm": "កោះកុងទឹកដីសមុទ្រ",
+  "songFile": "camboverse-provinces/11-koh-kong/song/koh-kong-land-of-the-sea.mp3",
+  "accent": "#4fe0c4",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    324,
+    194,
+    602,
+    1098
+   ],
+   "headTop": 194,
+   "headX": 453
+  },
+  "faceTop": 36,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "12-kratie",
+  "province": "Kratie",
+  "provinceKm": "ក្រចេះ",
+  "name": "Sovann",
+  "nameKm": "សុវណ្ណ",
+  "gender": "m",
+  "songKm": "ក្រចេះ ម្លប់ដួងចិត្ត",
+  "songFile": "camboverse-provinces/12-kratie/song/kratie-shade-of-the-heart.mp3",
+  "accent": "#ffa24d",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    330,
+    219,
+    585,
+    1109
+   ],
+   "headTop": 219,
+   "headX": 454
+  },
+  "faceTop": 57,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "13-mondulkiri",
+  "province": "Mondulkiri",
+  "provinceKm": "មណ្ឌលគិរី",
+  "name": "Kiriya",
+  "nameKm": "គិរីយា",
+  "gender": "f",
+  "songKm": "មណ្ឌលគិរី ឋានសួគ៌",
+  "songFile": "camboverse-provinces/13-mondulkiri/song/mondulkiri-paradise.mp3",
+  "accent": "#9be36b",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    340,
+    265,
+    559,
+    1091
+   ],
+   "headTop": 265,
+   "headX": 452
+  },
+  "faceTop": 43,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "14-oddar-meanchey",
+  "province": "Oddar Meanchey",
+  "provinceKm": "ឧត្ដរមានជ័យ",
+  "name": "Udom",
+  "nameKm": "ឧត្ដម",
+  "gender": "m",
+  "songKm": "ឧត្តរមានជ័យ ដែនដីដងរែក",
+  "songFile": "camboverse-provinces/14-oddar-meanchey/song/oddar-meanchey-dangrek-land.mp3",
+  "accent": "#ffe07a",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    242,
+    246,
+    587,
+    1101
+   ],
+   "headTop": 246,
+   "headX": 448
+  },
+  "faceTop": 38,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "15-pailin",
+  "province": "Pailin",
+  "provinceKm": "ប៉ៃលិន",
+  "name": "Pich",
+  "nameKm": "ពេជ្រ",
+  "gender": "m",
+  "songKm": "ប៉ៃលិន ទឹកដីត្បូងពេជ្រ",
+  "songFile": "camboverse-provinces/15-pailin/song/pailin-land-of-gems.mp3",
+  "accent": "#ff6b7a",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    285,
+    88,
+    612,
+    1146
+   ],
+   "headTop": 88,
+   "headX": 451
+  },
+  "faceTop": 25,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "16-preah-sihanouk",
+  "province": "Preah Sihanouk",
+  "provinceKm": "ព្រះសីហនុ",
+  "name": "Morakot",
+  "nameKm": "មរកត",
+  "gender": "f",
+  "songKm": "ព្រះសីហនុ ឋានសួគ៌ឆ្នេរសមុទ្រ",
+  "songFile": "camboverse-provinces/16-preah-sihanouk/song/preah-sihanouk-coastal-paradise.mp3",
+  "accent": "#59d0ff",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    316,
+    148,
+    578,
+    1148
+   ],
+   "headTop": 148,
+   "headX": 452
+  },
+  "faceTop": 32,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "17-preah-vihear",
+  "province": "Preah Vihear",
+  "provinceKm": "ព្រះវិហារ",
+  "name": "Santi",
+  "nameKm": "សន្តិ",
+  "gender": "m",
+  "songKm": "ព្រះវិហារ កន្លែងប្រវត្តិសាស្ត្រ",
+  "songFile": "camboverse-provinces/17-preah-vihear/song/preah-vihear-place-of-history.mp3",
+  "accent": "#a9c8ff",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    316,
+    187,
+    583,
+    1106
+   ],
+   "headTop": 187,
+   "headX": 449
+  },
+  "faceTop": 43,
+  "faceW": 1024,
+  "sensitive": true
+ },
+ {
+  "id": "18-prey-veng",
+  "province": "Prey Veng",
+  "provinceKm": "ព្រៃវែង",
+  "name": "Thida",
+  "nameKm": "ធីតា",
+  "gender": "f",
+  "songKm": "ព្រៃវែង វាលស្រែបៃតង",
+  "songFile": "camboverse-provinces/18-prey-veng/song/prey-veng-green-rice-fields.mp3",
+  "accent": "#ffcf4d",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    328,
+    199,
+    573,
+    1134
+   ],
+   "headTop": 199,
+   "headX": 449
+  },
+  "faceTop": 27,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "19-pursat",
+  "province": "Pursat",
+  "provinceKm": "ពោធិ៍សាត់",
+  "name": "Vireak",
+  "nameKm": "វីរៈ",
+  "gender": "m",
+  "songKm": "ពោធិ៍សាត់ ទឹកដីមនោរម្យ",
+  "songFile": "camboverse-provinces/19-pursat/song/pursat-delightful-land.mp3",
+  "accent": "#ffb02e",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    299,
+    184,
+    593,
+    1129
+   ],
+   "headTop": 184,
+   "headX": 450
+  },
+  "faceTop": 35,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "20-ratanakiri",
+  "province": "Ratanakiri",
+  "provinceKm": "រតនគិរី",
+  "name": "Ratana",
+  "nameKm": "រតនា",
+  "gender": "f",
+  "songKm": "រតនគិរី ទឹកដីធម្មជាតិ",
+  "songFile": "camboverse-provinces/20-ratanakiri/song/ratanakiri-land-of-nature.mp3",
+  "accent": "#ff7d5c",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    340,
+    288,
+    557,
+    1132
+   ],
+   "headTop": 288,
+   "headX": 451
+  },
+  "faceTop": 43,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "21-siem-reap",
+  "province": "Siem Reap",
+  "provinceKm": "សៀមរាប",
+  "name": "Seila",
+  "nameKm": "សិលា",
+  "gender": "m",
+  "songKm": "សៀមរាប ទីក្រុងបុរាណ",
+  "songFile": "camboverse-provinces/21-siem-reap/song/siem-reap-ancient-city.mp3",
+  "accent": "#ffc861",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    298,
+    117,
+    597,
+    1141
+   ],
+   "headTop": 117,
+   "headX": 447
+  },
+  "faceTop": 1,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "22-stung-treng",
+  "province": "Stung Treng",
+  "provinceKm": "ស្ទឹងត្រែង",
+  "name": "Phirun",
+  "nameKm": "ភិរុណ",
+  "gender": "m",
+  "songKm": "ស្ទឹងត្រែង ឋានសួគ៌ទន្លេបួន",
+  "songFile": "camboverse-provinces/22-stung-treng/song/stung-treng-four-rivers.mp3",
+  "accent": "#7fdcff",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    319,
+    253,
+    597,
+    1138
+   ],
+   "headTop": 253,
+   "headX": 446
+  },
+  "faceTop": 59,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "23-svay-rieng",
+  "province": "Svay Rieng",
+  "provinceKm": "ស្វាយរៀង",
+  "name": "Sophea",
+  "nameKm": "សោភា",
+  "gender": "f",
+  "songKm": "ស្វាយរៀង ដែនដីទន្លេវ៉ៃគោ",
+  "songFile": "camboverse-provinces/23-svay-rieng/song/svay-rieng-waiko-river.mp3",
+  "accent": "#6fe38b",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    327,
+    216,
+    581,
+    1136
+   ],
+   "headTop": 216,
+   "headX": 450
+  },
+  "faceTop": 48,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "24-takeo",
+  "province": "Takeo",
+  "provinceKm": "តាកែវ",
+  "name": "Keo",
+  "nameKm": "កែវ",
+  "gender": "f",
+  "songKm": "តាកែវ ទឹកដីប្រវត្តិសាស្ត្រ",
+  "songFile": "camboverse-provinces/24-takeo/song/takeo-land-of-history.mp3",
+  "accent": "#ffd76a",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    326,
+    308,
+    562,
+    1089
+   ],
+   "headTop": 308,
+   "headX": 444
+  },
+  "faceTop": 51,
+  "faceW": 1024,
+  "sensitive": false
+ },
+ {
+  "id": "25-tbong-khmum",
+  "province": "Tbong Khmum",
+  "provinceKm": "ត្បូងឃ្មុំ",
+  "name": "Sambat",
+  "nameKm": "សម្បត្តិ",
+  "gender": "m",
+  "songKm": "ត្បូងឃ្មុំ ទឹកដីសម្បូរសប្បាយ",
+  "songFile": "camboverse-provinces/25-tbong-khmum/song/tbong-khmum-land-of-plenty.mp3",
+  "accent": "#ff9068",
+  "body": {
+   "w": 896,
+   "h": 1200,
+   "box": [
+    319,
+    229,
+    585,
+    1101
+   ],
+   "headTop": 229,
+   "headX": 440
+  },
+  "faceTop": 52,
+  "faceW": 1024,
+  "sensitive": false
+ }
+]

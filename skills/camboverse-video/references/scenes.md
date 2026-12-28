@@ -1,0 +1,30 @@
+# Scenes
+
+`video.json`: `{ id, subject, song, songStart?, bgm?, thumb, scenes, caption: {km, en, tags} }`
+
+- **ref** = province id (`21-siem-reap`) or item id (`houses/keng-v1`, see `data/catalog.json`).
+- `song` = province id. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
+- `*word*` = gold. `\n` = new line. Total 31-58 s.
+
+| type | fields | use |
+|---|---|---|
+| `hook` | subject, km, en, mystery? | first 4 s |
+| `guess` | answer, clues (2-3, under 12 letters), options (3 refs), reveal? (seconds, default 4), km?, after? | 14-17 s quiz with countdown |
+| `reel` | items? (default: all 25 provinces), km, en, step? | "tap to pause" cards, 9-12 s |
+| `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
+| `meet` | subject (province), roles? | avatar says hello |
+| `song` | subject (province) | roneat bars move with the song |
+| `spin` | subject (item), facts (up to 3 short) | turn a 3D model |
+| `parts` | subject (item) | take the model apart and back. Only for models with many parts |
+| `draw` | subject (`sak-yant/..`), en | draws the yantra line by line |
+| `show` | image (path in the repo), km, en, fit? | show a preview picture |
+| `app` | app, subject, km, en + below | use-case phone, always marked mock-up |
+| `open` | have (3), add (3) | "you continue it" tiles |
+| `get` | km?, en?, path? | required: GitHub, licence, credit |
+| `end` | | required, last |
+
+`app` values: `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
+
+`thumb`: `{subject, km, mystery?}`. 2-4 syllables, a question or a command, not the video title.
+
+Copy exact fields from `examples/` when unsure; `engine/engine.js` has one function per scene.

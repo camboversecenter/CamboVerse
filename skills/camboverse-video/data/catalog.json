@@ -1,0 +1,1537 @@
+{
+ "topics": {
+  "provinces": "see provinces.json",
+  "instruments": "ឧបករណ៍ភ្លេង",
+  "houses": "ផ្ទះប្រពៃណីខ្មែរ",
+  "attire": "សម្លៀកបំពាក់ខ្មែរ",
+  "sak-yant": "សាក់យ័ន្ត",
+  "games": "ល្បែងប្រជាប្រិយខ្មែរ",
+  "objects": "ឧបករណ៍ប្រើប្រាស់",
+  "boats": "ទូកង",
+  "carts": "រទេះគោ",
+  "kites": "ខ្លែងខ្មែរ",
+  "farm-tools": "ឧបករណ៍កសិកម្ម",
+  "dance": "របាំ",
+  "kun-khmer": "គុនខ្មែរ"
+ },
+ "items": [
+  {
+   "id": "instruments/tro-ou",
+   "topic": "instruments",
+   "km": "ទ្រអ៊ូ",
+   "en": "tro ou",
+   "glb": "camboverse-instruments/models/tro-ou-v1-normal.glb",
+   "image": "public/previews/life/tro_ou.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "low two-string fiddle with a coconut-shell body [certainty: medium]"
+  },
+  {
+   "id": "instruments/tro-sau",
+   "topic": "instruments",
+   "km": "ទ្រសោ",
+   "en": "tro sau",
+   "glb": "camboverse-instruments/models/tro-sau-v1-normal.glb",
+   "image": "public/previews/life/tro_sau.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "high two-string fiddle with a hardwood tube body [certainty: medium]"
+  },
+  {
+   "id": "instruments/skor-dai",
+   "topic": "instruments",
+   "km": "ស្គរដៃ",
+   "en": "skor dai",
+   "glb": "camboverse-instruments/models/skor-dai-v1-normal.glb",
+   "image": "public/previews/life/skor_dai.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "goblet hand drum [certainty: medium]"
+  },
+  {
+   "id": "instruments/khim",
+   "topic": "instruments",
+   "km": "ឃឹម",
+   "en": "khim",
+   "glb": "camboverse-instruments/models/khim-v1-normal.glb",
+   "image": "public/previews/life/khim.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "hammered dulcimer [certainty: medium]"
+  },
+  {
+   "id": "instruments/roneat-aek",
+   "topic": "instruments",
+   "km": "រនាតឯក",
+   "en": "roneat aek",
+   "glb": "camboverse-instruments/models/roneat-aek-v1-normal.glb",
+   "image": "public/previews/life/roneat_aek.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "high xylophone in a boat-shaped trough [certainty: medium]"
+  },
+  {
+   "id": "instruments/roneat-thung",
+   "topic": "instruments",
+   "km": "រនាតធុង",
+   "en": "roneat thung (roneat thom)",
+   "glb": "camboverse-instruments/models/roneat-thung-v1-normal.glb",
+   "image": "public/previews/life/roneat_thung.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "low xylophone in a box-shaped trough [certainty: medium]"
+  },
+  {
+   "id": "instruments/chhap",
+   "topic": "instruments",
+   "km": "ឆាប",
+   "en": "chhap",
+   "glb": "camboverse-instruments/models/chhap-v1-normal.glb",
+   "image": "public/previews/life/chhap.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "pair of flat cymbals [certainty: high]"
+  },
+  {
+   "id": "instruments/chhing",
+   "topic": "instruments",
+   "km": "ឈឹង",
+   "en": "chhing",
+   "glb": "camboverse-instruments/models/chhing-v1-normal.glb",
+   "image": "public/previews/life/chhing.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "pair of small cup cymbals, the beat-keeper [certainty: high]"
+  },
+  {
+   "id": "instruments/kong-vong-toch",
+   "topic": "instruments",
+   "km": "គងវង់តូច",
+   "en": "kong vong toch",
+   "glb": "camboverse-instruments/models/kong-vong-toch-v1-normal.glb",
+   "image": "public/previews/life/kong_vong_toch.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "small gong circle, 16 gongs [certainty: medium]"
+  },
+  {
+   "id": "instruments/kong-vong-thom",
+   "topic": "instruments",
+   "km": "គងវង់ធំ",
+   "en": "kong vong thom",
+   "glb": "camboverse-instruments/models/kong-vong-thom-v1-normal.glb",
+   "image": "public/previews/life/kong_vong_thom.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "large gong circle, 16 gongs [certainty: medium]"
+  },
+  {
+   "id": "instruments/takhe",
+   "topic": "instruments",
+   "km": "តាខេ",
+   "en": "takhe",
+   "glb": "camboverse-instruments/models/takhe-v1-normal.glb",
+   "image": "public/previews/life/takhe.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "three-string floor zither (crocodile zither) [certainty: low]"
+  },
+  {
+   "id": "instruments/roneat-dek",
+   "topic": "instruments",
+   "km": "រនាតដែក",
+   "en": "roneat dek",
+   "glb": "camboverse-instruments/models/roneat-dek-v1-normal.glb",
+   "image": "public/previews/life/roneat_dek.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "metal xylophone [certainty: medium]"
+  },
+  {
+   "id": "instruments/skor-sampho",
+   "topic": "instruments",
+   "km": "ស្គរសម្ភោរ",
+   "en": "skor sampho",
+   "glb": "camboverse-instruments/models/skor-sampho-v1-normal.glb",
+   "image": "public/previews/life/skor_sampho.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "two-headed barrel drum on a stand [certainty: medium]"
+  },
+  {
+   "id": "instruments/skor-thom",
+   "topic": "instruments",
+   "km": "ស្គរធំ",
+   "en": "skor thom",
+   "glb": "camboverse-instruments/models/skor-thom-v1-normal.glb",
+   "image": "public/previews/life/skor_thom.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "pair of large barrel drums on stands [certainty: medium]"
+  },
+  {
+   "id": "instruments/sralai",
+   "topic": "instruments",
+   "km": "ស្រឡៃ",
+   "en": "sralai",
+   "glb": "camboverse-instruments/models/sralai-v1-normal.glb",
+   "image": "public/previews/life/sralai.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "quadruple-reed oboe [certainty: medium]"
+  },
+  {
+   "id": "instruments/khloy",
+   "topic": "instruments",
+   "km": "ខ្លុយ",
+   "en": "khloy",
+   "glb": "camboverse-instruments/models/khloy-v1-normal.glb",
+   "image": "public/previews/life/khloy.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "bamboo duct flutes (two sizes) [certainty: medium]"
+  },
+  {
+   "id": "instruments/pey-au",
+   "topic": "instruments",
+   "km": "ប៉ីអ",
+   "en": "pey au",
+   "glb": "camboverse-instruments/models/pey-au-v1-normal.glb",
+   "image": "public/previews/life/pey_au.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "bamboo pipe with a free reed in a side mouthpiece [certainty: low]"
+  },
+  {
+   "id": "instruments/pey-pok",
+   "topic": "instruments",
+   "km": "ប៉ីពក",
+   "en": "pey pok",
+   "glb": "camboverse-instruments/models/pey-pok-v1-normal.glb",
+   "image": "public/previews/life/pey_pok.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "long bamboo free-reed pipe [certainty: low]"
+  },
+  {
+   "id": "instruments/sadiev",
+   "topic": "instruments",
+   "km": "សាដៀវ",
+   "en": "sadiev",
+   "glb": "camboverse-instruments/models/sadiev-v1-normal.glb",
+   "image": "public/previews/life/sadiev.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "monochord stick zither with a half-gourd resonator [certainty: low]"
+  },
+  {
+   "id": "instruments/chapei-dong-veng",
+   "topic": "instruments",
+   "km": "ចាប៉ីដងវែង",
+   "en": "chapei dong veng",
+   "glb": "camboverse-instruments/models/chapei-dong-veng-v1-normal.glb",
+   "image": "public/previews/life/chapei_dong_veng.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "long-necked two-string lute [certainty: medium]"
+  },
+  {
+   "id": "instruments/skor-yike",
+   "topic": "instruments",
+   "km": "ស្គរយីកេ",
+   "en": "skor yike",
+   "glb": "camboverse-instruments/models/skor-yike-v1-normal.glb",
+   "image": "public/previews/life/skor_yike.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "bowl-shaped frame drum for yike theatre [certainty: low]"
+  },
+  {
+   "id": "instruments/skor-chhayam",
+   "topic": "instruments",
+   "km": "ស្គរឆៃយ៉ាំ",
+   "en": "skor chhayam",
+   "glb": "camboverse-instruments/models/skor-chhayam-v1-normal.glb",
+   "image": "public/previews/life/skor_chhayam.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-instruments/instruments.json",
+   "note": "pair of tall goblet drums dressed in ruffled cloth [certainty: medium]"
+  },
+  {
+   "id": "objects/lop",
+   "topic": "objects",
+   "km": "លាយ",
+   "en": "Lop",
+   "glb": "camboverse-objects/models/lop-v3-normal.glb",
+   "image": "camboverse-objects/previews/lop-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Woven cone fish trap."
+  },
+  {
+   "id": "objects/tru",
+   "topic": "objects",
+   "km": "ទ្រូ",
+   "en": "Tru",
+   "glb": "camboverse-objects/models/tru-v5-normal.glb",
+   "image": "camboverse-objects/previews/tru-v5_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Spindle fish trap: cone trap at the side, lid at the right end."
+  },
+  {
+   "id": "objects/lon",
+   "topic": "objects",
+   "km": "លាន់",
+   "en": "Lon",
+   "glb": "camboverse-objects/models/lon-v5-normal.glb",
+   "image": "camboverse-objects/previews/lon-v5_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Cylinder fish trap: lids at both ends, woven cone entrance at the side."
+  },
+  {
+   "id": "objects/lu",
+   "topic": "objects",
+   "km": "ទ្រូរង្វើល",
+   "en": "Tru rongveul",
+   "glb": "camboverse-objects/models/lu-v3-normal.glb",
+   "image": "camboverse-objects/previews/lu-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Tall upright trap."
+  },
+  {
+   "id": "objects/angrut",
+   "topic": "objects",
+   "km": "អង្រុត",
+   "en": "Angrut",
+   "glb": "camboverse-objects/models/angrut-v3-normal.glb",
+   "image": "camboverse-objects/previews/angrut-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Plunge basket."
+  },
+  {
+   "id": "objects/kantrong",
+   "topic": "objects",
+   "km": "កន្ត្រងប្រហុក",
+   "en": "Kantrong prahok",
+   "glb": "camboverse-objects/models/kantrong-v5-normal.glb",
+   "image": "camboverse-objects/previews/kantrong-v5_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Prahok scoop-sieve: egg-shaped bag on a bundled handle."
+  },
+  {
+   "id": "objects/chhneang",
+   "topic": "objects",
+   "km": "ឈ្នាង",
+   "en": "Chhneang",
+   "glb": "camboverse-objects/models/chhneang-v9-normal.glb",
+   "image": "camboverse-objects/previews/chhneang-v9_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Scoop fishing basket: straight front on a bar, deep pocket at the back."
+  },
+  {
+   "id": "objects/bangki",
+   "topic": "objects",
+   "km": "បង្គី",
+   "en": "Bangki",
+   "glb": "camboverse-objects/models/bangki-v9-normal.glb",
+   "image": "camboverse-objects/previews/bangki-v9_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Open carrying basket: scoop shape, no front bar, two cord handles."
+  },
+  {
+   "id": "objects/kanchreng",
+   "topic": "objects",
+   "km": "កញ្ច្រែង",
+   "en": "Kanchreng",
+   "glb": "camboverse-objects/models/kanchreng-v3-normal.glb",
+   "image": "camboverse-objects/previews/kanchreng-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Shallow oval basket."
+  },
+  {
+   "id": "objects/chang-er",
+   "topic": "objects",
+   "km": "ចង្អេរ",
+   "en": "Chang-er",
+   "glb": "camboverse-objects/models/chang-er-v3-normal.glb",
+   "image": "camboverse-objects/previews/chang-er-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Large round flat tray."
+  },
+  {
+   "id": "objects/lie",
+   "topic": "objects",
+   "km": "ល្អី",
+   "en": "Lie",
+   "glb": "camboverse-objects/models/lie-v3-normal.glb",
+   "image": "camboverse-objects/previews/lie-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Deep round bowl basket."
+  },
+  {
+   "id": "objects/chhnang",
+   "topic": "objects",
+   "km": "ឆ្នាំងដី",
+   "en": "Chhnang dei",
+   "glb": "camboverse-objects/models/chhnang-v3-normal.glb",
+   "image": "camboverse-objects/previews/chhnang-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Clay pot with lid."
+  },
+  {
+   "id": "objects/tbal",
+   "topic": "objects",
+   "km": "ត្បាល់កិនម្សៅ",
+   "en": "Tbal kin msao",
+   "glb": "camboverse-objects/models/tbal-v3-normal.glb",
+   "image": "camboverse-objects/previews/tbal-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Stone flour mill."
+  },
+  {
+   "id": "objects/rohat",
+   "topic": "objects",
+   "km": "រហាត់អំបោះ",
+   "en": "Rohat ambos",
+   "glb": "camboverse-objects/models/rohat-v3-normal.glb",
+   "image": "camboverse-objects/previews/rohat-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Yarn reel."
+  },
+  {
+   "id": "objects/ladle",
+   "topic": "objects",
+   "km": "កាបោយ",
+   "en": "Kaboy",
+   "glb": "camboverse-objects/models/ladle-v3-normal.glb",
+   "image": "camboverse-objects/previews/ladle-v3_view0.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-objects/objects.json",
+   "note": "Coconut-shell ladle."
+  },
+  {
+   "id": "boats/tuk-ngo",
+   "topic": "boats",
+   "km": "ទូកង",
+   "en": "tuk ngo",
+   "glb": "camboverse-boats/models/tuk-ngo-v2-normal.glb",
+   "image": "camboverse-boats/previews/tuk-ngo-v2_quarter.jpg",
+   "view": {
+    "elev": 10
+   },
+   "source": "camboverse-boats/boats.json",
+   "note": "racing boat of the Water Festival (Bon Om Touk): a long canoe hollowed from one tree, seen as a living naga [certainty: medium]"
+  },
+  {
+   "id": "boats/tuk-ngo-painted",
+   "topic": "boats",
+   "km": "ទូកង",
+   "en": "tuk ngo (painted)",
+   "glb": "camboverse-boats/models/tuk-ngo-painted-v2-normal.glb",
+   "image": "camboverse-boats/previews/tuk-ngo-painted-v2_quarter.jpg",
+   "view": {
+    "elev": 10
+   },
+   "source": "camboverse-boats/boats.json",
+   "note": "racing boat of the Water Festival (Bon Om Touk), in bright festival colours [certainty: medium]"
+  },
+  {
+   "id": "carts/rotes-ko",
+   "topic": "carts",
+   "km": "រទេះគោ",
+   "en": "rotes ko",
+   "glb": "camboverse-carts/models/rotes-ko-v1-normal.glb",
+   "image": "camboverse-carts/previews/rotes-ko-v1_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-carts/carts.json",
+   "note": "ox cart: two tall spoked wheels, a slatted bed and a long shaft for a pair of oxen, carved on the walls of the Bayon [certainty: medium]"
+  },
+  {
+   "id": "carts/rotes-ko-painted",
+   "topic": "carts",
+   "km": "រទេះគោ",
+   "en": "rotes ko (painted)",
+   "glb": "camboverse-carts/models/rotes-ko-painted-v1-normal.glb",
+   "image": "camboverse-carts/previews/rotes-ko-painted-v1_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-carts/carts.json",
+   "note": "ox cart dressed for a festival, in red, green and gold [certainty: medium]"
+  },
+  {
+   "id": "kites/khleng-ek",
+   "topic": "kites",
+   "km": "ខ្លែងអេក",
+   "en": "khleng ek",
+   "glb": "camboverse-kites/models/khleng-ek-v2-normal.glb",
+   "image": "camboverse-kites/previews/khleng-ek-v2_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-kites/kites.json",
+   "note": "humming kite: a bamboo bow (the ek) above it sings in the wind [certainty: medium]"
+  },
+  {
+   "id": "kites/khleng-ek-painted",
+   "topic": "kites",
+   "km": "ខ្លែងអេក",
+   "en": "khleng ek (painted)",
+   "glb": "camboverse-kites/models/khleng-ek-painted-v2-normal.glb",
+   "image": "camboverse-kites/previews/khleng-ek-painted-v2_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-kites/kites.json",
+   "note": "humming kite painted for a festival: lotus, scrolls and flame leaves in gold, red and green [certainty: low]"
+  },
+  {
+   "id": "farm-tools/neangkoal",
+   "topic": "farm-tools",
+   "km": "នង្គ័ល",
+   "en": "neangkoal",
+   "glb": "camboverse-farm-tools/models/neangkoal-v1-normal.glb",
+   "image": "camboverse-farm-tools/previews/neangkoal-v1_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-farm-tools/tools.json",
+   "note": "wooden plough for a pair of oxen or water buffalo: a short sole with an iron share, one handle, and a long beam to the yoke [certainty: medium]"
+  },
+  {
+   "id": "farm-tools/neangkoal-ceremonial",
+   "topic": "farm-tools",
+   "km": "នង្គ័ល",
+   "en": "neangkoal (ceremonial)",
+   "glb": "camboverse-farm-tools/models/neangkoal-ceremonial-v1-normal.glb",
+   "image": "camboverse-farm-tools/previews/neangkoal-ceremonial-v1_quarter.jpg",
+   "view": {
+    "elev": 18
+   },
+   "source": "camboverse-farm-tools/tools.json",
+   "note": "wooden plough dressed for a ceremony, in red lacquer and gold, with a flower garland [certainty: low]"
+  },
+  {
+   "id": "houses/rong-deung-v3",
+   "topic": "houses",
+   "km": "ផ្ទះរោងឌឿង",
+   "en": "traditional house",
+   "glb": "camboverse-houses/models/rong-deung-v3.glb",
+   "image": "camboverse-houses/previews/rong-deung-v3_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "stilt house, hipped lower roof with a raised gable (ឌឿង), carved gables, fan ornament on the ridge"
+  },
+  {
+   "id": "houses/koh-dach-v3",
+   "topic": "houses",
+   "km": "ផ្ទះរោងឌឿង",
+   "en": "Koh Dach",
+   "glb": "camboverse-houses/models/koh-dach-v3.glb",
+   "image": "camboverse-houses/previews/koh-dach-v3_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "taller, steeper stilt house of the same type, on a raised earth platform, 1 m spire finials (កំពូលមេប្រែ), lower kitchen bay at the back with its own stair"
+  },
+  {
+   "id": "houses/koh-dach-2-v1",
+   "topic": "houses",
+   "km": "ផ្ទះរោងឌឿង",
+   "en": "Koh Dach, second house",
+   "glb": "camboverse-houses/models/koh-dach-2-v1.glb",
+   "image": "camboverse-houses/previews/koh-dach-2-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "smaller, lower house of the same type, open entry porch with a railing, concrete pedestals"
+  },
+  {
+   "id": "houses/rong-daol-v1",
+   "topic": "houses",
+   "km": "ផ្ទះរោងដោល",
+   "en": "traditional house",
+   "glb": "camboverse-houses/models/rong-daol-v1.glb",
+   "image": "camboverse-houses/previews/rong-daol-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "steep gable roof, a hipped skirt (ដោល) with a small raised gable at the west end, a plain full gable at the east end, two front stairs. Not measured: shape from photos, sizes estimated"
+  },
+  {
+   "id": "houses/pet-v1",
+   "topic": "houses",
+   "km": "ផ្ទះប៉ិត",
+   "en": "traditional house",
+   "glb": "camboverse-houses/models/pet-v1.glb",
+   "image": "camboverse-houses/previews/pet-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "low roof sloping on all four sides, no gable, finials on the ridge ends, one central front stair. Not measured: shape from a photo, sizes estimated"
+  },
+  {
+   "id": "houses/keng-v1",
+   "topic": "houses",
+   "km": "ផ្ទះកឹង",
+   "en": "traditional house",
+   "glb": "camboverse-houses/models/keng-v1.glb",
+   "image": "camboverse-houses/previews/keng-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "two-tier roof: a low hipped skirt all round, and above it a steep gable roof with sunburst gable faces. Not measured: shape from photos, sizes estimated"
+  },
+  {
+   "id": "houses/rong-v1",
+   "topic": "houses",
+   "km": "ផ្ទះរោង",
+   "en": "also ផ្ទះកន្តាំង",
+   "glb": "camboverse-houses/models/rong-v1.glb",
+   "image": "camboverse-houses/previews/rong-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "the common, plain house: two-slope roof with board gables at both ends. Not measured: shape from a photo and description, sizes estimated"
+  },
+  {
+   "id": "houses/khmer-v1",
+   "topic": "houses",
+   "km": "ផ្ទះខ្មែរ",
+   "en": "traditional house",
+   "glb": "camboverse-houses/models/khmer-v1.glb",
+   "image": "camboverse-houses/previews/khmer-v1_sw.jpg",
+   "view": {
+    "elev": 12,
+    "start": 35
+   },
+   "source": "camboverse-houses/README.md",
+   "note": "the basic Khmer house: a single unit standing alone, with a very steep two-slope roof. Not measured: shape from a written description only, sizes estimated"
+  },
+  {
+   "id": "games/sdach-chang",
+   "topic": "games",
+   "km": "ល្បែងស្តេចចង់",
+   "en": "Sdach Chang / Aeuv",
+   "glb": "camboverse-games/sdach-chang/glb/sdach_aeuv.glb",
+   "image": "camboverse-games/sdach-chang/previews/sdach_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/sdach-chang/rules.md, camboverse-games/sdach-chang/spec.md (book: game 1, pp.1–4)",
+   "note": "done: seat, play area, 4 key moments, rules",
+   "glbs": [
+    "camboverse-games/sdach-chang/glb/sdach_aeuv.glb",
+    "camboverse-games/sdach-chang/glb/sdach_overview.glb",
+    "camboverse-games/sdach-chang/glb/sdach_ride.glb",
+    "camboverse-games/sdach-chang/glb/sdach_seat.glb",
+    "camboverse-games/sdach-chang/glb/sdach_whisper.glb"
+   ]
+  },
+  {
+   "id": "games/chhoung",
+   "topic": "games",
+   "km": "ល្បែងឈូង",
+   "en": "Chhoung",
+   "glb": "camboverse-games/chhoung/glb/chhoung_catch.glb",
+   "image": "camboverse-games/chhoung/previews/chhoung_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/chhoung/rules.md, camboverse-games/chhoung/spec.md (book: game 2, pp.5–9)",
+   "note": "done: ball, two rows, throw, catch, sing-and-dance, captive",
+   "glbs": [
+    "camboverse-games/chhoung/glb/chhoung_ball.glb",
+    "camboverse-games/chhoung/glb/chhoung_catch.glb",
+    "camboverse-games/chhoung/glb/chhoung_dance.glb",
+    "camboverse-games/chhoung/glb/chhoung_overview.glb",
+    "camboverse-games/chhoung/glb/chhoung_prisoner.glb",
+    "camboverse-games/chhoung/glb/chhoung_throw.glb"
+   ]
+  },
+  {
+   "id": "games/chab-kon-khleng",
+   "topic": "games",
+   "km": "ល្បែងចាប់កូនខ្លែង",
+   "en": "Chab Kon Khleng",
+   "glb": "camboverse-games/chab-kon-khleng/glb/chab_ask.glb",
+   "image": "camboverse-games/chab-kon-khleng/previews/chab_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/chab-kon-khleng/rules.md, camboverse-games/chab-kon-khleng/spec.md (book: game 3, pp.10–14)",
+   "note": "done: fire, 4 key moments, song, rules",
+   "glbs": [
+    "camboverse-games/chab-kon-khleng/glb/chab_ask.glb",
+    "camboverse-games/chab-kon-khleng/glb/chab_caught.glb",
+    "camboverse-games/chab-kon-khleng/glb/chab_chase.glb",
+    "camboverse-games/chab-kon-khleng/glb/chab_fire.glb",
+    "camboverse-games/chab-kon-khleng/glb/chab_song.glb"
+   ]
+  },
+  {
+   "id": "games/lot-antoak",
+   "topic": "games",
+   "km": "ល្បែងលោតអន្ទាក់",
+   "en": "Lot Antoak",
+   "glb": "camboverse-games/lot-antoak/glb/lot_astride.glb",
+   "image": "camboverse-games/lot-antoak/previews/lot_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/lot-antoak/rules.md, camboverse-games/lot-antoak/spec.md (book: game 4, pp.14–17)",
+   "note": "done: hand trap, jumpers, jump, touch, astride",
+   "glbs": [
+    "camboverse-games/lot-antoak/glb/lot_astride.glb",
+    "camboverse-games/lot-antoak/glb/lot_jump.glb",
+    "camboverse-games/lot-antoak/glb/lot_ring.glb",
+    "camboverse-games/lot-antoak/glb/lot_touch.glb",
+    "camboverse-games/lot-antoak/glb/lot_trap.glb"
+   ]
+  },
+  {
+   "id": "games/leak-kansaeng",
+   "topic": "games",
+   "km": "ល្បែងលាក់កន្សែង",
+   "en": "Leak Kansaeng",
+   "glb": "camboverse-games/leak-kansaeng/glb/leak_circle.glb",
+   "image": "camboverse-games/leak-kansaeng/previews/leak_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/leak-kansaeng/rules.md, camboverse-games/leak-kansaeng/spec.md (book: game 5, pp.18–20)",
+   "note": "done: kroma, circle, 4 key moments, rules",
+   "glbs": [
+    "camboverse-games/leak-kansaeng/glb/leak_chase.glb",
+    "camboverse-games/leak-kansaeng/glb/leak_circle.glb",
+    "camboverse-games/leak-kansaeng/glb/leak_drop.glb",
+    "camboverse-games/leak-kansaeng/glb/leak_grab.glb",
+    "camboverse-games/leak-kansaeng/glb/leak_kroma.glb"
+   ]
+  },
+  {
+   "id": "games/aob-trolach",
+   "topic": "games",
+   "km": "ល្បែងឱបត្រឡាច",
+   "en": "Aob Trolach",
+   "glb": "camboverse-games/aob-trolach/glb/aob_knock.glb",
+   "image": "camboverse-games/aob-trolach/previews/aob_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/aob-trolach/rules.md, camboverse-games/aob-trolach/spec.md (book: game 6, pp.21–23)",
+   "note": "done: gourd chain, bargain, knock, pick",
+   "glbs": [
+    "camboverse-games/aob-trolach/glb/aob_chain.glb",
+    "camboverse-games/aob-trolach/glb/aob_gourds.glb",
+    "camboverse-games/aob-trolach/glb/aob_knock.glb",
+    "camboverse-games/aob-trolach/glb/aob_pick.glb"
+   ]
+  },
+  {
+   "id": "games/bradal-moan",
+   "topic": "games",
+   "km": "ល្បែងប្រដល់មាន់",
+   "en": "Bradal Moan",
+   "glb": "camboverse-games/bradal-moan/glb/moan_start.glb",
+   "image": "camboverse-games/bradal-moan/previews/moan_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/bradal-moan/rules.md, camboverse-games/bradal-moan/spec.md (book: game 7, pp.24–25)",
+   "note": "done: rooster, hen, handlers; start, match, spar, drink (people only, no animals)",
+   "glbs": [
+    "camboverse-games/bradal-moan/glb/moan_drink.glb",
+    "camboverse-games/bradal-moan/glb/moan_match.glb",
+    "camboverse-games/bradal-moan/glb/moan_spar.glb",
+    "camboverse-games/bradal-moan/glb/moan_start.glb"
+   ]
+  },
+  {
+   "id": "games/grob-moan",
+   "topic": "games",
+   "km": "ល្បែងគ្របមាន់",
+   "en": "Grob Moan",
+   "glb": "camboverse-games/grob-moan/glb/grob_knock.glb",
+   "image": "camboverse-games/grob-moan/previews/grob_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/grob-moan/rules.md, camboverse-games/grob-moan/spec.md (book: game 8, pp.26–28)",
+   "note": "done: covered chicken, setup, knock, reveal (people only)",
+   "glbs": [
+    "camboverse-games/grob-moan/glb/grob_covered.glb",
+    "camboverse-games/grob-moan/glb/grob_knock.glb",
+    "camboverse-games/grob-moan/glb/grob_reveal.glb",
+    "camboverse-games/grob-moan/glb/grob_setup.glb"
+   ]
+  },
+  {
+   "id": "games/bit-puon",
+   "topic": "games",
+   "km": "ល្បែងបិទពួន",
+   "en": "Bit Puon",
+   "glb": "camboverse-games/bit-puon/glb/puon_chase.glb",
+   "image": "camboverse-games/bit-puon/previews/puon_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/bit-puon/rules.md, camboverse-games/bit-puon/spec.md (book: game 9, pp.29–31 (pp.32–33 missing))",
+   "note": "done: base, trees, hide, seek, chase",
+   "glbs": [
+    "camboverse-games/bit-puon/glb/puon_chase.glb",
+    "camboverse-games/bit-puon/glb/puon_ground.glb",
+    "camboverse-games/bit-puon/glb/puon_hide.glb",
+    "camboverse-games/bit-puon/glb/puon_seek.glb"
+   ]
+  },
+  {
+   "id": "games/angkunh",
+   "topic": "games",
+   "km": "ល្បែងអង្គញ់",
+   "en": "Angkunh",
+   "glb": "camboverse-games/angkunh/glb/angkunh_pose_1_baoh.glb",
+   "image": "camboverse-games/angkunh/previews/angkunh_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/angkunh/rules.md, camboverse-games/angkunh/spec.md (book: ch.10, pp.34–43)",
+   "note": "done: seed, field, 6 poses, rules",
+   "glbs": [
+    "camboverse-games/angkunh/glb/angkunh_field_3.glb",
+    "camboverse-games/angkunh/glb/angkunh_field_5.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_1_baoh.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_2_si_kaol.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_3_si_paret.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_4_trakong.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_5_chak_khtek.glb",
+    "camboverse-games/angkunh/glb/angkunh_pose_6_jos.glb",
+    "camboverse-games/angkunh/glb/angkunh_seed.glb"
+   ]
+  },
+  {
+   "id": "games/panhak",
+   "topic": "games",
+   "km": "ល្បែងគោះពញ្ញាក់",
+   "en": "Koh / Teah Panhak",
+   "glb": "camboverse-games/panhak/glb/panhak_koh_salute.glb",
+   "image": "camboverse-games/panhak/previews/panhak_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/panhak/rules.md, camboverse-games/panhak/spec.md (book: game 11, pp.44–46)",
+   "note": "done: salute, five knocks, clapping duel",
+   "glbs": [
+    "camboverse-games/panhak/glb/panhak_koh_salute.glb",
+    "camboverse-games/panhak/glb/panhak_koh_stages.glb",
+    "camboverse-games/panhak/glb/panhak_teah_join.glb",
+    "camboverse-games/panhak/glb/panhak_teah_left.glb",
+    "camboverse-games/panhak/glb/panhak_teah_right.glb",
+    "camboverse-games/panhak/glb/panhak_teah_thighs.glb"
+   ]
+  },
+  {
+   "id": "games/koh-trolok",
+   "topic": "games",
+   "km": "ល្បែងគោះត្រឡោក",
+   "en": "Koh Trolok",
+   "glb": "camboverse-games/koh-trolok/glb/trolok_gate.glb",
+   "image": "camboverse-games/koh-trolok/previews/trolok_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/koh-trolok/rules.md, camboverse-games/koh-trolok/spec.md (book: game 12, pp.47–49)",
+   "note": "done: shells, seated, seven knocks, wedding gate",
+   "glbs": [
+    "camboverse-games/koh-trolok/glb/trolok_gate.glb",
+    "camboverse-games/koh-trolok/glb/trolok_seated.glb",
+    "camboverse-games/koh-trolok/glb/trolok_seven.glb",
+    "camboverse-games/koh-trolok/glb/trolok_shells.glb"
+   ]
+  },
+  {
+   "id": "games/sei",
+   "topic": "games",
+   "km": "ល្បែងសី",
+   "en": "Sei",
+   "glb": "camboverse-games/sei/glb/sei_dak.glb",
+   "image": "camboverse-games/sei/previews/sei_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/sei/rules.md, camboverse-games/sei/spec.md (book: game 13, pp.50–55)",
+   "note": "done: three sei (mi long, dak, pen), ring kicks, knee strike",
+   "glbs": [
+    "camboverse-games/sei/glb/sei_dak.glb",
+    "camboverse-games/sei/glb/sei_milong.glb",
+    "camboverse-games/sei/glb/sei_pen.glb",
+    "camboverse-games/sei/glb/sei_three.glb"
+   ]
+  },
+  {
+   "id": "games/teanh-prot",
+   "topic": "games",
+   "km": "ល្បែងទាញព្រ័ត្រ",
+   "en": "Teanh Prot (tug of war)",
+   "glb": "camboverse-games/teanh-prot/glb/tug_gong.glb",
+   "image": "camboverse-games/teanh-prot/previews/tug_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/teanh-prot/rules.md, camboverse-games/teanh-prot/spec.md (book: game 14, pp.56–59)",
+   "note": "done: rope, gong, 3 key moments, rules",
+   "glbs": [
+    "camboverse-games/teanh-prot/glb/tug_gong.glb",
+    "camboverse-games/teanh-prot/glb/tug_overview.glb",
+    "camboverse-games/teanh-prot/glb/tug_pull.glb",
+    "camboverse-games/teanh-prot/glb/tug_ready.glb",
+    "camboverse-games/teanh-prot/glb/tug_rope.glb"
+   ]
+  },
+  {
+   "id": "games/kon-kol",
+   "topic": "games",
+   "km": "ល្បែងកូនគោល",
+   "en": "Kon Kol",
+   "glb": "camboverse-games/kon-kol/glb/kol_drive.glb",
+   "image": "camboverse-games/kon-kol/previews/kol_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/kon-kol/rules.md, camboverse-games/kon-kol/spec.md (book: game 15, pp.60–63)",
+   "note": "done: hooked sticks, day and ember balls, «កែ» start, strike, drive to goal",
+   "glbs": [
+    "camboverse-games/kon-kol/glb/kol_drive.glb",
+    "camboverse-games/kon-kol/glb/kol_gear.glb",
+    "camboverse-games/kon-kol/glb/kol_kae.glb",
+    "camboverse-games/kon-kol/glb/kol_strike.glb"
+   ]
+  },
+  {
+   "id": "games/reav-bangkang",
+   "topic": "games",
+   "km": "ល្បែងរាវបង្កង",
+   "en": "Reav Bangkang",
+   "glb": "camboverse-games/reav-bangkang/glb/bangkang_catch.glb",
+   "image": "camboverse-games/reav-bangkang/previews/bangkang_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/reav-bangkang/rules.md, camboverse-games/reav-bangkang/spec.md (book: game 16, pp.64–65)",
+   "note": "done: blindfolds, bamboo tube and coconut shell, knock, grope, catch",
+   "glbs": [
+    "camboverse-games/reav-bangkang/glb/bangkang_catch.glb",
+    "camboverse-games/reav-bangkang/glb/bangkang_gear.glb",
+    "camboverse-games/reav-bangkang/glb/bangkang_grope.glb",
+    "camboverse-games/reav-bangkang/glb/bangkang_knock.glb"
+   ]
+  },
+  {
+   "id": "games/baoh-bramat",
+   "topic": "games",
+   "km": "ល្បែងបោះប្រមាត់",
+   "en": "Baoh Bramat",
+   "glb": "camboverse-games/baoh-bramat/glb/bramat_ask.glb",
+   "image": "camboverse-games/baoh-bramat/previews/bramat_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/baoh-bramat/rules.md, camboverse-games/baoh-bramat/spec.md (book: game 17, pp.66–68)",
+   "note": "done: boat, paddles, the call, the chase, the boat tipped over",
+   "glbs": [
+    "camboverse-games/baoh-bramat/glb/bramat_ask.glb",
+    "camboverse-games/baoh-bramat/glb/bramat_boat.glb",
+    "camboverse-games/baoh-bramat/glb/bramat_chase.glb",
+    "camboverse-games/baoh-bramat/glb/bramat_tip.glb"
+   ]
+  },
+  {
+   "id": "games/bay-khom",
+   "topic": "games",
+   "km": "ល្បែងបាយខុំ",
+   "en": "Bay Khom",
+   "glb": "camboverse-games/bay-khom/glb/baykhom_blow.glb",
+   "image": "camboverse-games/bay-khom/previews/baykhom_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/bay-khom/rules.md, camboverse-games/bay-khom/spec.md (book: game 18, pp.69–72)",
+   "note": "done: 10-hole board, 42 seeds, sowing, capture, blowing forfeit",
+   "glbs": [
+    "camboverse-games/bay-khom/glb/baykhom_blow.glb",
+    "camboverse-games/bay-khom/glb/baykhom_board.glb",
+    "camboverse-games/bay-khom/glb/baykhom_capture.glb",
+    "camboverse-games/bay-khom/glb/baykhom_sow.glb"
+   ]
+  },
+  {
+   "id": "games/leak-kon-kas",
+   "topic": "games",
+   "km": "ល្បែងលាក់កូនកាស",
+   "en": "Leak Kon Kas",
+   "glb": "camboverse-games/leak-kon-kas/glb/kas_kon_kas.glb",
+   "image": "camboverse-games/leak-kon-kas/previews/kas_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/leak-kon-kas/rules.md, camboverse-games/leak-kon-kas/spec.md (book: game 19, pp.73–74)",
+   "note": "done: floating stick, ring in the water, sink, spot, «ញៀច» chase, ducking",
+   "glbs": [
+    "camboverse-games/leak-kon-kas/glb/kas_kon_kas.glb",
+    "camboverse-games/leak-kon-kas/glb/kas_nyiech.glb",
+    "camboverse-games/leak-kon-kas/glb/kas_show.glb",
+    "camboverse-games/leak-kon-kas/glb/kas_sink.glb",
+    "camboverse-games/leak-kon-kas/glb/kas_spot.glb"
+   ]
+  },
+  {
+   "id": "games/leak-tyoung",
+   "topic": "games",
+   "km": "ល្បែងលាក់ធ្យូង",
+   "en": "Leak Tyoung",
+   "glb": "camboverse-games/leak-tyoung/glb/tyoung_charcoal.glb",
+   "image": "camboverse-games/leak-tyoung/previews/tyoung_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/leak-tyoung/rules.md, camboverse-games/leak-tyoung/spec.md (book: game 20, pp.76–78)",
+   "note": "done: charcoal, two sitters, hider, guesser, hide and guess",
+   "glbs": [
+    "camboverse-games/leak-tyoung/glb/tyoung_charcoal.glb",
+    "camboverse-games/leak-tyoung/glb/tyoung_guess.glb",
+    "camboverse-games/leak-tyoung/glb/tyoung_hide.glb",
+    "camboverse-games/leak-tyoung/glb/tyoung_set.glb"
+   ]
+  },
+  {
+   "id": "games/pak-chab",
+   "topic": "games",
+   "km": "ល្បែងប៉ក់ចាប",
+   "en": "Pak Chab",
+   "glb": "camboverse-games/pak-chab/glb/pak_catch.glb",
+   "image": "camboverse-games/pak-chab/previews/pak_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/pak-chab/rules.md, camboverse-games/pak-chab/spec.md (book: game 21, pp.79–83)",
+   "note": "done: pebbles; hide, guess, toss and catch, knee-knock forfeit",
+   "glbs": [
+    "camboverse-games/pak-chab/glb/pak_catch.glb",
+    "camboverse-games/pak-chab/glb/pak_guess.glb",
+    "camboverse-games/pak-chab/glb/pak_hide.glb",
+    "camboverse-games/pak-chab/glb/pak_knock.glb",
+    "camboverse-games/pak-chab/glb/pak_pebbles.glb",
+    "camboverse-games/pak-chab/glb/pak_toss.glb"
+   ]
+  },
+  {
+   "id": "games/ouk-chatrang",
+   "topic": "games",
+   "km": "ល្បែងចត្រង្គ",
+   "en": "Chatrang (Ouk)",
+   "glb": "camboverse-games/ouk-chatrang/glb/ouk_start.glb",
+   "image": "camboverse-games/ouk-chatrang/previews/ouk_sheet.jpg",
+   "view": {
+    "elev": 20
+   },
+   "source": "camboverse-games/ouk-chatrang/rules.md, camboverse-games/ouk-chatrang/spec.md (book: game 22, pp.84–104)",
+   "note": "done: 32 pieces, board, start, opening, «អុក»",
+   "glbs": [
+    "camboverse-games/ouk-chatrang/glb/ouk_opening.glb",
+    "camboverse-games/ouk-chatrang/glb/ouk_ouk.glb",
+    "camboverse-games/ouk-chatrang/glb/ouk_pieces.glb",
+    "camboverse-games/ouk-chatrang/glb/ouk_start.glb"
+   ]
+  },
+  {
+   "id": "sak-yant/01",
+   "topic": "sak-yant",
+   "km": "យ័ន្តសិទ្ធិពល",
+   "en": "Yantra 1",
+   "image": "camboverse-sak-yant/yantras/01/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.30)",
+   "note": "traced, GLB (lines, tattoo alone); for engraving on silver or gold (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/02",
+   "topic": "sak-yant",
+   "km": "យ័ន្តប្រជុំធាតុ",
+   "en": "Yantra 2",
+   "image": "camboverse-sak-yant/yantras/02/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.32)",
+   "note": "traced, GLB (lines, tattoo alone); placed at the four corners of a place (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/03",
+   "topic": "sak-yant",
+   "km": "យ័ន្តព្យ៉ាគៅលឿន",
+   "en": "Yantra 3",
+   "image": "camboverse-sak-yant/yantras/03/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.35)",
+   "note": "traced, GLB (lines, tattoo alone); 8 sheets buried in the 8 directions, or on white cloth as a headband (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/04",
+   "topic": "sak-yant",
+   "km": "ចក្រាវុធិទ្ធ",
+   "en": "Yantra 4",
+   "image": "camboverse-sak-yant/yantras/04/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.38)",
+   "note": "traced, GLB (lines, tattoo alone); protection against weapons; the PDF page shows the drawing upside down, the upright version is used (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/05",
+   "topic": "sak-yant",
+   "km": "យ័ន្តទិព្វចក្រ",
+   "en": "Yantra 5",
+   "image": "camboverse-sak-yant/yantras/05/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.45)",
+   "note": "traced, GLB (lines, tattoo alone); worn on the body; 3D demo made (cloth GLB too) (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/06",
+   "topic": "sak-yant",
+   "km": "យ័ន្តមហានិយម",
+   "en": "Yantra 6",
+   "image": "camboverse-sak-yant/yantras/06/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.49)",
+   "note": "traced, GLB (lines, tattoo alone); charm: wiping the face, or kept in a shirt pocket (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/07",
+   "topic": "sak-yant",
+   "km": "យ័ន្តមហាសណ្តំ",
+   "en": "Yantra 7",
+   "image": "camboverse-sak-yant/yantras/07/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.53)",
+   "note": "traced, GLB (lines, tattoo alone); drawn on paper, on red, white or yellow cloth, or on a shirt (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/08",
+   "topic": "sak-yant",
+   "km": "យន្តទ្វាទសរាសី",
+   "en": "Yantra 8",
+   "image": "camboverse-sak-yant/yantras/08/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.71)",
+   "note": "traced, GLB (lines, tattoo alone); called «មហាប្រយុទ្ធ»; put in the centre of a victory flag (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/09",
+   "topic": "sak-yant",
+   "km": "យន្តសិទ្ធិវាសុំ",
+   "en": "Yantra 9",
+   "image": "camboverse-sak-yant/yantras/09/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.84)",
+   "note": "traced, GLB (lines, tattoo alone); the chief of all yantras; the 12 centre cells are explained in the book (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/10",
+   "topic": "sak-yant",
+   "km": "យន្តមហានពវេស្ស",
+   "en": "Yantra 10",
+   "image": "camboverse-sak-yant/yantras/10/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.86)",
+   "note": "traced, GLB (lines, tattoo alone); also called «ឈ្នះសត្រូវច្រើន»; guards against weapons and enemies (no caption under the drawing; name from the text) (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/11",
+   "topic": "sak-yant",
+   "km": "យន្តចក្កវត្តិសារា",
+   "en": "Yantra 11",
+   "image": "camboverse-sak-yant/yantras/11/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.87)",
+   "note": "traced, GLB (lines, tattoo alone); strong protection; put on war flags; guards from the four directions (name from the text on p.88) (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/12",
+   "topic": "sak-yant",
+   "km": "យន្តបណ្ដូលបិដក",
+   "en": "Yantra 12",
+   "image": "camboverse-sak-yant/yantras/12/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.89)",
+   "note": "traced, GLB (lines, tattoo alone); great power; its mantra roots are taken from the three Pitakas (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/13",
+   "topic": "sak-yant",
+   "km": "យ័ន្តមហាអំដ្ឋាន",
+   "en": "Yantra 13",
+   "image": "camboverse-sak-yant/yantras/13/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.91)",
+   "note": "traced, GLB (lines, tattoo alone); also called «បណ្ដូលករណីយ៍»; wards off weapons (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/14",
+   "topic": "sak-yant",
+   "km": "យ័ន្តទង់ជ័យ",
+   "en": "Yantra 14",
+   "image": "camboverse-sak-yant/yantras/14/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.94)",
+   "note": "traced, GLB (lines, tattoo alone); put in the centre of a victory flag carried before the army or the group (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/15",
+   "topic": "sak-yant",
+   "km": "យ័ន្តមហានាម",
+   "en": "Yantra 15",
+   "image": "camboverse-sak-yant/yantras/15/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.96)",
+   "note": "traced, GLB (lines, tattoo alone); great power; put on a flag, worn on the head or as a waist cloth; drives off thieves (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/16",
+   "topic": "sak-yant",
+   "km": "យន្តមណីចិន្ដា",
+   "en": "Yantra 16",
+   "image": "camboverse-sak-yant/yantras/16/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.98)",
+   "note": "traced, GLB (lines, tattoo alone); named after the Manicinta gem; for affection and goodwill (ស្នេហ៍) (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/17",
+   "topic": "sak-yant",
+   "km": "យ័ន្តទ្វាទសគុណ",
+   "en": "Yantra 17",
+   "image": "camboverse-sak-yant/yantras/17/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.100)",
+   "note": "traced, GLB (lines, tattoo alone); hung over doors of temples, huts, halls and houses; wards off black magic, harmful spirits and ghosts (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/18",
+   "topic": "sak-yant",
+   "km": "យន្តអដ្ឋាន",
+   "en": "Yantra 18",
+   "image": "camboverse-sak-yant/yantras/18/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.101)",
+   "note": "traced, GLB (lines, tattoo alone); guards against blows and all weapons from every side (front, back, left, right, above, below) (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/19",
+   "topic": "sak-yant",
+   "km": "យ័ន្តព្យ៉ាគៅលឿន ទី១",
+   "en": "Yantra 19",
+   "image": "camboverse-sak-yant/yantras/19/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.118)",
+   "note": "traced, GLB (lines, tattoo alone); first of the four «ព្យ៉ាគៅលឿន» yantras (book heading «យ័ន្តព្យ៉ាគៅលឿនទាំង ៤») (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/20",
+   "topic": "sak-yant",
+   "km": "យ័ន្តព្យ៉ាគៅលឿន ទី២",
+   "en": "Yantra 20",
+   "image": "camboverse-sak-yant/yantras/20/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.119)",
+   "note": "traced, GLB (lines, tattoo alone); second of the four «ព្យ៉ាគៅលឿន» yantras (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/21",
+   "topic": "sak-yant",
+   "km": "យ័ន្តព្យ៉ាគៅលឿន ទី៣",
+   "en": "Yantra 21",
+   "image": "camboverse-sak-yant/yantras/21/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.120)",
+   "note": "traced, GLB (lines, tattoo alone); third of the four «ព្យ៉ាគៅលឿន» yantras (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "sak-yant/22",
+   "topic": "sak-yant",
+   "km": "យ័ន្តព្យ៉ាគៅលឿន ទី៤",
+   "en": "Yantra 22",
+   "image": "camboverse-sak-yant/yantras/22/yantra_ink.png",
+   "source": "camboverse-sak-yant/README.md (book វេទមន្តខ្មែរ p.121)",
+   "note": "traced, GLB (lines, tattoo alone); fourth of the four «ព្យ៉ាគៅលឿន» yantras; the book says it has great power (name to be confirmed) ACCORDING TO THE BOOK; never state a power as fact"
+  },
+  {
+   "id": "attire/bride-sbai-phuoy-samloy",
+   "topic": "attire",
+   "km": "ស្បៃភួយ និងសម្លុយ",
+   "en": "bride: sbai phuoy + samloy",
+   "glb": "camboverse-attire/01-bride-sbai-phuoy-samloy/models/bride-sbai-phuoy-samloy-v2-normal.glb",
+   "image": "camboverse-attire/01-bride-sbai-phuoy-samloy/previews/full_000.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/01-bride-sbai-phuoy-samloy/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft"
+  },
+  {
+   "id": "attire/groom-phay",
+   "topic": "attire",
+   "km": "អាវផាយ",
+   "en": "groom: av phay",
+   "glb": "camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-phay-v2-normal.glb",
+   "image": "camboverse-attire/02-groom-av-phay-av-kot-kar/previews/groom-phay_full_35.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/02-groom-av-phay-av-kot-kar/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft"
+  },
+  {
+   "id": "attire/groom-samloy",
+   "topic": "attire",
+   "km": "អាវកការ និងសម្លុយ",
+   "en": "groom: av kot kar + samloy",
+   "glb": "camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-samloy-v2-normal.glb",
+   "image": "camboverse-attire/02-groom-av-phay-av-kot-kar/previews/groom-samloy_full_35.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/02-groom-av-phay-av-kot-kar/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft"
+  },
+  {
+   "id": "attire/groom-kben",
+   "topic": "attire",
+   "km": "អាវកការ និងចងក្បិន",
+   "en": "groom: av kot kar + chang kben",
+   "glb": "camboverse-attire/02-groom-av-phay-av-kot-kar/models/groom-kben-v2-normal.glb",
+   "image": "camboverse-attire/02-groom-av-phay-av-kot-kar/previews/groom-kben_full_35.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/02-groom-av-phay-av-kot-kar/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft"
+  },
+  {
+   "id": "attire/sbai-khviel",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai khviel",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-khviel-v2-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/khviel_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "attire/sbai-chhiang",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai chhiang",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-chhiang-v1-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/chhiang_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "attire/sbai-tat",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai tat",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-tat-v2-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/tat_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "attire/sbai-thom",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai thom",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-thom-v9-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/thom_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "attire/sbai-chib-phli",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai chib phli",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-chib-phli-v2-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/chib-phli_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "attire/sbai-leat",
+   "topic": "attire",
+   "km": "ស្បៃ",
+   "en": "sbai leat",
+   "glb": "camboverse-attire/03-sbai-seven-types/models/sbai-leat-v1-normal.glb",
+   "image": "camboverse-attire/03-sbai-seven-types/previews/leat_worn_full_0.jpg",
+   "view": {
+    "elev": 6
+   },
+   "source": "camboverse-attire/03-sbai-seven-types/README.md (MoCFA 2026)",
+   "note": "interpretive model, draft. No Khmer name for this type in the repo: ask staff before writing one"
+  },
+  {
+   "id": "dance/kous-trolaok",
+   "topic": "dance",
+   "km": "របាំគោះត្រឡោក",
+   "en": "Kous Trolaok coconut dance",
+   "glb": "camboverse-dance/01-robam-kous-trolaok/models/kous-pair-v1-normal.glb",
+   "image": "camboverse-dance/01-robam-kous-trolaok/previews/kous-pair-v1-steps.jpg",
+   "view": {
+    "elev": 8
+   },
+   "source": "camboverse-dance/01-robam-kous-trolaok/README.md",
+   "note": "animated (use mode anim)"
+  },
+  {
+   "id": "kun-khmer/punches",
+   "topic": "kun-khmer",
+   "km": "មេគុនដាល់",
+   "en": "Kun Khmer punches",
+   "image": "camboverse-kun-khmer/previews/kun-punches-v1_sheet.jpg",
+   "source": "camboverse-kun-khmer/moves.json",
+   "note": "not yet reviewed by a Kun Khmer teacher"
+  },
+  {
+   "id": "kun-khmer/elbows",
+   "topic": "kun-khmer",
+   "km": "មេគុនកែងដៃ",
+   "en": "Kun Khmer elbows",
+   "image": "camboverse-kun-khmer/previews/kun-elbows-v1_sheet.jpg",
+   "source": "camboverse-kun-khmer/moves.json",
+   "note": "not yet reviewed by a Kun Khmer teacher"
+  },
+  {
+   "id": "kun-khmer/kicks",
+   "topic": "kun-khmer",
+   "km": "មេគុនជើង",
+   "en": "Kun Khmer kicks",
+   "image": "camboverse-kun-khmer/previews/kun-kicks-v1_sheet.jpg",
+   "source": "camboverse-kun-khmer/moves.json",
+   "note": "not yet reviewed by a Kun Khmer teacher"
+  },
+  {
+   "id": "kun-khmer/knees",
+   "topic": "kun-khmer",
+   "km": "មេគុនជង្គង់",
+   "en": "Kun Khmer knees",
+   "image": "camboverse-kun-khmer/previews/kun-knees-v1_sheet.jpg",
+   "source": "camboverse-kun-khmer/moves.json",
+   "note": "not yet reviewed by a Kun Khmer teacher"
+  },
+  {
+   "id": "kun-khmer/blocks",
+   "topic": "kun-khmer",
+   "km": "មេគុនការពារ",
+   "en": "Kun Khmer blocks",
+   "image": "camboverse-kun-khmer/previews/kun-blocks-v1_sheet.jpg",
+   "source": "camboverse-kun-khmer/moves.json",
+   "note": "not yet reviewed by a Kun Khmer teacher"
+  }
+ ]
+}
