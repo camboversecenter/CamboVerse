@@ -22,7 +22,7 @@
 | `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
 | `meet` | subject (province), roles? | avatar says hello |
 | `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX (left edge, 831 px wide), lines [{at, km, en}] | the avatar speaks in a video-call frame with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
-| `roles` | subject (province), clip, from, to, roles [km], lines [{at, km, en}] one for each role | the avatar's jobs turn to the front while the narrator says them. Works for all 25: the narrator of the same repo video speaks about "each avatar" at 13.55-32.65 s. Copy it from `examples/avatar-kep-talk.json` |
+| `roles` | subject (province), dur about 11, optional ask + reply (km, the chat bubbles) | shows what the avatar can do, with no voice: singer (song player), guide (places, food, culture), assistant (chat), host (events, lessons, products). Works for all 25. Do not add a narrator here (user decision, 2026-12-28) |
 | `song` | subject (province) | roneat bars move with the song |
 | `spin` | subject (item), facts (up to 3 short) | turn a 3D model |
 | `parts` | subject (item) | take the model apart and back. Only for models with many parts |
