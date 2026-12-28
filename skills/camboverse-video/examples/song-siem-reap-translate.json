@@ -1,0 +1,81 @@
+{
+ "id": "song-siem-reap-translate",
+ "use": "translate",
+ "subject": "21-siem-reap",
+ "song": "21-siem-reap",
+ "thumb": {
+  "subject": "21-siem-reap",
+  "km": "ប្តូរភាសា!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "21-siem-reap",
+   "km": "ចម្រៀង​ខ្មែរ\n*ភាសា​អ្នក?*",
+   "en": "A Khmer song, in your language?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "21-siem-reap",
+   "what": "ចម្រៀង​សៀមរាប​ និង​*ទំនុក*",
+   "who": "អ្នក​ចម្រៀង និង​គ្រូ",
+   "en": [
+    "One song, with its lyrics",
+    "Free to use",
+    "For singers and teachers"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "21-siem-reap",
+   "type": "app",
+   "app": "lyrics",
+   "km": "មួយ​ឃ្លា\n*បី​ភាសា!*",
+   "en": "One line, three languages",
+   "lines": [
+    {
+     "lang": "ខ្មែរ",
+     "text": "ស្រមោល​ឆ្លុះ​ទឹក ថ្លា​ដូច​កញ្ចក់"
+    },
+    {
+     "lang": "English",
+     "text": "Its reflection in the water, clear as glass"
+    },
+    {
+     "lang": "Français",
+     "text": "Son reflet dans l’eau, clair comme du verre"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "21-siem-reap",
+   "steps": [
+    "បើក​ទំនុក",
+    "សរសេរ​ថ្មី",
+    "*ច្រៀង!*"
+   ],
+   "en": [
+    "Open the lyrics file",
+    "Write your own version",
+    "Sing it, with credit"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "ឃ្លានេះ ជាភាសារបស់អ្នក សរសេរយ៉ាងណា? ✍️ សរសេរក្នុង comment!",
+  "en": "How do you say this line in your language? Write it in the comments!",
+  "tags": "#CamboVerse #KhmerSong #SiemReap #Lyrics #OpenSource"
+ }
+}

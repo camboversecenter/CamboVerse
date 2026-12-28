@@ -1,0 +1,74 @@
+{
+ "id": "song-kampot-words",
+ "use": "words",
+ "subject": "08-kampot",
+ "song": "08-kampot",
+ "thumb": {
+  "subject": "08-kampot",
+  "km": "ពាក្យអ្វីបាត់?"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "08-kampot",
+   "km": "ពាក្យ​អ្វី\n*បាត់?*",
+   "en": "Which word is missing?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "08-kampot",
+   "what": "ចម្រៀង​កំពត និង​*ទំនុក*",
+   "who": "អ្នក​រៀន​ខ្មែរ",
+   "en": [
+    "One song, with its lyrics",
+    "Free to use",
+    "For people learning Khmer"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "08-kampot",
+   "type": "app",
+   "app": "lesson",
+   "km": "ទាយ\n*ពាក្យ!*",
+   "en": "Guess the hidden word",
+   "lyric": "ឆា​ជាមួយ *____* កំពត",
+   "choices": [
+    "អំបិល",
+    "ម្រេច",
+    "ទុរេន"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "08-kampot",
+   "steps": [
+    "បើក​ទំនុក",
+    "លាក់​ពាក្យ​មួយ",
+    "*ទាយ!*"
+   ],
+   "en": [
+    "Open the lyrics file",
+    "Hide one word",
+    "Learners guess it"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "អ្នកទាយត្រូវទេ? សរសេរចម្លើយក្នុង comment!",
+  "en": "Did you get it? Write your answer in the comments!",
+  "tags": "#CamboVerse #LearnKhmer #KhmerSong #OpenSource"
+ }
+}

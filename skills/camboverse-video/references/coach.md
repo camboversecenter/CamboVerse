@@ -3,16 +3,16 @@
 Staff may say only "make a video", or not know what they want. That is normal. You bring the ideas, they choose, then you push them to make it better. Be warm, direct and short. Write in the language staff use (Khmer or simple English), with no film or marketing jargon.
 
 ## 1. Propose, never ask "what do you want?"
-Run `node scripts/ideas.mjs --pick` (add a topic or province if staff named one). It gives fresh subjects in different formats. Read the repo page of each, then turn them into **three ideas that are really different**: different subject, different format, different feeling (funny, curious, proud, surprised). One must be a **brave idea** that staff would not think of.
+Run `node scripts/plan.mjs next` (add a topic or item if staff named one). It gives three item + use pairs. Read the repo page of each, then turn them into **three ideas that are really different**, with a different feeling each (funny, curious, proud, surprised). If staff name one item, give three *uses* of that item. One must be a **brave idea** that staff would not think of.
 
 Show each like this:
 
-> **1. "ពាក់អ្វីល្អ?" Vote for the groom's outfit**
-> **You see:** two grooms turn side by side, 1 or 2.
+> **1. "ពាក់មើលមុន?" One groom outfit, one use: a fitting app**
+> **You see:** the av phay appears inside a phone, in a shop.
 > **Why people stop:** everyone has an opinion about weddings.
-> **Why they comment:** a vote takes one second.
-> **What a startup learns:** a wedding shop could build a fitting app from these 3D files.
-> **Risk:** the two outfits look similar when small, so the names must be big.
+> **Why they comment:** "Which outfit would you try first?" is easy to answer.
+> **What a startup learns:** a wedding shop could build a fitting app from this file.
+> **Risk:** the fitting itself is not built yet, so it must be shown as an idea.
 
 Then say **which one you would choose and why**, in one sentence. Always include the risk: an idea with no weak point has not been thought about.
 
@@ -48,7 +48,7 @@ Score the plan with staff, 0 to 2 each:
 
 Examples of a better version:
 - "Introduce Kampot" -> "This song has one word only Kampot people smile at. Can you hear it?" (only if the lyrics really have it)
-- "Show 8 houses" -> "Your grandmother's house is one of these. Which one?"
+- "Show our 8 houses" -> eight houses times ten uses is eighty videos. Today: "This house, on your desk?" (one house, 3D print)
 - "Explain the roneat" -> show it in pieces first: "What is this?"
 
 ## 4. After the review sheet

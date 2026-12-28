@@ -3,6 +3,7 @@
 `video.json`: `{ id, subject, song, songStart?, bgm?, thumb, scenes, caption: {km, en, tags} }`
 
 - **ref** = province id (`21-siem-reap`) or item id (`houses/keng-v1`, see `data/catalog.json`).
+- `use` = one id from `data/uses.json`. Required. All scenes show the same one item.
 - `song` = province id. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
 - **Text is animation, not a title.** Every line of `km` (split by `\n`, or an array) is one hit: it flies, slams or drops in, moves on the beat, and leaves after about 1-2 s. Then the camera pushes in on the picture. Write 1-4 words per hit and 1-3 hits per scene. Never a sentence. `en` is one short line, or an array with one entry per hit.
 - Words hit in the middle or the lower part of the screen, then clear. Nothing is parked at the top. Where there is a face, words stay below it.
@@ -15,7 +16,8 @@
 | `hook` | subject, km, en, mystery? | first 4 s |
 | `why` | subject, what, who, en [3 lines] | **required, starts in the first 13 s.** The purpose in three hits: what we made, free, who it is for. 5.5-6 s |
 | `guess` | answer, clues (2-3, under 12 letters), options (3 refs), reveal? (seconds, default 4), km?, after? | 14-17 s quiz with countdown |
-| `reel` | items? (default: all 25 provinces), km, en, step? | "tap to pause" cards, 9-12 s |
+| `steps` | subject, steps [3 short], en [3] | how to use the file, 5 s |
+| `reel` | items? (default: all 25 provinces), km, en, step? | only for a rare series trailer (`"series": true`) |
 | `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
 | `meet` | subject (province), roles? | avatar says hello |
 | `song` | subject (province) | roneat bars move with the song |
@@ -28,8 +30,11 @@
 | `get` | km?, en? | required: "not finished, continue it, find it on GitHub" in three hits, 5 s |
 | `end` | | required, last: logos, then all notices below them. 5 s |
 
-`app` values: `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
+`app` values, full screen: `print` (3D printer), `film` (morning, evening, night), `repaint` (colours), `puzzle`, `spots` (tap to learn: spots: [{x, y, km, en}], x and y in % of the picture; look at the review sheet and move them). On a phone: `web` (code and a turning model), `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
 
 `thumb`: `{subject, km, mystery?}`. 2-4 syllables, a question or a command, not the video title.
 
 Copy exact fields from `examples/` when unsure; `engine/engine.js` has one function per scene.
+
+## Before choosing an item
+Run `node scripts/spin.mjs <item id> still` and look at the picture. A few game models are small figures on a big mat, or one plain stone. They look dull alone: use `lesson` or `spots` for them, or choose another item.

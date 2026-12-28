@@ -1,0 +1,65 @@
+{
+ "id": "yantra-05-archive",
+ "use": "museum-yantra",
+ "subject": "sak-yant/05",
+ "song": "02-banteay-meanchey",
+ "thumb": {
+  "subject": "sak-yant/05",
+  "km": "យ័ន្តខ្មែរ"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "sak-yant/05",
+   "km": "យ័ន្ត​មួយ\n*រក្សា​ទុក?*",
+   "en": "How do we keep one yantra for the future?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "sak-yant/05",
+   "what": "យ័ន្ត *ឌីជីថល*",
+   "who": "អ្នក​ស្រាវជ្រាវ",
+   "en": [
+    "One yantra as open data",
+    "Free to use, with respect",
+    "For researchers and museums"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "sak-yant/05",
+   "type": "draw",
+   "en": "From the book, p. 45"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "sak-yant/05",
+   "steps": [
+    "បើក​ឯកសារ SVG",
+    "ពង្រីក​មើល",
+    "*សិក្សា*"
+   ],
+   "en": [
+    "Open the SVG file",
+    "Zoom in without blur",
+    "Study and compare"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "យ័ន្តមួយ ពីសៀវភៅ «វេទមន្តខ្មែរ» ឥឡូវជាឯកសារបើកចំហ សម្រាប់ការសិក្សា និងការអភិរក្ស។ សូមប្រើដោយគោរព។",
+  "en": "One yantra traced from the book, now open data for study and preservation. Please use it with respect.",
+  "tags": "#CamboVerse #SakYant #KhmerHeritage #OpenData"
+ }
+}

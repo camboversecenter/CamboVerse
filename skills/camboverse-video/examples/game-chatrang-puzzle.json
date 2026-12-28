@@ -1,0 +1,68 @@
+{
+ "id": "game-chatrang-puzzle",
+ "use": "puzzle",
+ "subject": "games/ouk-chatrang",
+ "song": "24-takeo",
+ "thumb": {
+  "subject": "games/ouk-chatrang",
+  "km": "ផ្គុំរូប!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "games/ouk-chatrang",
+   "km": "ចត្រង្គ\n*ផ្គុំ​រូប?*",
+   "en": "Khmer chess as a puzzle?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "games/ouk-chatrang",
+   "what": "ចត្រង្គ *3D*",
+   "who": "អ្នក​ធ្វើ​ហ្គេម​កុមារ",
+   "en": [
+    "One Khmer chess set in 3D",
+    "Free to use",
+    "For makers of children's games"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "games/ouk-chatrang",
+   "type": "app",
+   "app": "puzzle",
+   "frame": 6,
+   "km": "ផ្គុំ\n*៩ បំណែក!*",
+   "en": "Nine pieces, one picture"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "games/ouk-chatrang",
+   "steps": [
+    "ថត​រូប",
+    "កាត់​ជា​បំណែក",
+    "*លេង!*"
+   ],
+   "en": [
+    "Take a picture of the 3D model",
+    "Cut it into pieces",
+    "Mix them and play"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "អ្នកផ្គុំបាន ក្នុងប៉ុន្មានវិនាទី? ⏱️",
+  "en": "How many seconds would you need?",
+  "tags": "#CamboVerse #Ouk #KhmerChess #GameDev #OpenSource"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "id": "avatar-kampot-guide",
+ "use": "guide",
+ "subject": "08-kampot",
+ "song": "08-kampot",
+ "thumb": {
+  "subject": "08-kampot",
+  "km": "ទៅណា?"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "08-kampot",
+   "km": "ទៅ​កំពត\n*សួរ​អ្នកណា?*",
+   "en": "Going to Kampot? Ask who?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "08-kampot",
+   "what": "តួអង្គ *AI* មួយ",
+   "who": "App ទេសចរណ៍",
+   "en": [
+    "One AI-made character",
+    "Free to use",
+    "For travel start-ups"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "08-kampot",
+   "type": "app",
+   "app": "chat",
+   "km": "មគ្គុទ្ទេសក៍\n*ក្នុង App!*",
+   "en": "A guide inside your app",
+   "lines": [
+    {
+     "me": true,
+     "km": "ខ្ញុំ​ចង់​មើល​ថ្ងៃ​លិច"
+    },
+    {
+     "km": "ទៅ​ស្រែ​អំបិល!"
+    },
+    {
+     "me": true,
+     "km": "ចុះ​យប់?"
+    },
+    {
+     "km": "ជិះ​ទូក​មើល​អំពិលអំពែក"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "08-kampot",
+   "steps": [
+    "យក​តួអង្គ",
+    "ភ្ជាប់ chat",
+    "*សាក​សួរ!*"
+   ],
+   "en": [
+    "Take the character",
+    "Connect your chat",
+    "Check the facts, then test"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "បើមានមគ្គុទ្ទេសក៍នេះ អ្នកសួរអ្វីមុនគេ?",
+  "en": "What would you ask this guide first?",
+  "tags": "#CamboVerse #Kampot #TravelTech #Startup #OpenSource"
+ }
+}

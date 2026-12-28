@@ -1,0 +1,465 @@
+[
+ {
+  "id": "website",
+  "en": "Show it in 3D on a website",
+  "who": "web makers, shops, museums",
+  "whoKm": "អ្នក​ធ្វើ​វេបសាយ",
+  "demo": {
+   "type": "app",
+   "app": "web"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "kites",
+   "farm-tools",
+   "attire",
+   "dance"
+  ],
+  "hook": "ដាក់​លើ​វេបសាយ?",
+  "steps": [
+   "Download the .glb",
+   "Add a few lines of code",
+   "Visitors turn it with a finger"
+  ],
+  "note": "model-viewer works with .glb. The groom and sbai files use meshopt compression and need its decoder: do not promise a quick copy-paste there. Every page also loads the model-viewer library, so say a few lines, not three."
+ },
+ {
+  "id": "print",
+  "en": "3D print it as a souvenir or teaching piece",
+  "who": "3D print shops, makers, teachers",
+  "whoKm": "អ្នក​បោះពុម្ព 3D",
+  "demo": {
+   "type": "app",
+   "app": "print"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "farm-tools"
+  ],
+  "hook": "ដាក់​លើ​តុ?",
+  "steps": [
+   "Convert to STL",
+   "Check thin parts first",
+   "Print it"
+  ],
+  "note": "Never say it is ready to print: nobody has test-printed it. Always keep the check step."
+ },
+ {
+  "id": "film",
+  "en": "Use it as a set or prop in animation and film",
+  "who": "animators, film makers",
+  "whoKm": "អ្នក​ធ្វើ​ភាពយន្ត",
+  "demo": {
+   "type": "app",
+   "app": "film"
+  },
+  "topics": [
+   "houses",
+   "boats",
+   "carts",
+   "objects",
+   "farm-tools",
+   "instruments"
+  ],
+  "hook": "រឿង​ខ្មែរ​ត្រូវ​ការ?",
+  "steps": [
+   "Open it in Blender",
+   "Set the light",
+   "Shoot"
+  ],
+  "note": ""
+ },
+ {
+  "id": "repaint",
+  "en": "Change colours and make your own version",
+  "who": "designers, students",
+  "whoKm": "អ្នក​រចនា",
+  "demo": {
+   "type": "app",
+   "app": "repaint"
+  },
+  "topics": [
+   "houses",
+   "boats",
+   "carts",
+   "kites",
+   "objects"
+  ],
+  "hook": "ប្តូរ​ពណ៌​បាន?",
+  "steps": [
+   "Open it",
+   "Pick a part",
+   "Change the colour"
+  ],
+  "note": "Not for attire or sacred things: colours there have meaning."
+ },
+ {
+  "id": "ar",
+  "en": "See it at home through a phone (AR)",
+  "who": "app makers, teachers",
+  "whoKm": "អ្នក​ធ្វើ App AR",
+  "demo": {
+   "type": "app",
+   "app": "ar"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "kites",
+   "farm-tools",
+   "attire",
+   "dance"
+  ],
+  "hook": "ក្នុង​បន្ទប់​អ្នក?",
+  "steps": [
+   "Load the .glb",
+   "Place it on the floor",
+   "Walk around it"
+  ],
+  "note": ""
+ },
+ {
+  "id": "game",
+  "en": "Place it in a game world",
+  "who": "game makers",
+  "whoKm": "អ្នក​បង្កើត​ហ្គេម",
+  "demo": {
+   "type": "app",
+   "app": "build"
+  },
+  "topics": [
+   "houses",
+   "objects",
+   "boats",
+   "carts",
+   "farm-tools"
+  ],
+  "hook": "ក្នុង​ហ្គេម​អ្នក?",
+  "steps": [
+   "Import to Godot or Unity",
+   "Place it",
+   "Play"
+  ],
+  "note": "items = only this one item, up to 3 copies"
+ },
+ {
+  "id": "puzzle",
+  "en": "Turn it into a puzzle for children",
+  "who": "parents, teachers, small game makers",
+  "whoKm": "អ្នក​ធ្វើ​ហ្គេម​កុមារ",
+  "demo": {
+   "type": "app",
+   "app": "puzzle"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "kites",
+   "farm-tools",
+   "attire",
+   "dance",
+   "games"
+  ],
+  "hook": "ផ្គុំ​រូប​បាន?",
+  "steps": [
+   "Take a picture of the model",
+   "Cut it into pieces",
+   "Mix and play"
+  ],
+  "note": ""
+ },
+ {
+  "id": "museum",
+  "en": "Tap and learn: a digital museum label",
+  "who": "museums, schools",
+  "whoKm": "សារមន្ទីរ​ឌីជីថល",
+  "demo": {
+   "type": "app",
+   "app": "spots"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "kites",
+   "farm-tools",
+   "attire",
+   "dance"
+  ],
+  "hook": "ចុច​មើល​មាន​អ្វី?",
+  "steps": [
+   "Load the model",
+   "Add points",
+   "Visitors tap to learn"
+  ],
+  "note": "Every label must be a fact from the item's repo page."
+ },
+ {
+  "id": "study",
+  "en": "Take it apart to study how it is made",
+  "who": "architecture and craft students",
+  "whoKm": "និស្សិត",
+  "demo": {
+   "type": "parts"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "boats",
+   "carts",
+   "farm-tools"
+  ],
+  "hook": "ខាង​ក្នុង​មាន​អ្វី?",
+  "steps": [
+   "Open it in Blender",
+   "Hide or move a part",
+   "See how it fits"
+  ],
+  "note": "Only for models with 5 or more parts."
+ },
+ {
+  "id": "lesson",
+  "en": "A vocabulary or culture quiz",
+  "who": "teachers, language apps",
+  "whoKm": "គ្រូ និង App រៀន",
+  "demo": {
+   "type": "app",
+   "app": "lesson"
+  },
+  "topics": [
+   "houses",
+   "instruments",
+   "objects",
+   "boats",
+   "carts",
+   "kites",
+   "farm-tools",
+   "attire",
+   "dance",
+   "games",
+   "kun-khmer",
+   "province"
+  ],
+  "hook": "ស្គាល់​ឈ្មោះ​ទេ?",
+  "steps": [
+   "Pick the model",
+   "Write one question",
+   "Share it with the class"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rules",
+  "en": "Make the game digital from its written rules",
+  "who": "game makers, students",
+  "whoKm": "អ្នក​បង្កើត​ហ្គេម",
+  "demo": {
+   "type": "app",
+   "app": "spots"
+  },
+  "topics": [
+   "games"
+  ],
+  "hook": "លេង​លើ​ទូរសព្ទ?",
+  "steps": [
+   "Read rules.md",
+   "Read spec.md",
+   "Build the first round"
+  ],
+  "note": "rules.md and spec.md exist in the repo for each game"
+ },
+ {
+  "id": "museum-yantra",
+  "en": "Digital archive and study",
+  "who": "museums, researchers",
+  "whoKm": "អ្នក​ស្រាវជ្រាវ",
+  "demo": {
+   "type": "draw"
+  },
+  "topics": [
+   "sak-yant"
+  ],
+  "hook": "រក្សា​ទុក​យ៉ាង​ណា?",
+  "steps": [
+   "Open the SVG",
+   "Zoom in without blur",
+   "Study and compare"
+  ],
+  "note": "calm; from the book; no powers"
+ },
+ {
+  "id": "guide",
+  "en": "A tour guide character in a chat",
+  "who": "travel start-ups",
+  "whoKm": "App ទេសចរណ៍",
+  "demo": {
+   "type": "app",
+   "app": "chat"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "គាត់​ណែនាំ​អ្នក?",
+  "steps": [
+   "Take the avatar",
+   "Connect your chat",
+   "Add province facts"
+  ],
+  "note": "facts from province.md, after checking"
+ },
+ {
+  "id": "hero",
+  "en": "A playable game character",
+  "who": "game makers",
+  "whoKm": "អ្នក​បង្កើត​ហ្គេម",
+  "demo": {
+   "type": "app",
+   "app": "game"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "ចូល​ក្នុង​ហ្គេម?",
+  "steps": [
+   "Take the picture",
+   "Draw your sprite from it",
+   "Play"
+  ],
+  "note": "the avatar is a picture, not a 3D model"
+ },
+ {
+  "id": "translate",
+  "en": "Rewrite or translate the song",
+  "who": "singers, language teachers",
+  "whoKm": "អ្នក​ចម្រៀង និង​គ្រូ",
+  "demo": {
+   "type": "app",
+   "app": "lyrics"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "ប្តូរ​ភាសា​បាន?",
+  "steps": [
+   "Open lyrics.txt",
+   "Write your version",
+   "Sing it, with credit"
+  ],
+  "note": "copy the Khmer line exactly; a speaker checks the translation"
+ },
+ {
+  "id": "karaoke",
+  "en": "Karaoke or a province radio app",
+  "who": "app makers",
+  "whoKm": "អ្នក​ធ្វើ App តន្ត្រី",
+  "demo": {
+   "type": "app",
+   "app": "player"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "ច្រៀង​តាម​បាន?",
+  "steps": [
+   "Take the song",
+   "Show the lyrics",
+   "Sing"
+  ],
+  "note": ""
+ },
+ {
+  "id": "video-music",
+  "en": "Background music for travel and shop videos",
+  "who": "creators, shops, hotels",
+  "whoKm": "អ្នក​ធ្វើ​វីដេអូ",
+  "demo": {
+   "type": "song"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "ត្រូវ​ការ​ភ្លេង?",
+  "steps": [
+   "Download the MP3",
+   "Put it in your video",
+   "Write the credit"
+  ],
+  "note": "credit is required"
+ },
+ {
+  "id": "tryon",
+  "en": "Virtual fitting for a wedding or clothes shop",
+  "who": "wedding shops, fashion start-ups",
+  "whoKm": "ហាង​សម្លៀកបំពាក់",
+  "demo": {
+   "type": "app",
+   "app": "ar"
+  },
+  "topics": [
+   "attire"
+  ],
+  "hook": "ពាក់​មើល​មុន​ជួល?",
+  "steps": [
+   "Load the outfit",
+   "Add your camera or photo",
+   "The customer tries it"
+  ],
+  "note": "The files are outfits on a model figure. Fitting to a real body still has to be built: say 'idea'."
+ },
+ {
+  "id": "costume",
+  "en": "Costume reference for film, games and drawing",
+  "who": "artists, game and film makers",
+  "whoKm": "សិល្បករ",
+  "demo": {
+   "type": "spin"
+  },
+  "topics": [
+   "attire",
+   "dance"
+  ],
+  "hook": "គូរ​ឲ្យ​ត្រឹម​ត្រូវ?",
+  "steps": [
+   "Turn it",
+   "Look at each fold",
+   "Draw your character"
+  ],
+  "note": "interpretive draft models: say 'reference to check', not 'correct'"
+ },
+ {
+  "id": "words",
+  "en": "Learn Khmer from one line of a song",
+  "who": "language teachers and apps",
+  "whoKm": "អ្នក​រៀន​ខ្មែរ",
+  "demo": {
+   "type": "app",
+   "app": "lesson"
+  },
+  "topics": [
+   "province"
+  ],
+  "hook": "ពាក្យ​អ្វី​បាត់?",
+  "steps": [
+   "Play one line",
+   "Hide one word",
+   "The learner guesses"
+  ],
+  "note": "copy the line exactly from lyrics.txt"
+ }
+]

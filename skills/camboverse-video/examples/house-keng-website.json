@@ -1,0 +1,67 @@
+{
+ "id": "house-keng-website",
+ "use": "website",
+ "subject": "houses/keng-v1",
+ "song": "24-takeo",
+ "thumb": {
+  "subject": "houses/keng-v1",
+  "km": "លើវេប!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "houses/keng-v1",
+   "km": "ផ្ទះ​កឹង\n*លើ​វេបសាយ?*",
+   "en": "A Khmer house on your website?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "houses/keng-v1",
+   "what": "ផ្ទះ​កឹង *3D*",
+   "who": "អ្នក​ធ្វើ​វេបសាយ",
+   "en": [
+    "One Khmer house in 3D",
+    "Free to use",
+    "For web makers"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "houses/keng-v1",
+   "type": "app",
+   "app": "web",
+   "km": "កូដ​តែ\n*ពីរ​បី​ជួរ!*",
+   "en": "Just a few lines of code"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "houses/keng-v1",
+   "steps": [
+    "ទាញ​យក",
+    "ដាក់​កូដ",
+    "*អូស​បង្វិល!*"
+   ],
+   "en": [
+    "Download it: only 0.66 MB",
+    "Add the code",
+    "Visitors turn it around"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "ផ្ទះកឹងមួយខ្នង លើវេបសាយរបស់អ្នក។ អ្នកនឹងដាក់វានៅទំព័រណា?",
+  "en": "One Khmer house, live on your website. Where would you put it?",
+  "tags": "#CamboVerse #KhmerHouse #WebDev #3D #OpenSource"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "outfit-av-phay-tryon",
+ "use": "tryon",
+ "subject": "attire/groom-phay",
+ "song": "08-kampot",
+ "thumb": {
+  "subject": "attire/groom-phay",
+  "km": "ពាក់មើល!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "attire/groom-phay",
+   "km": "អាវផាយ\n*ពាក់​មើល​មុន?*",
+   "en": "Try it on before you rent it?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "attire/groom-phay",
+   "what": "អាវផាយ *3D*",
+   "who": "ហាង​អាពាហ៍ពិពាហ៍",
+   "en": [
+    "One groom outfit in 3D",
+    "Free to use",
+    "For wedding shops"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "attire/groom-phay",
+   "type": "app",
+   "app": "ar",
+   "place": "21-siem-reap",
+   "km": "សាក​អាវ\n*លើ​ទូរសព្ទ!*",
+   "en": "A virtual fitting room"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "attire/groom-phay",
+   "steps": [
+    "ទាញ​យក",
+    "ភ្ជាប់​កាមេរ៉ា",
+    "*សាក​អាវ!*"
+   ],
+   "en": [
+    "Download the outfit",
+    "Connect the camera",
+    "Customers try it on"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "បើហាងមាន App នេះ តើអ្នកចង់សាកអាវមួយណាមុន? 🤵",
+  "en": "If your wedding shop had this app, what would you try first?",
+  "tags": "#CamboVerse #KhmerWedding #Startup #AR #OpenSource"
+ }
+}

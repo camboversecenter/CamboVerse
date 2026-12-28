@@ -1,0 +1,66 @@
+{
+ "id": "instrument-roneat-study",
+ "use": "study",
+ "subject": "instruments/roneat-aek",
+ "song": "24-takeo",
+ "thumb": {
+  "subject": "instruments/roneat-aek",
+  "km": "ដោះមើល!"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "instruments/roneat-aek",
+   "km": "រនាតឯក\n*ខាង​ក្នុង?*",
+   "en": "What is inside a roneat?"
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "instruments/roneat-aek",
+   "what": "រនាតឯក *3D*",
+   "who": "និស្សិត និង​គ្រូ",
+   "en": [
+    "One roneat in 3D",
+    "Free to use",
+    "For students and teachers"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "instruments/roneat-aek",
+   "type": "parts",
+   "km": "ដោះ\n*បំបែក!*",
+   "en": "Every part is a separate 3D piece"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "instruments/roneat-aek",
+   "steps": [
+    "បើក​ក្នុង Blender",
+    "ដោះ​មួយ​ៗ",
+    "*រៀន!*"
+   ],
+   "en": [
+    "Open it in Blender",
+    "Move the parts one by one",
+    "Learn how it is built"
+   ]
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "រនាតឯក មានបន្ទះប៉ុន្មាន? រាប់ក្នុងវីដេអូ ហើយប្រាប់យើង!",
+  "en": "How many bars does it have? Count them and tell us!",
+  "tags": "#CamboVerse #Roneat #KhmerMusic #3D #OpenSource"
+ }
+}
