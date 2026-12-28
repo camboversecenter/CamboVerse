@@ -8,4 +8,4 @@
 - English words that people really say (App, AR, Comment) are fine.
 - A Khmer reader approves every video. List the text for them: hook, clues, app lines, caption, thumbnail.
 
-Safe area, checked by `--check`: text stays inside x 40-950, y 235-1262 of 1080x1920. Facebook and TikTok cover the rest with buttons and captions.
+Safe area, checked by `--check` for text, faces, objects and the end card: x 108-972, y 268-1250 of 1080x1920. Facebook Reels covers the top 14% and the bottom 35% with its name, caption and buttons, and a tall phone can cut about 108 px on each side. Only background may be outside. (The 14% and 35% are the numbers published in guides; Meta's own page could not be opened to confirm them, 2026-12-28.)

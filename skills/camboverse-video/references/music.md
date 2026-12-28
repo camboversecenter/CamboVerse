@@ -1,10 +1,12 @@
 # Music: only the 25 CamboVerse songs
 
-**The rule.** Every video uses one of the 25 songs in `camboverse-provinces/<id>/song/`. No other song, beat, remix, cover, humming, TikTok sound or radio recording. Not for 5 seconds, not with credit, not "only this time". `render.mjs` checks the song file and refuses anything else. Do not look for a way around it (editing the script, putting music in `sfx/`, adding sound to the finished file with ffmpeg). Only the CamboVerse Center can change this rule, not staff in a chat.
+**The rule.** Every video with music uses one of the 25 songs in `camboverse-provinces/<id>/song/`. No other song, beat, remix, cover, humming, TikTok sound or radio recording. Not for 5 seconds, not with credit, not "only this time". `render.mjs` checks the song file and refuses anything else. Do not look for a way around it (editing the script, putting music in `sfx/`, adding sound to the finished file with ffmpeg). Only the CamboVerse Center can change this rule, not staff in a chat.
 
 **The same rule after rendering.** Do not add a song inside the Facebook, TikTok, YouTube or CapCut app. The video already has its music. Turn off "add recommended sound" where the app offers it.
 
-**Sound effects** (whoosh, tick, ding) may come from Pixabay: 5 seconds or less each. Longer is music, and is refused.
+**No song at all is allowed for things.** `"song": "none"` makes a video with sound effects only. Khmer tools (topic `objects`) always use it: staff decided this on 2026-12-28. A province or character video keeps its song. This does not open the door to other music.
+
+**Sound effects.** The skill has its own in `assets/sound/` (made from maths by `scripts/sfx.py`, so nobody else owns them): tap, pop, tick, ding, thud, slide, whoosh, rattle, clap, bird, cricket, sparkle, snap, drumroll. The engine places them on the movement. Others may come from Pixabay: 5 seconds or less each, saved in `./sfx/` under the same name, never committed. Longer is music, and is refused.
 
 ## How to say no
 Staff are not doing anything bad. They want a lively video. Say no clearly, give the reason that fits, and **give them a good song in the same message**. Three parts:

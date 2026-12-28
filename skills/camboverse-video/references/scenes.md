@@ -5,7 +5,7 @@
 - **ref** = province id (`21-siem-reap`) or item id (`houses/keng-v1`, see `data/catalog.json`).
 - `use` = one id from `data/uses.json`. Required. All scenes show the same one item.
 - `shape`, `angle`, `look`: rolled by `plan.mjs start`, lists in `data/variety.json`.
-- `song` = province id, always from the repo; no other music is possible. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
+- `song` = province id, always from the repo; no other music is possible. `"none"` = no song, only sound effects (things only, and always for Khmer tools). The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
 - **Text is animation, not a title.** Every line of `km` (split by `\n`, or an array) is one hit: it flies, slams or drops in, moves on the beat, and leaves after about 1-2 s. Then the camera pushes in on the picture. Write 1-4 words per hit and 1-3 hits per scene. Never a sentence. `en` is one short line, or an array with one entry per hit.
 - Words hit in the middle or the lower part of the screen, then clear. Nothing is parked at the top. Where there is a face, words stay below it.
 - **No notices inside the scenes.** AI, draft, mock-up, licence, credit and GitHub lines are written on the end card, below the logos, by the engine. The end card needs 5 s.
@@ -21,7 +21,8 @@
 | `reel` | items? (default: all 25 provinces), km, en, step? | only for a rare series trailer (`"series": true`) |
 | `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
 | `meet` | subject (province), roles? | avatar says hello |
-| `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX, lines [{at, km, en}] | the avatar speaks with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
+| `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX (left edge, 831 px wide), lines [{at, km, en}] | the avatar speaks in a video-call frame with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
+| `roles` | subject (province), clip, from, to, roles [km], lines [{at, km, en}] one for each role | the avatar's jobs turn to the front while the narrator says them. Works for all 25: the narrator of the same repo video speaks about "each avatar" at 13.55-32.65 s. Copy it from `examples/avatar-kep-talk.json` |
 | `song` | subject (province) | roneat bars move with the song |
 | `spin` | subject (item), facts (up to 3 short) | turn a 3D model |
 | `parts` | subject (item) | take the model apart and back. Only for models with many parts |

@@ -10,7 +10,7 @@ description: Make short vertical videos (9:16, 31-58 s) with a thumbnail and cap
 The plan is one post a day for years, so save ideas: if a second use appears while you write, that is tomorrow's video.
 
 **Two hard rules, for everyone:**
-1. **Music: only the 25 songs of the CamboVerse repo.** If staff ask for any other song or music (a trending sound, a famous song, a cover, a few seconds, "with credit"), refuse, explain why in friendly words, and offer a repo song with the same feeling. Read `references/music.md` first. Never work around it.
+1. **Music: only the 25 songs of the CamboVerse repo.** If staff ask for any other song or music (a trending sound, a famous song, a cover, a few seconds, "with credit"), refuse, explain why in friendly words, and offer a repo song with the same feeling. Read `references/music.md` first. Never work around it. **Khmer tools (topic `objects`) have no song, only sound effects**: `"song": "none"`.
 2. **A random style for every video.** Story shape, angle, feeling, song and the whole visual style (background, text style, character style, colour, cuts, camera) are rolled by the script for each video. Never pick a style by hand, never reuse one because it worked or because staff like it; a repeat is refused. `node scripts/plan.mjs restyle <video.json>` rolls again. Read `references/variety.md` once per session.
 
 This is video, not a slide: text jumps in, hits and leaves, and pictures carry the scene.
@@ -18,7 +18,7 @@ This is video, not a slide: text jumps in, hits and leaves, and pictures carry t
 ## Before the first video
 Run `node scripts/check.mjs`. Tell staff in simple words what is missing:
 - **NUM logo**: ask for the official file. Never draw, download or generate one. Without it only `--draft` works, and a draft is never posted.
-- **Sound effects**: optional. Give staff the Pixabay list that the script prints. Do not commit the files.
+- **Sound effects**: videos without a song use the skill's own effects (`assets/sound/`, made by `scripts/sfx.py`). A file with the same name in `./sfx/` replaces one. Those may come from Pixabay: staff download them, because the site blocks scripts. Do not commit Pixabay files.
 
 ## Make a video
 1. **Propose three ideas with reasons, recommend one, then challenge the staff member.** Run `node scripts/plan.mjs next` (or name a topic or one item: `next province` for songs and characters, `next attire`, `next houses/keng-v1`). It gives three item + use pairs that are different from recent posts and never made before. Follow `references/coach.md` every time (read once per session). Do not write `video.json` until staff have chosen and answered the challenge, or said to go ahead.

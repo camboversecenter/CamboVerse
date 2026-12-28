@@ -38,7 +38,7 @@
    "clip": "camboverse-provinces/video/camboverse-provinces-avatars-16x9.mp4",
    "from": 67.2,
    "to": 74.4,
-   "cropX": 536,
+   "cropX": 342,
    "lines": [
     {
      "at": 0.4,
@@ -72,6 +72,42 @@
     "One AI character and her song",
     "Free to use",
     "For teachers and language apps"
+   ]
+  },
+  {
+   "type": "roles",
+   "dur": 19.4,
+   "subject": "10-kep",
+   "clip": "camboverse-provinces/video/camboverse-provinces-avatars-16x9.mp4",
+   "from": 13.55,
+   "to": 32.65,
+   "roles": [
+    "អ្នកចម្រៀង",
+    "មគ្គុទ្ទេសក៍",
+    "ជំនួយការ",
+    "ពិធីករ"
+   ],
+   "lines": [
+    {
+     "at": 0.15,
+     "km": "តួអង្គ​នីមួយៗ ជា​អ្នកចម្រៀង\nដែល​ច្រៀង​បទ​ចម្រៀង​ប្រចាំ​ខេត្ត​របស់​ខ្លួន",
+     "en": "Each avatar is a singer, with its own province song"
+    },
+    {
+     "at": 5.65,
+     "km": "ជា​មគ្គុទ្ទេសក៍​ទេសចរណ៍\nណែនាំ​កន្លែង​ស្អាតៗ ម្ហូប និង​វប្បធម៌",
+     "en": "A tour guide to places, food and culture"
+    },
+    {
+     "at": 10.65,
+     "km": "ជា​ជំនួយការ ឆ្លើយ​រាល់​សំណួរ\nអំពី​ខេត្ត​របស់​ខ្លួន",
+     "en": "An assistant that answers questions"
+    },
+    {
+     "at": 14.6,
+     "km": "និង​ជា​ពិធីករ តំណាង​ខេត្ត\nសម្រាប់​ព្រឹត្តិការណ៍ មេរៀន\nនិង​ផលិតផល​ក្នុង​ស្រុក",
+     "en": "A host for events, lessons and local products"
+    }
    ]
   },
   {
