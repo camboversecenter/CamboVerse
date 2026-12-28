@@ -27,6 +27,8 @@ If a roll does not fit, roll again or change **one** die and say why. Do not go 
 
 **Province scenery.** A character video uses the scenery of its own province when `assets/scene/<id>.webp` exists: Kep by the sea, never a plain colour. The other style parts stay random. Make one with `python3 scripts/scene.py <id> [crop 0-221]`, then look at it with the character in front (`--check`). It comes from the character's own AI-generated picture: generic scenery, not a real named place.
 
+**Bright quiz.** A black shape must be easy to see. The engine puts a bright circle behind it and the words below it. If the whole video still feels dark for a fun quiz, use the `paper` background (staff asked for this on 2026-12-28).
+
 Sacred things (yantras) get only calm shapes, angles and styles, never a dare or a joke.
 
 ## The boring test, before rendering
