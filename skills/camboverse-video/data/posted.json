@@ -1,1 +1,24 @@
-[]
+[
+ {
+  "date": "2026-12-28",
+  "status": "made",
+  "id": "10-kep-lesson",
+  "item": "10-kep",
+  "use": "lesson",
+  "shape": "close-up",
+  "angle": "choice",
+  "song": "10-kep",
+  "look": {
+   "back": "waves",
+   "words": "ribbon",
+   "people": "colour",
+   "ac": "#ff8f5e",
+   "cuts": [
+    "door",
+    "krama"
+   ],
+   "move": "still",
+   "text": 1
+  }
+ }
+]

@@ -15,7 +15,7 @@ A page becomes boring when viewers know the next second before it comes. So the 
 |---|---|
 | `back`, behind an item | rays, studio, krama, rings, dusk, halftone, stripes, paper, blocks, grid, waves, lotus |
 | `words`, how text looks | outline, moul, modern, cutout, sticker, ribbon, neon, block |
-| `people`, how a character stands | photo, colour, duo, night, window |
+| `people`, how a character stands | photo, colour, duo, night, window. **Not used when the province has its own scenery** (below) |
 | `cuts`, two of | krama, zoom, slide, rise, iris, door, blind, tip |
 | `move`, camera | still, kick (on the beat), sway |
 | `ac`, colour | 10 colours |
@@ -24,6 +24,8 @@ A page becomes boring when viewers know the next second before it comes. So the 
 The roll avoids what the last videos used. `render.mjs` refuses a background or a word style that one of the last two videos had. If a style looks bad with this item (look at the review sheet), do not repair it by hand: `node scripts/plan.mjs restyle <video.json>` rolls a new one.
 
 If a roll does not fit, roll again or change **one** die and say why. Do not go back to `question` because it is easy.
+
+**Province scenery.** A character video uses the scenery of its own province when `assets/scene/<id>.webp` exists: Kep by the sea, never a plain colour. The other style parts stay random. Make one with `python3 scripts/scene.py <id> [crop 0-221]`, then look at it with the character in front (`--check`). It comes from the character's own AI-generated picture: generic scenery, not a real named place.
 
 Sacred things (yantras) get only calm shapes, angles and styles, never a dare or a joke.
 

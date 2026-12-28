@@ -17,7 +17,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(
 .title{position:absolute;left:90px;width:900px;top:285px;font:400 92px/1.55 Moul,KP;text-align:center;text-shadow:0 6px 0 #0007,0 10px 40px #000b}
 .title.fun{font:400 124px/1.35 Koulen,KP}
 .en{position:absolute;left:120px;width:840px;text-align:center;text-wrap:balance;font-size:50px;line-height:1.2;text-shadow:0 3px 4px #000a,0 3px 18px #000;z-index:20}
-.plate{position:absolute;transform-origin:0 0}.cut{position:absolute;transform-origin:0 0}
+.plate{position:absolute;transform-origin:0 0}.cut{position:absolute;transform-origin:0 0}.plate.scenic{left:-60px;top:-40px;width:1200px;height:2134px;object-fit:cover;transform-origin:50% 40%}
 .shade{position:absolute;inset:0;background:linear-gradient(#0f1a13d9 8%,#0f1a1366 32%,#0f1a1300 48%,#0f1a1333 58%,#0f1a13e6 88%)}
 .pill{position:absolute;padding:8px 38px;border-radius:26px;background:var(--cream);color:var(--ink);font-size:52px;line-height:1.75;white-space:nowrap;text-align:center;box-shadow:0 12px 0 #0005}
 .pill wbr{display:none}

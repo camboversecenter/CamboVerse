@@ -29,7 +29,7 @@ export function ffmpeg() {
 }
 export const run = (args, opt = {}) => { const r = spawnSync(ffmpeg(), ["-hide_banner", "-nostdin", ...args], { maxBuffer: 1 << 29, ...opt }); if (r.status !== 0) throw Error("ffmpeg failed: " + String(r.stderr).slice(-900)); return r; };
 export const numLogo = () => { for (const d of [path.join(process.cwd(), "logos"), path.join(SKILL, "assets/logos")]) for (const e of ["svg", "png", "webp", "jpg"]) { const f = path.join(d, "num-logo." + e); if (fs.existsSync(f)) return f; } return null; };
-export const provinces = () => JSON.parse(fs.readFileSync(path.join(SKILL, "data/provinces.json"), "utf8"));
+export const provinces = () => JSON.parse(fs.readFileSync(path.join(SKILL, "data/provinces.json"), "utf8")).map(p => ({ ...p, scene: fs.existsSync(path.join(SKILL, "assets/scene", p.id + ".webp")) })); // scene: a clean 9:16 background made by scripts/scene.py
 export const catalog = () => JSON.parse(fs.readFileSync(path.join(SKILL, "data/catalog.json"), "utf8"));
 export const findItem = id => { const c = catalog().items, x = c.find(i => i.id === id) || c.find(i => i.id.split("/")[1] === id); if (!x) throw Error(`Unknown item "${id}". See data/catalog.json`); return x; };
 export async function launch() { const { chromium } = playwright(); const args = ["--disable-threaded-animation", "--allow-file-access-from-files", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]; try { return await chromium.launch({ args }); } catch (e) { if (fs.existsSync("/opt/pw-browsers/chromium")) return chromium.launch({ args, executablePath: "/opt/pw-browsers/chromium" }); throw e; } }

@@ -59,17 +59,21 @@ function avatar(root, id, { headY = 640, H = 1900, x = 540, blur = 5 } = {}) {
   const p = prov(id), b = p.body, s = H / (b.box[3] - b.box[1]);
   const pl = $(`<img class="plate" src="${img(`plate/${p.id}.webp`)}" style="filter:blur(${blur}px)">`), c = $(`<img class="cut" src="${img(`cut/${p.id}.webp`)}">`);
   root.append(pl, c); const bs = 1920 / b.h * 1.12; let extra = () => {};
+  // A clean 9:16 picture of the province's own scenery (assets/scene/<id>.webp) is always used when it exists; the other parts of the style stay random.
+  if (p.scene) { pl.src = img(`scene/${p.id}.webp`); pl.className = "plate scenic"; pl.style.filter = `blur(${blur > 5 ? 9 : blur ? 1.5 : 0}px)`; }
+  else {
   // SPEC.look.people: how a character stands in the picture. The character itself is never recoloured.
   if (LOOK.people === "colour" || LOOK.people === "window") { const L = $(`<div class="fill"></div>`), ac = LOOK.ac || p.accent; extra = rays(L, ac); pl.before(L); if (LOOK.people === "colour") { pl.style.display = "none"; L.append($(`<div class="abs" style="left:-110px;top:${headY - 260}px;width:1300px;height:1300px;border-radius:50%;background:radial-gradient(#fff6,#fff0 62%)"></div>`)); } else { const W = $(`<div class="fill" style="clip-path:inset(250px 90px 300px 90px round 450px)"></div>`); pl.after(W); W.append(pl); } }
   if (LOOK.people === "duo") { pl.style.filter = `grayscale(1) contrast(1.25) brightness(1.1) blur(${blur}px)`; pl.after($(`<div class="fill" style="background:${LOOK.ac || p.accent};mix-blend-mode:multiply"></div>`)); }
   if (LOOK.people === "night") { pl.style.filter = `brightness(.34) saturate(.6) hue-rotate(20deg) blur(${blur + 2}px)`; const sp = $(`<div class="abs" style="left:-160px;top:${headY - 420}px;width:1400px;height:1700px;border-radius:50%;background:radial-gradient(color-mix(in srgb,${LOOK.ac || p.accent} 65%,#fff0),#fff0 60%)"></div>`); pl.after(sp); extra = t => sp.style.transform = `scale(${1 + .05 * Math.sin(t * 1.6)})`; }
+  }
   const face = { x: x - H * .062, y: headY, w: H * .124, h: H * .15 };
   return { p, pl, c, face, set(t, { dx = 0, dy = 0, z = 0, rot = 0 } = {}) {
     const sw = Math.sin(t * .8) * 14; const B = bs * (1 + t * .006), S = s * (1 + t * .008 + z);
-    extra(t); pl.style.transform = `translate(${540 - b.w * B / 2 - sw + dx * .3}px,${-110 - t * 3}px) scale(${B})`;
+    extra(t); pl.style.transform = p.scene ? `translate(${-sw + dx * .3}px,${-t * 3}px) scale(${1 + t * .006})` : `translate(${540 - b.w * B / 2 - sw + dx * .3}px,${-110 - t * 3}px) scale(${B})`;
     c.style.transform = `translate(${x - b.headX * S + sw + dx}px,${headY - b.headTop * S + dy}px) rotate(${rot}deg) scale(${S})`; } };
 }
-const bg = (root, id) => { const a = avatar(root, id, { blur: 16 }); a.c.remove(); const f = $(`<div class="fill" style="background:#0f1a13a6"></div>`); root.append(f); return a; };
+const bg = (root, id) => { const a = avatar(root, id, { blur: 16 }); a.c.remove(); const f = $(`<div class="fill" style="background:${a.p.scene ? "linear-gradient(#0f1a1326 30%,#0f1a13e0 72%)" : "#0f1a13a6"}"></div>`); root.append(f); return a; };
 // Stage for items: turning sun rays and a floor.
 // Backgrounds behind an item. SPEC.look.back chooses one, so that two videos in a row do not look the same.
 function rays(root, ac) { const add = (...h) => h.map(x => { const e = $(x); root.append(e); return e; }), mix = (p, c) => `color-mix(in srgb,${ac} ${p}%,${c})`;
@@ -256,7 +260,7 @@ const S = {
   },
   // Thumbnail (not used in videos).
   thumb(r, s) {
-    const it = isItem(s.subject); if (it) { const q = info(s.subject), ry = rays(r, q.ac), o = object(r, s.subject, s.mode || "spin", { cy: 1040, size: 1050 }), T = title(s.km, true, 345, 250); T.style.cssText += ";font-size:190px;line-height:1.3;color:var(--gold);-webkit-text-stroke:22px #0f1a13;paint-order:stroke fill;text-shadow:0 14px 30px #000a"; r.append(T); if (s.mystery && o.c) { o.c.style.filter = "brightness(0) drop-shadow(0 0 26px #fff)"; r.append($(`<div class="abs" style="left:0;right:0;top:820px;text-align:center;font-size:440px;line-height:1;color:var(--gold)">?</div>`)); } return () => { ry(1); o.set(s.at ?? .1); }; } const p = prov(s.subject), b = bg(r, p.id); const TW = 1300 / (1 - p.faceTop / p.faceW); r.lastElementChild.style.background = `linear-gradient(#0f1a13cc 15%,#0f1a1333 45%,#0f1a13aa 95%)`; const f = $(`<img class="abs" src="${img(`facecut/${p.id}.webp`)}" style="width:${TW}px;left:${540 - TW / 2}px;top:${640 - p.faceTop * TW / p.faceW}px;${s.mystery ? "filter:brightness(0) drop-shadow(0 0 30px #ffc94a)" : "filter:drop-shadow(0 0 60px #0009)"}">`), T = title(s.km, true, 345, 250); T.style.cssText += ";font-size:190px;line-height:1.3;color:var(--gold);-webkit-text-stroke:22px #0f1a13;paint-order:stroke fill;text-shadow:0 14px 30px #000a";
+    const it = isItem(s.subject); if (it) { const q = info(s.subject), ry = rays(r, q.ac), o = object(r, s.subject, s.mode || "spin", { cy: 1040, size: 1050 }), T = title(s.km, true, 345, 250); T.style.cssText += ";font-size:190px;line-height:1.3;color:var(--gold);-webkit-text-stroke:22px #0f1a13;paint-order:stroke fill;text-shadow:0 14px 30px #000a"; r.append(T); if (s.mystery && o.c) { o.c.style.filter = "brightness(0) drop-shadow(0 0 26px #fff)"; r.append($(`<div class="abs" style="left:0;right:0;top:820px;text-align:center;font-size:440px;line-height:1;color:var(--gold)">?</div>`)); } return () => { ry(1); o.set(s.at ?? .1); }; } const p = prov(s.subject), b = bg(r, p.id); const TW = 1300 / (1 - p.faceTop / p.faceW); r.lastElementChild.style.background = p.scene ? "linear-gradient(#0f1a1314,#0f1a1300 40%)" : `linear-gradient(#0f1a13cc 15%,#0f1a1333 45%,#0f1a13aa 95%)`; const f = $(`<img class="abs" src="${img(`facecut/${p.id}.webp`)}" style="width:${TW}px;left:${540 - TW / 2}px;top:${640 - p.faceTop * TW / p.faceW}px;${s.mystery ? "filter:brightness(0) drop-shadow(0 0 30px #ffc94a)" : "filter:drop-shadow(0 0 60px #0009)"}">`), T = title(s.km, true, 345, 250); T.style.cssText += ";font-size:190px;line-height:1.3;color:var(--gold);-webkit-text-stroke:22px #0f1a13;paint-order:stroke fill;text-shadow:0 14px 30px #000a";
     r.append(f, T); if (s.mystery) r.append($(`<div class="abs" style="left:0;right:0;top:800px;text-align:center;font-size:480px;line-height:1;color:var(--gold)">?</div>`)); return t => { b.set(0); };
   },
 };
