@@ -1,0 +1,106 @@
+{
+ "id": "avatar-kep-talk",
+ "subject": "10-kep",
+ "use": "lesson",
+ "shape": "close-up",
+ "angle": "choice",
+ "feeling": "surprised",
+ "twist": "Cut one scene line that you like but do not need",
+ "song": "10-kep",
+ "look": {
+  "back": "waves",
+  "words": "ribbon",
+  "people": "colour",
+  "ac": "#ff8f5e",
+  "cuts": [
+   "door",
+   "krama"
+  ],
+  "move": "still",
+  "text": 1
+ },
+ "thumb": {
+  "subject": "10-kep",
+  "km": "ក្ដាម ឬ\nទន្សាយ?"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.6,
+   "subject": "10-kep",
+   "km": "ក្ដាម\n*ឬ ទន្សាយ?*",
+   "en": "Crab or rabbit?"
+  },
+  {
+   "type": "talk",
+   "dur": 7.6,
+   "subject": "10-kep",
+   "clip": "camboverse-provinces/video/camboverse-provinces-avatars-16x9.mp4",
+   "from": 67.2,
+   "to": 74.4,
+   "cropX": 536,
+   "lines": [
+    {
+     "at": 0.4,
+     "km": "ជម្រាប​សួរ!",
+     "en": "Hello!"
+    },
+    {
+     "at": 1.65,
+     "km": "ខ្ញុំ​ឈ្មោះ *មាលីស*",
+     "en": "I'm Malis"
+    },
+    {
+     "at": 3.3,
+     "km": "ជា​តួអង្គ​ឌីជីថល\nតំណាង​ខេត្ត​កែប",
+     "en": "The digital avatar of Kep"
+    },
+    {
+     "at": 5.75,
+     "km": "សូម​ស្វាគមន៍\nមក​កាន់​*កែប!*",
+     "en": "Welcome to Kep!"
+    }
+   ]
+  },
+  {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "10-kep",
+   "what": "តួអង្គ *AI* និង​ចម្រៀង",
+   "who": "គ្រូ និង App រៀន",
+   "en": [
+    "One AI character and her song",
+    "Free to use",
+    "For teachers and language apps"
+   ]
+  },
+  {
+   "dur": 10,
+   "subject": "10-kep",
+   "type": "app",
+   "app": "lesson",
+   "km": "កោះ​អ្វី\n*នៅ​កែប?*",
+   "en": "Which island is in Kep?",
+   "lyric": "កោះ *____* ស្ងប់ស្ងាត់",
+   "choices": [
+    "ក្ដាម",
+    "ទន្សាយ",
+    "ដំរី"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "get",
+   "dur": 4.6
+  },
+  {
+   "type": "end",
+   "dur": 5
+  }
+ ],
+ "caption": {
+  "km": "ទៅកែប អ្នកជ្រើសអ្វី៖ ផ្សារក្ដាម ឬ កោះទន្សាយ?",
+  "en": "In Kep, what would you choose: the crab market or Rabbit Island?",
+  "tags": "#CamboVerse #Kep #LearnKhmer #EdTech #OpenSource"
+ }
+}

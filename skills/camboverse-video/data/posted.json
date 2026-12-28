@@ -20,5 +20,27 @@
    "move": "still",
    "text": 1
   }
+ },
+ {
+  "date": "2026-12-28",
+  "status": "made",
+  "id": "objects-kanchreng-film",
+  "item": "objects/kanchreng",
+  "use": "film",
+  "shape": "quiz",
+  "angle": "i-cant",
+  "song": "25-tbong-khmum",
+  "look": {
+   "back": "krama",
+   "words": "cutout",
+   "people": "night",
+   "ac": "#ff9ec4",
+   "cuts": [
+    "iris",
+    "zoom"
+   ],
+   "move": "kick",
+   "text": 8
+  }
  }
 ]

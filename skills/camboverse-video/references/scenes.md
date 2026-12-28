@@ -21,6 +21,7 @@
 | `reel` | items? (default: all 25 provinces), km, en, step? | only for a rare series trailer (`"series": true`) |
 | `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
 | `meet` | subject (province), roles? | avatar says hello |
+| `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX, lines [{at, km, en}] | the avatar speaks with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
 | `song` | subject (province) | roneat bars move with the song |
 | `spin` | subject (item), facts (up to 3 short) | turn a 3D model |
 | `parts` | subject (item) | take the model apart and back. Only for models with many parts |
@@ -31,7 +32,7 @@
 | `get` | km?, en? | required: "not finished, continue it, find it on GitHub" in three hits, 5 s |
 | `end` | | required, last: logos, then all notices below them. 5 s |
 
-`app` values, full screen: `print` (3D printer), `film` (morning, evening, night), `repaint` (colours), `puzzle`, `spots` (tap to learn: spots: [{x, y, km, en}], x and y in % of the picture; look at the review sheet and move them). On a phone: `web` (code and a turning model), `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
+`app` values, full screen: `print` (3D printer), `film` (morning, evening, night; `floor` = where a flat item ends in % of its picture, so that it stands on the ground, basket 57), `repaint` (colours), `puzzle`, `spots` (tap to learn: spots: [{x, y, km, en}], x and y in % of the picture; look at the review sheet and move them). On a phone: `web` (code and a turning model), `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
 
 `thumb`: `{subject, km, mystery?}`. 2-4 syllables, a question or a command, not the video title.
 
