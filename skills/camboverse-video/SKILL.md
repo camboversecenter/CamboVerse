@@ -29,7 +29,7 @@ Run `node scripts/check.mjs`. Tell staff in simple words what is missing:
 | **Purpose** | 5-6 s, before second 13 | The `why` scene: what we made, that it is free, who it is for. A stranger must be able to say what the video is for. |
 | Play | 8-12 s | Guess, pause, vote, take apart, draw. The viewer does something. |
 | Use | 7-10 s | One phone mock-up: chat, player, game, AR, build or lesson. |
-| Get | 5-6 s | Not finished, continue it. GitHub, licence, credit. |
-| End | 3 s | NUM logo and CamboVerse logo only. |
+| Get | 5 s | Not finished, continue it, find it on GitHub. |
+| End | 5 s | NUM logo and CamboVerse logo, with all notices, licence, credit and references below them. |
 
 Batches: change the format each time (guess, then vote, then pause), and change the app idea. Two videos about the same province must not share a hook or a use.

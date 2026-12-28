@@ -12,7 +12,7 @@
    "dur": 4,
    "subject": "houses/rong-deung-v3",
    "km": "ចង់​សង់​ភូមិ​ខ្មែរ\n*ក្នុង​ហ្គេម?*",
-   "en": "Want a Khmer village in your game?"
+   "en": "A Khmer village in your game?"
   },
   {
    "type": "why",
@@ -28,7 +28,7 @@
   },
   {
    "type": "reel",
-   "dur": 8.5,
+   "dur": 8,
    "km": "ផ្ទះ​ណា\n*ស្អាត​ជាង?*",
    "en": "Tap to pause. Pick your house.",
    "step": 0.9,
@@ -45,7 +45,7 @@
   },
   {
    "type": "app",
-   "dur": 8,
+   "dur": 8.5,
    "subject": "houses/keng-v1",
    "app": "build",
    "items": [
@@ -53,16 +53,16 @@
     "houses/pet-v1",
     "houses/rong-v1"
    ],
-   "km": "ដាក់!\nដាក់!\n*ភូមិ​រួច​រាល់!*",
-   "en": "Place them. Your village is ready."
+   "km": "បង្កើត​ហ្គេម\n*របស់​អ្នក!*",
+   "en": "Make your own village game"
   },
   {
    "type": "get",
-   "dur": 6.5
+   "dur": 5
   },
   {
    "type": "end",
-   "dur": 2.5
+   "dur": 5
   }
  ],
  "caption": {

@@ -5,6 +5,8 @@
 - **ref** = province id (`21-siem-reap`) or item id (`houses/keng-v1`, see `data/catalog.json`).
 - `song` = province id. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
 - **Text is animation, not a title.** Every line of `km` (split by `\n`, or an array) is one hit: it flies, slams or drops in, moves on the beat, and leaves after about 1-2 s. Then the camera pushes in on the picture. Write 1-4 words per hit and 1-3 hits per scene. Never a sentence. `en` is one short line, or an array with one entry per hit.
+- Words hit in the middle or the lower part of the screen, then clear. Nothing is parked at the top. Where there is a face, words stay below it.
+- **No notices inside the scenes.** AI, draft, mock-up, licence, credit and GitHub lines are written on the end card, below the logos, by the engine. The end card needs 5 s.
 - Everything sits on one centre line with equal margins; the check fails if it does not.
 - `*word*` = gold. Total 31-58 s.
 
@@ -21,12 +23,12 @@
 | `parts` | subject (item) | take the model apart and back. Only for models with many parts |
 | `draw` | subject (`sak-yant/..`), en | draws the yantra line by line |
 | `show` | image (path in the repo), km, en, fit? | show a preview picture |
-| `app` | app, subject, km, en + below | use-case phone, always marked mock-up |
+| `app` | app, subject, km, en + below | use-case phone; the words come first, then the phone alone |
 | `open` | have (3), add (3) | "you continue it" tiles |
-| `get` | km?, en?, path? | required: GitHub, licence, credit |
-| `end` | | required, last |
+| `get` | km?, en? | required: "not finished, continue it, find it on GitHub" in three hits, 5 s |
+| `end` | | required, last: logos, then all notices below them. 5 s |
 
-`app` values: `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
+`app` values: `chat` (lines: [{me, km}]), `player` (lyric), `game` (items: refs), `ar` (place: province id for the background), `build` (items: up to 3 refs), `lyrics` (lines: 2-3 x {lang, text}: one **real line** from the province's `song/lyrics.txt`, then the same line in other languages), `lesson` (lyric = the question or the line with a gap, choices: 3 words, answer: 0-2, headKm?, headEn?).
 
 `thumb`: `{subject, km, mystery?}`. 2-4 syllables, a question or a command, not the video title.
 
