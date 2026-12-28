@@ -2,6 +2,17 @@
  "id": "outfit-av-phay-tryon",
  "use": "tryon",
  "subject": "attire/groom-phay",
+ "shape": "builder",
+ "angle": "job",
+ "look": {
+  "back": "dusk",
+  "ac": "#ff9ec4",
+  "cuts": [
+   "zoom",
+   "slide"
+  ],
+  "text": 3
+ },
  "song": "08-kampot",
  "thumb": {
   "subject": "attire/groom-phay",
@@ -12,8 +23,23 @@
    "type": "hook",
    "dur": 3.6,
    "subject": "attire/groom-phay",
-   "km": "អាវផាយ\n*ពាក់​មើល​មុន?*",
-   "en": "Try it on before you rent it?"
+   "km": "បើក​ហាង\n*អាពាហ៍ពិពាហ៍?*",
+   "en": "You run a wedding shop?"
+  },
+  {
+   "type": "steps",
+   "dur": 5.2,
+   "subject": "attire/groom-phay",
+   "steps": [
+    "ទាញ​យក",
+    "ភ្ជាប់​កាមេរ៉ា",
+    "*សាក​អាវ!*"
+   ],
+   "en": [
+    "Download the outfit",
+    "Connect the camera",
+    "Customers try it on"
+   ]
   },
   {
    "type": "why",
@@ -35,21 +61,6 @@
    "place": "21-siem-reap",
    "km": "សាក​អាវ\n*លើ​ទូរសព្ទ!*",
    "en": "A virtual fitting room"
-  },
-  {
-   "type": "steps",
-   "dur": 5.2,
-   "subject": "attire/groom-phay",
-   "steps": [
-    "ទាញ​យក",
-    "ភ្ជាប់​កាមេរ៉ា",
-    "*សាក​អាវ!*"
-   ],
-   "en": [
-    "Download the outfit",
-    "Connect the camera",
-    "Customers try it on"
-   ]
   },
   {
    "type": "get",

@@ -2,6 +2,17 @@
  "id": "instrument-roneat-study",
  "use": "study",
  "subject": "instruments/roneat-aek",
+ "shape": "mystery",
+ "angle": "number",
+ "look": {
+  "back": "rings",
+  "ac": "#ffc94a",
+  "cuts": [
+   "krama",
+   "rise"
+  ],
+  "text": 4
+ },
  "song": "24-takeo",
  "thumb": {
   "subject": "instruments/roneat-aek",
@@ -10,10 +21,20 @@
  "scenes": [
   {
    "type": "hook",
-   "dur": 3.6,
+   "dur": 3.8,
    "subject": "instruments/roneat-aek",
-   "km": "រនាតឯក\n*ខាង​ក្នុង?*",
-   "en": "What is inside a roneat?"
+   "km": "គ្រាប់ *២១*\nជា​អ្វី?",
+   "en": "21 keys. What is it?",
+   "mystery": true
+  },
+  {
+   "type": "spin",
+   "dur": 5.6,
+   "subject": "instruments/roneat-aek",
+   "facts": [
+    "គ្រាប់ ២១",
+    "រាង​ដូច​ទូក"
+   ]
   },
   {
    "type": "why",
@@ -33,21 +54,6 @@
    "type": "parts",
    "km": "ដោះ\n*បំបែក!*",
    "en": "Every part is a separate 3D piece"
-  },
-  {
-   "type": "steps",
-   "dur": 5.2,
-   "subject": "instruments/roneat-aek",
-   "steps": [
-    "បើក​ក្នុង Blender",
-    "ដោះ​មួយ​ៗ",
-    "*រៀន!*"
-   ],
-   "en": [
-    "Open it in Blender",
-    "Move the parts one by one",
-    "Learn how it is built"
-   ]
   },
   {
    "type": "get",

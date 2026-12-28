@@ -1,0 +1,194 @@
+{
+ "shapes": [
+  {
+   "id": "question",
+   "does": "Hook question, purpose, demo, steps",
+   "order": [
+    "hook",
+    "why",
+    "demo",
+    "steps",
+    "get"
+   ]
+  },
+  {
+   "id": "result-first",
+   "does": "The finished use plays at once, the question comes at the end: could you make this?",
+   "order": [
+    "demo",
+    "why",
+    "steps",
+    "ask",
+    "get"
+   ]
+  },
+  {
+   "id": "mystery",
+   "does": "A black shape first, then the item turns and is named",
+   "order": [
+    "mystery",
+    "spin",
+    "why",
+    "demo",
+    "get"
+   ],
+   "needs": "glb"
+  },
+  {
+   "id": "quiz",
+   "does": "Guess the item with a countdown, then its use",
+   "order": [
+    "guess",
+    "why",
+    "demo",
+    "get"
+   ],
+   "needs": "quiz"
+  },
+  {
+   "id": "builder",
+   "does": "A dare, the three steps at once, then why and the result",
+   "order": [
+    "hook",
+    "steps",
+    "why",
+    "demo",
+    "get"
+   ]
+  },
+  {
+   "id": "close-up",
+   "does": "Meet the item or the character first, then its use",
+   "order": [
+    "hook",
+    "meet",
+    "why",
+    "demo",
+    "get"
+   ],
+   "needs": "meet"
+  }
+ ],
+ "angles": [
+  {
+   "id": "what-if",
+   "en": "Put it where nobody expects it",
+   "like": "This house, on your desk?",
+   "calm": false
+  },
+  {
+   "id": "dare",
+   "en": "Dare the viewer to do one small thing",
+   "like": "Can you finish this line?",
+   "calm": false
+  },
+  {
+   "id": "number",
+   "en": "One real number from the repo page",
+   "like": "21 keys. Can you count them?",
+   "calm": true
+  },
+  {
+   "id": "memory",
+   "en": "A memory from home or childhood",
+   "like": "Did your grandmother have one?",
+   "calm": true
+  },
+  {
+   "id": "i-cant",
+   "en": "Answer a fear: I can't code, I can't draw, I have no money",
+   "like": "No budget for music?",
+   "calm": false
+  },
+  {
+   "id": "keep",
+   "en": "What happens if nobody keeps it",
+   "like": "Who will remember this name?",
+   "calm": true
+  },
+  {
+   "id": "job",
+   "en": "Speak to one job by name",
+   "like": "You run a wedding shop?",
+   "calm": true
+  },
+  {
+   "id": "choice",
+   "en": "Two easy answers, no wrong one",
+   "like": "Morning light or night light?",
+   "calm": false
+  },
+  {
+   "id": "child",
+   "en": "Say it as a child would ask it",
+   "like": "Why does the house have legs?",
+   "calm": false
+  },
+  {
+   "id": "look-close",
+   "en": "Point at one detail people miss",
+   "like": "Look at the roof. See it?",
+   "calm": true
+  }
+ ],
+ "feelings": [
+  "funny",
+  "curious",
+  "proud",
+  "surprised",
+  "competitive",
+  "nostalgic",
+  "warm"
+ ],
+ "twists": [
+  "The hook has four words or fewer",
+  "No adjective anywhere",
+  "The last question can be answered with one word",
+  "A ten-year-old must understand every word",
+  "The first picture must work with the sound off",
+  "Say the hook as you would to your grandmother",
+  "Use one real number from the repo page",
+  "The surprise lands before second five",
+  "No English in the Khmer lines",
+  "Name one real job, not \"everyone\"",
+  "The viewer must want to pause once",
+  "Cut one scene line that you like but do not need"
+ ],
+ "backs": [
+  "rays",
+  "studio",
+  "krama",
+  "rings",
+  "dusk"
+ ],
+ "colours": [
+  "#ff8f5e",
+  "#ffc94a",
+  "#7fe08a",
+  "#5fc9ff",
+  "#ff9ec4",
+  "#c9a2ff"
+ ],
+ "cuts": [
+  [
+   "krama",
+   "zoom"
+  ],
+  [
+   "slide",
+   "krama"
+  ],
+  [
+   "rise",
+   "zoom"
+  ],
+  [
+   "zoom",
+   "slide"
+  ],
+  [
+   "krama",
+   "rise"
+  ]
+ ]
+}

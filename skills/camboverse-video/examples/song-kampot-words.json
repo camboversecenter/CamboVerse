@@ -2,6 +2,17 @@
  "id": "song-kampot-words",
  "use": "words",
  "subject": "08-kampot",
+ "shape": "question",
+ "angle": "dare",
+ "look": {
+  "back": "rays",
+  "ac": "#7fe08a",
+  "cuts": [
+   "zoom",
+   "slide"
+  ],
+  "text": 2
+ },
  "song": "08-kampot",
  "thumb": {
   "subject": "08-kampot",

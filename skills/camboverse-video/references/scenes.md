@@ -1,10 +1,11 @@
 # Scenes
 
-`video.json`: `{ id, subject, song, songStart?, bgm?, thumb, scenes, caption: {km, en, tags} }`
+`video.json`: `{ id, subject, use, shape, angle, song, songStart?, look?, thumb, scenes, caption: {km, en, tags} }`. `node scripts/plan.mjs start <item> <use>` writes it for you with TODO lines.
 
 - **ref** = province id (`21-siem-reap`) or item id (`houses/keng-v1`, see `data/catalog.json`).
 - `use` = one id from `data/uses.json`. Required. All scenes show the same one item.
-- `song` = province id. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
+- `shape`, `angle`, `look`: rolled by `plan.mjs start`, lists in `data/variety.json`.
+- `song` = province id, always from the repo; no other music is possible. The liveliest part is chosen; `songStart` (seconds) overrides it. A quiz that starts with a province uses the song's intro so the lyrics do not give the answer: **listen**, and set `songStart` if they do. Scene cuts move up to 0.4 s to land on the beat.
 - **Text is animation, not a title.** Every line of `km` (split by `\n`, or an array) is one hit: it flies, slams or drops in, moves on the beat, and leaves after about 1-2 s. Then the camera pushes in on the picture. Write 1-4 words per hit and 1-3 hits per scene. Never a sentence. `en` is one short line, or an array with one entry per hit.
 - Words hit in the middle or the lower part of the screen, then clear. Nothing is parked at the top. Where there is a face, words stay below it.
 - **No notices inside the scenes.** AI, draft, mock-up, licence, credit and GitHub lines are written on the end card, below the logos, by the engine. The end card needs 5 s.

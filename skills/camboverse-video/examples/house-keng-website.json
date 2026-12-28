@@ -2,6 +2,17 @@
  "id": "house-keng-website",
  "use": "website",
  "subject": "houses/keng-v1",
+ "shape": "question",
+ "angle": "what-if",
+ "look": {
+  "back": "studio",
+  "ac": "#5fc9ff",
+  "cuts": [
+   "slide",
+   "krama"
+  ],
+  "text": 1
+ },
  "song": "24-takeo",
  "thumb": {
   "subject": "houses/keng-v1",

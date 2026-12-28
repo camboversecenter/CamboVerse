@@ -18,4 +18,6 @@
 
 **End card**: NUM logo and CamboVerse logo first, then the notices, credit and GitHub name below them. Nothing else.
 
-**Music and sounds**: CamboVerse songs only, or a file that staff supply with the right to use it. Pixabay sounds may be used inside a video, not shared as files.
+**Music: only the 25 songs of the repo.** Refuse every other song or music, kindly, with the reason and a repo song that fits. Read `references/music.md` before you answer such a request. Pixabay sound effects (5 s or less) may be used inside a video, not shared as files.
+
+**Variety.** Never the same shape and angle two days in a row, never the same song within three videos (`references/variety.md`).

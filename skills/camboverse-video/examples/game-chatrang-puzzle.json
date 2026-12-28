@@ -2,6 +2,17 @@
  "id": "game-chatrang-puzzle",
  "use": "puzzle",
  "subject": "games/ouk-chatrang",
+ "shape": "quiz",
+ "angle": "number",
+ "look": {
+  "back": "krama",
+  "ac": "#7fe08a",
+  "cuts": [
+   "zoom",
+   "slide"
+  ],
+  "text": 5
+ },
  "song": "24-takeo",
  "thumb": {
   "subject": "games/ouk-chatrang",
@@ -9,11 +20,19 @@
  },
  "scenes": [
   {
-   "type": "hook",
-   "dur": 3.6,
-   "subject": "games/ouk-chatrang",
-   "km": "ចត្រង្គ\n*ផ្គុំ​រូប?*",
-   "en": "Khmer chess as a puzzle?"
+   "type": "guess",
+   "dur": 13,
+   "reveal": 3.6,
+   "answer": "games/ouk-chatrang",
+   "clues": [
+    "គ្រាប់ ៣២",
+    "អ្នក​លេង ២"
+   ],
+   "options": [
+    "games/bay-khom",
+    "games/ouk-chatrang",
+    "games/koh-trolok"
+   ]
   },
   {
    "type": "why",
@@ -35,21 +54,6 @@
    "frame": 6,
    "km": "ផ្គុំ\n*៩ បំណែក!*",
    "en": "Nine pieces, one picture"
-  },
-  {
-   "type": "steps",
-   "dur": 5.2,
-   "subject": "games/ouk-chatrang",
-   "steps": [
-    "ថត​រូប",
-    "កាត់​ជា​បំណែក",
-    "*លេង!*"
-   ],
-   "en": [
-    "Take a picture of the 3D model",
-    "Cut it into pieces",
-    "Mix them and play"
-   ]
   },
   {
    "type": "get",

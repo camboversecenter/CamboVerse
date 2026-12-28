@@ -2,31 +2,23 @@
  "id": "song-siem-reap-translate",
  "use": "translate",
  "subject": "21-siem-reap",
+ "shape": "result-first",
+ "angle": "choice",
+ "look": {
+  "back": "rays",
+  "ac": "#ffc94a",
+  "cuts": [
+   "rise",
+   "zoom"
+  ],
+  "text": 2
+ },
  "song": "21-siem-reap",
  "thumb": {
   "subject": "21-siem-reap",
   "km": "ប្តូរភាសា!"
  },
  "scenes": [
-  {
-   "type": "hook",
-   "dur": 3.6,
-   "subject": "21-siem-reap",
-   "km": "ចម្រៀង​ខ្មែរ\n*ភាសា​អ្នក?*",
-   "en": "A Khmer song, in your language?"
-  },
-  {
-   "type": "why",
-   "dur": 5.4,
-   "subject": "21-siem-reap",
-   "what": "ចម្រៀង​សៀមរាប​ និង​*ទំនុក*",
-   "who": "អ្នក​ចម្រៀង និង​គ្រូ",
-   "en": [
-    "One song, with its lyrics",
-    "Free to use",
-    "For singers and teachers"
-   ]
-  },
   {
    "dur": 10,
    "subject": "21-siem-reap",
@@ -50,6 +42,18 @@
    ]
   },
   {
+   "type": "why",
+   "dur": 5.4,
+   "subject": "21-siem-reap",
+   "what": "ចម្រៀង​សៀមរាប​ និង​*ទំនុក*",
+   "who": "អ្នក​ចម្រៀង និង​គ្រូ",
+   "en": [
+    "One song, with its lyrics",
+    "Free to use",
+    "For singers and teachers"
+   ]
+  },
+  {
    "type": "steps",
    "dur": 5.2,
    "subject": "21-siem-reap",
@@ -63,6 +67,13 @@
     "Write your own version",
     "Sing it, with credit"
    ]
+  },
+  {
+   "type": "hook",
+   "dur": 4,
+   "subject": "21-siem-reap",
+   "km": "អ្នក​បក\nជា​*ភាសា​អ្វី?*",
+   "en": "Which language will you choose?"
   },
   {
    "type": "get",

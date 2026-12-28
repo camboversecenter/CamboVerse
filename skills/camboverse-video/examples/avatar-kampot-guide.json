@@ -2,6 +2,17 @@
  "id": "avatar-kampot-guide",
  "use": "guide",
  "subject": "08-kampot",
+ "shape": "close-up",
+ "angle": "job",
+ "look": {
+  "back": "rays",
+  "ac": "#5fc9ff",
+  "cuts": [
+   "slide",
+   "krama"
+  ],
+  "text": 1
+ },
  "song": "08-kampot",
  "thumb": {
   "subject": "08-kampot",
@@ -14,6 +25,11 @@
    "subject": "08-kampot",
    "km": "ទៅ​កំពត\n*សួរ​អ្នកណា?*",
    "en": "Going to Kampot? Ask who?"
+  },
+  {
+   "type": "meet",
+   "dur": 6,
+   "subject": "08-kampot"
   },
   {
    "type": "why",
@@ -49,21 +65,6 @@
     {
      "km": "ជិះ​ទូក​មើល​អំពិលអំពែក"
     }
-   ]
-  },
-  {
-   "type": "steps",
-   "dur": 5.2,
-   "subject": "08-kampot",
-   "steps": [
-    "យក​តួអង្គ",
-    "ភ្ជាប់ chat",
-    "*សាក​សួរ!*"
-   ],
-   "en": [
-    "Take the character",
-    "Connect your chat",
-    "Check the facts, then test"
    ]
   },
   {

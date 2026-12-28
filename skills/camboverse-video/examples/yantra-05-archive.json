@@ -2,6 +2,17 @@
  "id": "yantra-05-archive",
  "use": "museum-yantra",
  "subject": "sak-yant/05",
+ "shape": "question",
+ "angle": "keep",
+ "look": {
+  "back": "rays",
+  "ac": "#ffc94a",
+  "cuts": [
+   "krama",
+   "rise"
+  ],
+  "text": 0
+ },
  "song": "02-banteay-meanchey",
  "thumb": {
   "subject": "sak-yant/05",

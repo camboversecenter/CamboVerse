@@ -37,3 +37,12 @@ export function serve(map) { // tiny local server for the 3D page (modules canno
   const types = { ".js": "text/javascript", ".html": "text/html", ".glb": "model/gltf-binary" };
   return new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]); let f = map[u]; if (!f && u.startsWith("/vendor/")) { f = path.join(SKILL, path.normalize(u)); if (!f.startsWith(path.join(SKILL, "vendor"))) f = null; } if (!f || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0, "127.0.0.1", () => ok({ url: `http://127.0.0.1:${s.address().port}`, close: () => s.close() })); });
 }
+
+// The log of videos: ./posted.json where the skill runs, else data/posted.json in the skill.
+export const logFile = () => { const f = path.resolve("posted.json"); return fs.existsSync(f) ? f : path.join(SKILL, "data/posted.json"); };
+export const history = () => fs.existsSync(logFile()) ? JSON.parse(fs.readFileSync(logFile(), "utf8")) : [];
+// A look (background, colour, cuts, text motion) from any text, so that a video renders the same way each time.
+export const lookFor = (seed, V) => { let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const n = k => { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h ^= h >>> 13; return (h >>> 0) % k; }; const back = V.backs[n(V.backs.length)], cool = V.colours.filter(c => !["#ff8f5e", "#ffc94a"].includes(c)); // a wooden thing disappears on a plain orange wall
+  return { back, ac: back === "studio" ? cool[n(cool.length)] : V.colours[n(V.colours.length)], cuts: V.cuts[n(V.cuts.length)], text: n(6) }; };
+// Files in the sound-effect folders that are too long to be an effect (that is, music).
+export const longSounds = () => ["sfx", path.join(SKILL, "assets/sfx")].flatMap(d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => /\.(mp3|wav)$/i.test(f)).map(f => path.join(d, f)) : []).filter(f => { const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(String(run(["-i", f, "-f", "null", "-"]).stderr)); return !m || +m[1] * 3600 + +m[2] * 60 + +m[3] > 5; });
