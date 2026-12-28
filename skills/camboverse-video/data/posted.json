@@ -31,10 +31,10 @@
   "angle": "i-cant",
   "song": "25-tbong-khmum",
   "look": {
-   "back": "paper",
+   "back": "forest",
    "words": "cutout",
    "people": "night",
-   "ac": "#ff9ec4",
+   "ac": "#e5c77d",
    "cuts": [
     "iris",
     "zoom"

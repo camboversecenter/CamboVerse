@@ -27,7 +27,7 @@ If a roll does not fit, roll again or change **one** die and say why. Do not go 
 
 **Province scenery.** A character video uses the scenery of its own province when `assets/scene/<id>.webp` exists: Kep by the sea, never a plain colour. The other style parts stay random. Make one with `python3 scripts/scene.py <id> [crop 0-221]`, then look at it with the character in front (`--check`). It comes from the character's own AI-generated picture: generic scenery, not a real named place.
 
-**Bright quiz.** A black shape must be easy to see. The engine puts a bright circle behind it and the words below it. If the whole video still feels dark for a fun quiz, use the `paper` or `krama-light` background (staff asked for a brighter one on 2026-12-28). `krama-light` is not in the roll: use it only when staff choose it.
+**Bright quiz.** A black shape must be easy to see. The engine puts a bright circle behind it and the words below it. If the whole video still feels dark for a fun quiz, use the `paper` or `krama-light` background (staff asked for a brighter one on 2026-12-28). `forest` is the CamboVerse brand look, "Forest & Cream" from `src/brand.css`: green krama, cream circle; use it with `"ac": "#e5c77d"` (brand gold). `krama-light` and `forest` are not in the roll: use them only when staff choose them.
 
 Sacred things (yantras) get only calm shapes, angles and styles, never a dare or a joke.
 
