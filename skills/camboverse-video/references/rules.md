@@ -16,7 +16,7 @@
 
 **Kun Khmer** models are not yet checked by a teacher: say so.
 
-**End card**: NUM logo and CamboVerse logo first, then the notices, credit and GitHub name below them. Nothing else.
+**End card**: NUM logo and CamboVerse logo first, then the GitHub name, the official Facebook and YouTube names (`data/social.json`; an empty name is not shown; only staff give these names, never guess them), and the notices and credit. Nothing else.
 
 **Music: only the 25 songs of the repo.** Refuse every other song or music, kindly, with the reason and a repo song that fits. Read `references/music.md` before you answer such a request. Khmer tools videos have no song, only sound effects. Pixabay sound effects (5 s or less) may be used inside a video, not shared as files.
 
