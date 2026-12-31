@@ -42,5 +42,27 @@
    "move": "kick",
    "text": 8
   }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "12-kratie-guide",
+  "item": "12-kratie",
+  "use": "guide",
+  "shape": "show-then-tell",
+  "angle": "first-time",
+  "song": "12-kratie",
+  "look": {
+   "back": "krama",
+   "words": "modern",
+   "people": "duo",
+   "ac": "#ff6b5e",
+   "cuts": [
+    "door",
+    "iris"
+   ],
+   "move": "kick",
+   "text": 5
+  }
  }
 ]
