@@ -8,4 +8,4 @@
 - English words that people really say (App, AR, Comment) are fine.
 - A Khmer reader approves every video. List the text for them: hook, clues, app lines, caption, thumbnail.
 
-Safe area, checked by `--check` for text, faces, objects and the end card: x 108-972, y 268-1250 of 1080x1920. Facebook Reels covers the top 14% and the bottom 35% with its name, caption and buttons, and a tall phone can cut about 108 px on each side. Only background may be outside. (The 14% and 35% are the numbers published in guides; Meta's own page could not be opened to confirm them, 2026-12-28.)
+Safe area, checked by `--check` for text, faces, objects and the end card: x 108-972, y 310-1250 of 1080x1920. It must work in two views. (1) Full-screen reel: Facebook covers the top 14% and the bottom 35% with its name, caption and buttons, and a tall phone can cut about 108 px on each side. (2) Autoplay in the feed: Facebook cuts the video to 4:5 and removes y 0-285 and 1635-1920 (measured on a real post, 2026-12-31). Only background may be outside. (The 14% and 35% are from guides, not from Meta's own page.)
