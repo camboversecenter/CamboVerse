@@ -64,5 +64,181 @@
    "move": "kick",
    "text": 5
   }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "03-battambang-karaoke",
+  "item": "03-battambang",
+  "use": "karaoke",
+  "shape": "quiz",
+  "angle": "not-this",
+  "song": "03-battambang",
+  "look": {
+   "back": "paper",
+   "words": "block",
+   "people": "window",
+   "ac": "#8fa8ff",
+   "cuts": [
+    "rise",
+    "zoom"
+   ],
+   "move": "kick",
+   "text": 3
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "08-kampot-hero",
+  "item": "08-kampot",
+  "use": "hero",
+  "shape": "builder",
+  "angle": "child",
+  "song": "08-kampot",
+  "look": {
+   "back": "grid",
+   "words": "neon",
+   "people": "photo",
+   "ac": "#3fd6c0",
+   "cuts": [
+    "tip",
+    "zoom"
+   ],
+   "move": "kick",
+   "text": 5
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "04-kampong-cham-words",
+  "item": "04-kampong-cham",
+  "use": "words",
+  "shape": "result-first",
+  "angle": "listen",
+  "song": "04-kampong-cham",
+  "look": {
+   "back": "stripes",
+   "words": "ribbon",
+   "people": "night",
+   "ac": "#d6e85a",
+   "cuts": [
+    "blind",
+    "iris"
+   ],
+   "move": "still",
+   "text": 3
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "06-kampong-speu-lesson",
+  "item": "06-kampong-speu",
+  "use": "lesson",
+  "shape": "close-up",
+  "angle": "child",
+  "song": "06-kampong-speu",
+  "look": {
+   "back": "halftone",
+   "words": "outline",
+   "people": "duo",
+   "ac": "#ffc94a",
+   "cuts": [
+    "door",
+    "krama"
+   ],
+   "move": "sway",
+   "text": 7
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "18-prey-veng-translate",
+  "item": "18-prey-veng",
+  "use": "translate",
+  "shape": "question",
+  "angle": "keep",
+  "song": "18-prey-veng",
+  "look": {
+   "back": "rings",
+   "words": "sticker",
+   "people": "colour",
+   "ac": "#ff6b5e",
+   "cuts": [
+    "rise",
+    "krama"
+   ],
+   "move": "kick",
+   "text": 3
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "21-siem-reap-video-music",
+  "item": "21-siem-reap",
+  "use": "video-music",
+  "shape": "builder",
+  "angle": "number",
+  "song": "21-siem-reap",
+  "look": {
+   "back": "blocks",
+   "words": "cutout",
+   "people": "window",
+   "ac": "#8fa8ff",
+   "cuts": [
+    "blind",
+    "tip"
+   ],
+   "move": "sway",
+   "text": 2
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "24-takeo-guide",
+  "item": "24-takeo",
+  "use": "guide",
+  "shape": "quiz",
+  "angle": "job",
+  "song": "24-takeo",
+  "look": {
+   "back": "waves",
+   "words": "block",
+   "people": "night",
+   "ac": "#7fe08a",
+   "cuts": [
+    "blind",
+    "rise"
+   ],
+   "move": "sway",
+   "text": 5
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "status": "made",
+  "id": "11-koh-kong-hero",
+  "item": "11-koh-kong",
+  "use": "hero",
+  "shape": "result-first",
+  "angle": "two-worlds",
+  "song": "11-koh-kong",
+  "look": {
+   "back": "studio",
+   "words": "modern",
+   "people": "duo",
+   "ac": "#3fd6c0",
+   "cuts": [
+    "tip",
+    "krama"
+   ],
+   "move": "kick",
+   "text": 0
+  }
  }
 ]

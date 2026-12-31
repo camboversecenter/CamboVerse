@@ -21,7 +21,7 @@
 | `reel` | items? (default: all 25 provinces), km, en, step? | only for a rare series trailer (`"series": true`) |
 | `versus` | a {ref, km, en}, b {...}, km, en | vote 1 or 2 |
 | `meet` | subject (province), roles? | avatar says hello |
-| `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX (left edge, 831 px wide), lines [{at, km, en}] | the avatar speaks in a video-call frame with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
+| `talk` | subject (province), clip (.mp4 in `camboverse-provinces/`), from, to (seconds), cropX (left edge, 831 px wide), optional cropH (default 905; smaller cuts off old captions in the clip, Seila 836) and tagW (width of the name card, to cover the old name; Seila 372), lines [{at, km, en}] | the avatar speaks in a video-call frame with her or his own AI voice; the song drops while speaking. Not as the first scene. Clips exist for 6 avatars: Penh, Seila, Kiriya, Malis, Sovann, Morakot (`camboverse-provinces/video/`). Captions must be the words really said. Example: `examples/avatar-kep-talk.json` |
 | `roles` | subject (province), dur about 11, optional ask + reply (km, the chat bubbles) | shows what the avatar can do, with no voice: singer (song player), guide (places, food, culture), assistant (chat), host (events, lessons, products). Works for all 25. Do not add a narrator here (user decision, 2026-12-28) |
 | `song` | subject (province) | roneat bars move with the song |
 | `spin` | subject (item), facts (up to 3 short) | turn a 3D model |
